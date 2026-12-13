@@ -1236,7 +1236,7 @@ document.addEventListener('visibilitychange',() => {
 
 async function accessPanel(parent) {
   const panel = node(parent,'article');
-  const search = field(panel,'Buscar por correo, grupo o deportista','search');
+  const search = field(panel,'Buscar por teléfono, correo o deportista','search');
   const status = node(panel,'p','Cargando accesos…');
   status.setAttribute('aria-live','polite');
   const credentials = node(panel,'div');
@@ -1247,7 +1247,7 @@ async function accessPanel(parent) {
     list.replaceChildren();
     const query = search.value.trim().toLowerCase();
     const matches = entries.filter(entry => [entry.email,...entry.items.map(item => item.name)]
-      .some(value => value.toLowerCase().includes(query)));
+      .some(value => String(value).toLowerCase().includes(query)) || (mobileForFamily(query) && mobileForFamily(String(entry.registeredPhone || ''))===mobileForFamily(query)));
     if (!matches.length) node(list,'p','Sin coincidencias.');
     for (const entry of matches) {
       const row = node(list,'article');
