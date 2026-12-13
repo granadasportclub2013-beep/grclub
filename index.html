@@ -1,0 +1,1509 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><title>GRClub</title><style>*{box-sizing:border-box}body{margin:0;font:17px system-ui;background:#edf5f4;color:#12383b}header{background:#080808;color:white;padding:18px;font-size:25px;font-weight:900}header b{color:#f02332}header small{font-size:15px}main{max-width:640px;margin:auto;padding:16px}button,input,select,textarea{font:inherit;padding:12px;border:1px solid #b5cecc;border-radius:10px;background:white;color:#12383b}button{cursor:pointer;min-height:48px}button.primary{background:#e6f739;border-color:#e6f739;font-weight:bold}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}article{background:white;border-radius:12px;padding:14px;margin:10px 0}h2{margin:8px 0}.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}.p{background:#d7f0db}.f{background:#ffd9dd}img{width:100%;max-width:160px;border-radius:8px}label{display:block;margin:8px 0}footer{font-size:13px;padding:12px}textarea{width:100%}
+:root{color-scheme:light;--ink:#071e23;--muted:#527075;--teal:#084951;--tile:#dceced;--acid:#e7fa3d}
+body{background:#f2f6f5;color:var(--ink)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,calc((100vw - 704px)/2));background:#0d0e0e;font-size:21px}header br{display:none}header small{font-size:12px;font-weight:600;color:#dceced;text-align:right}
+main{max-width:736px;padding:12px 16px 110px}#roles{align-items:center;margin:0 0 8px;gap:8px}#roles span{order:-1;margin-right:auto;font-size:13px;font-weight:800;color:var(--teal)}#roles button{min-height:36px;padding:6px 12px;font-size:13px}
+#status{font-size:13px;color:var(--muted);margin:8px 0;overflow-wrap:anywhere}
+#content>label{display:inline-flex;flex-direction:column;vertical-align:top;margin:0 8px 6px 0;max-width:100%;font-size:13px;font-weight:700}
+#content>label[hidden],#tabs[hidden]{display:none}select,input,textarea{max-width:100%;min-width:0}#content>h2{font-size:25px;margin:12px 0}.profile-hero{position:relative;overflow:hidden;padding:18px 22px;min-height:122px;background:#111;color:#fff;border:0;border-radius:14px;padding-right:88px}.profile-hero::after{content:'';position:absolute;right:26px;top:24px;width:38px;height:70px;transform:skew(-19deg);background:linear-gradient(90deg,#f40825 0 53%,white 53% 72%,#f40825 72%)}.profile-hero h3{margin:8px 0 2px;font-size:clamp(23px,6vw,34px);line-height:1.04}.profile-hero small{color:#abd5d9;font-weight:700}.profile-hero p{margin:6px 0 0}
+.attendance-cta{width:100%;text-align:left;margin:2px 0 10px;padding:14px 18px;font-size:23px;background:var(--acid)!important;color:#111!important;border:0}.attendance-cta::after{content:'→';float:right}
+.shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 13px}.shortcuts button{display:flex;flex-direction:column;gap:6px;text-align:left;justify-content:center;min-height:72px;background:var(--tile);border:0;color:var(--teal);font-size:15px;font-weight:800}.shortcuts span{font-size:21px;line-height:1}
+#tabs{position:fixed;z-index:4;bottom:0;left:50%;transform:translateX(-50%);margin:0;width:min(100%,736px);display:flex;justify-content:space-around;flex-wrap:nowrap;gap:2px;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:var(--teal);border-radius:0 0 14px 14px}
+#tabs button{flex:1;min-width:0;background:transparent;color:#fff;border:0;font-size:clamp(11px,3vw,15px);padding:5px 3px;white-space:normal;line-height:1.15}#tabs button[aria-current]{color:var(--acid);font-weight:800;text-decoration:underline;text-underline-offset:5px}
+article{border:1px solid #dfe9e8;border-radius:12px}article h3{margin:0 0 7px}article p{margin:5px 0}article details{margin-top:10px}summary{cursor:pointer;color:var(--teal);font-weight:800;padding:7px 0}details small{display:block;color:var(--muted);margin-top:12px}.incoming{border-left:4px solid var(--teal)}.move-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.attendance-check{font-size:26px;line-height:1;margin-right:8px;width:48px;padding:6px}.primary{background:var(--acid);border-color:var(--acid);color:#111}button:focus-visible,summary:focus-visible{outline:2px solid #0a6470;outline-offset:2px}
+
+header{min-height:62px;background:#050505}.brand{display:flex;align-items:center;width:min(64vw,280px);height:44px;overflow:hidden}.brand img{display:block;width:100%;max-width:none;flex:none}.brand strong{display:none}.brand span{color:white}.brand em{color:#ff3545;font-size:.68em}.brand:has(img[hidden]) strong{display:block;font:900 clamp(18px,4.4vw,27px)/1 Arial,sans-serif;letter-spacing:-.04em}.brand img[hidden]{display:none}
+.profile-hero::after{display:none}.profile-hero{padding-right:104px}.profile-hero>img{position:absolute;right:17px;top:50%;transform:translateY(-50%);width:71px;height:71px;object-fit:contain;max-width:none;background:#000;border-radius:8px}.profile-hero h3{font-size:clamp(17px,4.3vw,26px);line-height:1.24}
+#tabs button{font-size:clamp(14px,3.8vw,18px);font-weight:650}label strong{display:block;color:#084951;margin:4px 0 7px;font-size:14px}
+.family-attendance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0;margin:13px 0;list-style:none}.family-attendance li{text-align:center;border:1px solid #d5e0df;background:#f4f7f7;border-radius:7px;padding:5px 1px}.family-attendance small{display:block;color:#375d62;font-size:clamp(9px,2.7vw,12px);white-space:nowrap}.family-attendance strong{display:block;margin-top:3px;font-size:19px}.family-attendance [data-mark=P]{background:#e5f4e9;color:#135b31}.family-attendance [data-mark=F]{background:#fce8e7;color:#9e1d17}
+.levels-guide{overflow:auto;margin-top:12px;border:1px solid #cddcda;border-radius:10px;background:white}.levels-guide table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.9vw,16px)}.levels-guide :is(td,th){padding:9px 5px;text-align:left;border-bottom:1px solid #dbe5e4}.levels-guide thead{background:#084951;color:white}.levels-guide tbody th{width:1%;white-space:nowrap}.levels-guide .green{background:#def1bc}.levels-guide .blue{background:#d6f1fb}.levels-guide .red{background:#f9d6d3}.levels-guide .black{background:#1b2223;color:white}
+@media(max-width:420px){header small{max-width:95px}.profile-hero{padding-right:84px}.profile-hero>img{right:12px;width:59px;height:59px}}
+#content>article>.family-attendance li strong{display:none!important}.family-attendance li b{font-size:12px;line-height:1}.family-attendance li[data-mark=P]{background:#08783d!important;color:#fff!important;border-color:#056232}.family-attendance li[data-mark=F]{background:#c71926!important;color:#fff!important;border-color:#a31520}
+:root{--accent-red:#b9001b;--acid:#dfff19;--teal:#8f0016;--ink:#161616}body{background:#fbf9f5;color:var(--ink)}header{background:#101010}.brand strong{font-style:italic;letter-spacing:-.04em}.header-actions button{background:#101010;border-color:#aaa}#roles>span{color:#161616}#tabs{background:#121212;border-top:3px solid var(--accent-red)}#tabs button[aria-current]{color:var(--acid)}#content>.profile-hero{isolation:isolate;display:grid;align-content:center;min-height:144px;padding:14px max(34%,100px) 14px 15px;border-radius:10px;background:linear-gradient(151deg,transparent 83%,#b9001b 83%),linear-gradient(111deg,#c50c26 0%,#a90018 69%,#fbf8f2 69%);color:white}#content>.profile-hero::after{display:block;position:absolute;z-index:-1;content:'';inset:auto 0 7px auto;width:36%;height:90%;transform:none;background:url("data:image/webp;base64,UklGRiQPAABXRUJQVlA4WAoAAAAQAAAAiwAAdwAAQUxQSAkOAAAB8Mb//yol27b9BmZgaJAug03ErezuLbG7Wzfd3GwFC1t3u7u7u3d3xI7NFpNWukEJQRhmZn0frLX+a03tjyNiAsg8u/da81QDzdst7azJ0tsM3rbxaRX4RRcbWziXPWtHvYB4Xj+LZn9s1cjPYC0NtWSrr3YrBvs7X8vV7HPXx5A62WJZn3g8HpyUBzaWKvjLuRuQnFPXUg1GSrm0sg6WSUHLIWPpp6GWieiEDFVr3o2zVP+Vpl2wFkMt1fHCIoZvma/upUyeX/XtVwulaN/2j6Hjw5evXz1vyrhubeqpftzJIav792qLRPbnPlxZExYWHh6x5erz9NIdf2iB/50se7q+j4cF8ngL9owm2UDYWQD6mDk+CpWFUV6TkNckGZl+6yD4+sSl5S0sSN3pEdMllHRIw2yVCP/rqZ8tg8eIy1nIC00Gh6qkIqFjI5JvD/txGwuQ0dMSDHwD/oHOaSgc16L9NQBfV3VJGND7QeM7bCjubPZcdlaB4+n3thneJuLzzT/HX1jbeXbRY9eNb38vkoCkFmbO8yoYw8be1QOFBxZuewttT5+PBY8hOfdURzsz5ngBrPdGg/EYzYW82qiuCnNltQXM+tm7xF55dv0sE1BxvoWZGqdlQ8nwKHC8N/UGfIYBi7b6mSG7ueWQmjLgPoDKS53262HYmN5mx/0EZEycMOu0LmlbGgxesURpXryuQ9aqtx/0MM6/zIrPDXCyGHG0k9lQtloXA1Ov+NNc1DmmgZGXf9VLwxIz0T8ZknWcoe6F/L4pQSSmXCjS1ixMqIRU7ub4fANxE4jIf+TlrDJt1cMFlUK5vubgn8Ls/Cq2rPG26ucGinEnwcBf+/eudx/C2vZmIDT6fV4lB0CvFdCc/ImIFhuEw2xi9ckT4YaaXv3HxRDWZ+oBLrqfNRFRnQJDID2QyTdXBOEmV/09xPWPdWVRY9xIeLFBZpCSpVqsWISpuUeCkds1vp49ibveNcAZ9/AAFtUpsdkmpj4GRg7ziH1fJSfTtz3Nr522ZqEJnMhk07JaBuZ3NSRc1Whk0cUtmZeBP4i5boEQN8i0Oi3+dcRTsfshJPEQ5K1MzQIeOrEpHgjpfjUhr/EnXxzbNibwskDRGg8yDr5+NEk8y2W+zOBQ9qPptP8Aweu/5wOlhxqR9IMGeKSWEnmrY5ugnjGlASbTKA2iJzPKTrZSkIyL5SsNpTYeTLVf5mbnvZnQIa6aqSguQVx7pQPJWy9bLv1MqnfDh2VENgQv7FGbSuOvDJttSO6lcmVUb/E+yZuhXTFEw8lUp3ACd+KAESSrQ3s1qZdXypN4/jOSa4kpjgPRpznefqWp7AM/I+gStD1kCTirPf87Ua9nsvAz64q5pQILGlTxYp1NZYdA3v5SpATI0TIaQPmB2uQwLKpAntyfxXwLoR1+FPwcD1PpU8XjryIZh+RDMH2RH1G9oRtORZ7fHd7lz54RUeUiBQ1EFDZXkB7FCaRVMxXbRyI3vGSYpIF46ormxFfW7T544oQh/WdEC6UHi9Eq6CB8RWUq9dOgBZA1zpmkT9GAufjVWme/sXdzdQCg+3QrUyDRT4RouB7ClUPIRL2f4HynnZc3NCUZJ2kg8U636Qlg1QjcVDGoeu2oFMgONhHbI7juQaQiOcfpwJ4zrcXV3Eom4UPEPiZRVxXzHpfsTUKxHM/9SOZuxbkv7z36UCpya/CmHHzO1UmbIIH8GzfwCXqFtVamMIpL/5FkbpT6LeXhwZljdpUJnBqSBHk1raUINkjWjzOBDp/Lu5JCnpB48PNPzInhPRqcB5nfuMlC7fJKQo3uh0RuMsnsfgfC3P1nAIqGvYXcS0nmLiWZ9Y3M/V8sI3kVtAHi397rgR3rwKjXM+XWlouG6p95GZXNEey3lom6lzHgixaFA7NYOI5FH0byh+O8vTHNRZQLyRyQCInX50NeDifVBrBagfUK4+lbFRNIcm+G1Ln3mTQZYrjvQ4ZU7cJEo2lekN+C5G5eIiV38jem2E1i1/zIsM4Xtb2NpMZb/QCS2/oidN9KtSx7DoP5xCEhzQZXMrTHv0XNnVsagdN1RJDsfyTdOX3myKZnYqkjC1gSUia9E3jUmYywZmz8v1WGs9qF7SrZlEdfxmQXlSRuP6sTKBobBdbIZVP0QMXjUS5klN0AGEpBU3HTiWTvWw4A2irdhXRe2dhTYN7fNK7wxbpQOzLSTUZAXcvjapLsQSkQ1FZpigFUTt8LjmlMUGgtNRmt1W0jaJCd24zktrY9BFE9AOjW7AZ7XhDJrGBxcmKgMaU50Qbyiq7sRXL/tnZUhZjgyWWQuEohk0KpYFAqWajNz2rD2J1CGMn849GKPTfA/m5qsYTcEJJXYUMy2zqSgRVrsUspj2JwJr5t1rCVzoiFxCNk5EG+hhqHSEeSVTFbCxQ8BfuRQ5CoCTWQlUKSggzcoSy+Nsk7XQdAU8aWElEu5YGTDAqW7iOtJRk6OPFLG5J3UAWk3+v8FBK1vUlyrT5KMfXIfd+R+PebBxGRWmUYx9ua/iRvo3xI1q2zi4DUfdbSGtUj8QZ9ibFDZmwjIrKxNohyL6aRvE73ILlskiI4V8pTLzKg9c+OJGo36Ml/x3qR4Wdgm7VMCyD5fTeibZCY1ogY3Vwltb1QzdmaZ/3Lva+7PckI+2svOJC8rYulFMz3JmpRLKGkI7H6eUj6o3yzH/Fbxh9sRsbYrOiFN8nr/RQSS7sRkfIK2KvGkORgRxGlgkj9RxBRzbDu5FqD+M7VDBQQm1aPZN4CqRFEFHy2MqWUaRFJd7QiUqmIyMHeVUFEwetSXjUgURcDOfy3pC3J3Fcj5YCayP0p8P7giVSxjSoZ+NZKIvJysCEKXFaYMtOFiKo35xlYuUc/guTtdOROkYRIZyJaCgBlt+dd1/K4LTYkq78b8RVEbtOSM+cHEBGFfNppBJOwiOQd9hVXZu7OZnkWQEQhuTyg8vJd3l5bkndwMCmIiNR/RSfMrU6CfmM9DNdDc9xOnp5lAArPz4wSexxERPQfiGoPJQDXXIndzVlAoVAS33HI8zdTq5ERNyh45EqyBn6EYOG8l0JRfkRE3sliKCnAc38SVv3dihfoyaszSUVEZNfvwfswL6KfNv9kLIGxGSEk73yIvl+u5532JP5YcGJAWUsS/n7kglo8Yd9gIqIetxOnuhCRx73TPsbgNXxA8I2v7UlelzdiZQvzAW6jHRFRs7p3wLzZSqDuzNG+JK5u5ERE1OpizCIf4iu9lWSEAY+ATM0wkrllqRiu3tRVRlgT2XY4fXRUgl5MV7BQTUR2oREDfyHWht1VRHUPfVpbk4x6NACU/CmT7RowcnE3uxJZd72OM9P2tekbJVQ8pg4R2Qx4cLsJsdr9YEvkvyx6Qx0ihVGN4OGsSpaG52at+iSGit/JtedNHbd1TiVytwXP1wHglhGR5/Cn2rPuJKj0tSbb9j5OFDD/8cbviOxGORuV72veVRs5+hfhRs9at0Wq5npOfgok9hnyPFcHXHV/A+CSivzDY/F6gopEvBTKXr3JLvzd8YZEpPyhpbVRBcRW6qDpTdJthp6MLIZ2XPUkgYqLqz8BeNj/YERI6zPPX1QeyAKSatRfnYq4IU7EqlZ7Ut+HkR2Jr3Ik495f1GnQxl5W0hz2HfitdrOHyPI4pX+oq7z1rhAA3g6Igz5lZY2fO3wBUDb6QAGQMOIvD4WYQu1i1e5iVE81meagFiSrei84JPfxS8LN/JIIrJ5TAXComhIN/tTRKVzKexyeAyDvSMwODxJ0VpKCfjv75C8bUrgrTULufuDAoSDwMoDkk6ec3gJA8tw1EIx7Cix8Eh3yBEDFx6mOJOxG9OOBm/+4EpFLT7UZOQe+9n4RgGWNa077Cv3byTXU/woBiB/cq+64MiB/R10SdnKg79afHepCfCsrMqNXBPiVSwPHPQV3Z5gzkdWGfJH4dkFDHwI5a34ixmoTbk13JnJ3I/PqX8trfCo4AOXnBk75iKpL3eyJ6Lcxfj7zCgHkrmgR9gHIWh9CjA5DDkzyJSJSWpmX3+JSZlLLHCD70N/zX6P0cFsrIqLO5YgeQYPLY9Z3i4gHstaEEKOy3cYxvmSOPWMALLMKXbpy0pYs5K/7mQTtngDgunt3qTc/EUhdHESstdcuqU3m2KPzkS8Asjzchj0oR8zsGiToMnjGZT2ALT+tzAbiZgUQa+1qLVspyAzXmfsaX29GpV0YvTQWeDLcgwSdRz5B6eadnxKPnv8CJIT7EavT0IUeZIat2u3IBwDd5SXHcoCrvdQk6Pr3C/A/rjz9EYgJ8yRWp1EDm9uQ+fUbGlUKxpKTbW1J0G/qW4hqgfhp3sSq+GFaN3syu6pmq+PA+mVnUxIOXhoP1sQwP2K3CnIjs+s/8to3sGZs+IGEm+8sAGtShBeZe8fWWz+BOWP5dyRoH3qmCKxJs/3J3FefcLcS4hyQ/p9aJOgw6JYWrCkR/mTm/XodzgF70oIaJFhzygsdWDOX+JE5/65f1xrLUjiwJ0QEEt+myZZkMBdsCiGz/lsa8Gp6JDiWd2HexHfodaECzKU765OZPwcAef9ch/jjUa5k0/ZXf9dF7zRg/rKvkYIUZu4wDxkDMgW0jwa5ENnt03Dxi/ZyYC0/3pQs4J/lPGyMAKCP6mdLRNS6CgC3cWqlmO7yr2QRrWZreQWd7udcDLUnwaal4C9fK1QV2cmWLOXAp+Uc9A9a/Uji9pECZf8kAtDe7qEiC2rfdsz4nkFWxNowk4fo8Fjudl8bsvRN/vcNAKInt3Kg/wPVXdZfubjqTyeyrABWUDgg9AAAAFALAJ0BKowAeAA+wVakTbkyNyYoGAuLIBgJaQhwD+AZgxvbgf+aA/gP1AC+qQbsA5Hs5/kVjVbFIvybSaG87cWkPqNHWyLKVmdCWtaT2kLWl/oUCoUYvHyI1/jZ+fZx1wl8wAD6eXINrLrroXU95GmCF5GLISCTLgYGmXx4n/ozBZPiQoog5yJvrmYezjALJ2qT8QCciVhM54lwVux8XgbDOGcby2uzOpobHZNS9/jp093tm34IIEbWjOKDcPpPg1T1jKtEtDQOKFnQeLRKVzTnB7E/I12vxJjADM53ZEqqrYtYTttyakUBASVlsDrCqNBAAAA=") center right/contain no-repeat}#content>.profile-hero h3{margin:4px 0;font:950 italic clamp(19px,5.6vw,35px)/1.07 system-ui,sans-serif;letter-spacing:-.045em;text-transform:uppercase;overflow-wrap:anywhere}#content>.profile-hero small{color:white;letter-spacing:.055em}#content>.profile-hero p{width:fit-content;background:#161616;padding:3px 7px;border-radius:3px;font-size:clamp(11px,3vw,15px);font-weight:750}.shortcuts button{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;min-height:54px;background:#fffdfa;border:1px solid #ca3144;color:#181818;padding:8px;font-size:clamp(13px,3.8vw,16px)}.shortcuts span{color:var(--accent-red);flex:none}.attendance-cta{font-weight:900}#content>article:has(>.family-attendance){background:#fffdfa;border-color:#d9939c}#content>article:has(>.family-attendance) summary{color:#920015}button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #a00018;outline-offset:3px}#tabs button:focus-visible{outline-color:var(--acid)}
+
+.family-child-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;align-items:start;margin-top:8px}.family-child-sections>details{min-width:0;margin:0;padding:0;border:1px solid #ca3144;border-radius:9px;background:#fffdfa}.family-child-sections>details>summary{margin:0;padding:11px 10px;min-height:44px;font-size:15px;line-height:1.35;cursor:pointer}.family-child-sections>details[open]>summary{border-bottom:1px solid #ecc3c9}.family-child-sections>details>:not(summary){margin:10px;overflow-wrap:anywhere}.family-note-reminder{display:block;font-weight:800}
+.group-roster{width:100%;border-collapse:collapse;font-size:clamp(13px,3.8vw,16px)}.group-roster th,.group-roster td{text-align:left;padding:7px 5px;border-bottom:1px solid #e8dadd}.group-roster th{color:#8f0016}.group-roster td+td,.group-roster th+th{white-space:nowrap}
+.hide-photo-jornada{display:none!important}.photo-upload-card .photo-file-picker{display:block;width:100%;padding:10px;border:2px solid #a00018;background:#fff0f2;border-radius:10px}.photo-file-picker::file-selector-button{padding:10px 12px;border:0;border-radius:7px;background:#a00018;color:white;font-weight:800;margin-right:8px;cursor:pointer}.photo-upload-card fieldset{margin-top:12px;border:1px solid #e6b9bf;border-radius:8px}.photo-upload-card fieldset label{display:flex;align-items:center;gap:8px}.photo-upload-card input[type=checkbox]{width:auto;margin:0}
+.outing-gallery{margin:12px 0;padding:12px 14px;border:1px solid #ca3144;border-radius:10px;background:#fffdfa}.outing-gallery summary{cursor:pointer;color:#920015;font-weight:800}.outing-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}.outing-gallery-grid img{display:block;width:100%;height:auto}.outing-gallery-grid [role=status]:empty{display:none}
+.monitor-shortcuts{gap:10px}.monitor-shortcuts button{min-height:clamp(64px,11dvh,100px);padding:10px 12px;font-size:clamp(15px,4vw,19px);flex-wrap:wrap}.monitor-shortcuts button span{font-size:23px}.roster-summary{position:sticky;top:0;z-index:2;background:#fbf9f5;padding:8px 0;margin-bottom:5px;font-size:14px}.monitor-roster-card{padding:10px 12px}.monitor-roster-card h3{margin:0 0 7px}.monitor-roster-controls{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.monitor-roster-controls label{margin:0 0 0 auto;font-size:13px}.monitor-roster-controls select{min-width:72px;margin:0;font-size:16px}.monitor-roster-controls button{min-height:44px}.roster-present{min-width:46px;color:transparent;font-size:22px;border-width:2px}.roster-present[aria-pressed=true]{background:#08783d;border-color:#08783d;color:white}.roster-absent[aria-pressed=true]{background:#b9001b;border-color:#b9001b;color:white}
+.gallery-preview{width:100%;padding:0;overflow:hidden}.gallery-preview img{width:100%;height:130px;object-fit:cover}.photo-expanded{grid-column:1/-1}.photo-expanded .gallery-preview img{height:auto;max-height:70vh;object-fit:contain}
+.photo-viewer{padding:10px;border:0;border-radius:12px;width:min(95vw,850px);max-width:95vw;background:#fffdfa}.photo-viewer::backdrop{background:#000c}.photo-viewer img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain}.outing-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr))}.outing-gallery-grid .gallery-preview{min-height:84px}.outing-gallery [hidden]{display:none!important}.outing-gallery .gallery-preview img{height:110px;object-fit:cover}
+.monitor-roster-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.monitor-roster-heading h2{margin:0}.monitor-roster-heading button{font-weight:800;background:#dfff19!important;border-color:#dfff19!important;color:#111;min-height:44px;padding:8px 10px}.monitor-roster-controls .roster-present,.monitor-roster-controls .roster-absent{height:48px;min-height:48px;padding:0 12px;box-sizing:border-box;line-height:1}.monitor-roster-controls .roster-present{width:48px;padding:0}.delete-gallery-photo{margin:0 0 8px 8px;color:#a00018;border-color:#a00018}
+.photo-carousel-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.photo-viewer video{display:block;width:100%;max-height:75vh;background:#111}
+.photo-family-actions{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}.photo-family-actions:empty{display:none}.photo-family-actions button{min-height:44px}
+body{background:#faf7f1;color:#141414}header{background:#faf7f1;color:#111;border-bottom:3px solid #111}header .brand strong{color:#111}header .brand em{color:#b9001b}header .header-actions button{background:transparent;color:#111;border-color:#aaa}#tabs{background:#000;border-top:0}#tabs button{color:#fff}#tabs button[aria-current]{color:#fff;text-decoration:none;box-shadow:inset 0 -3px #dfff19}#content>.profile-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,38%);align-items:stretch;min-height:110px;margin:6px 0 12px;padding:0;border:1px solid #e8dfd3;border-radius:10px;overflow:hidden;background:#faf7f1;color:#111}#content>.profile-hero::after{display:none}.club-hero-copy{align-self:center;display:grid;gap:3px;padding:10px 0 10px 14px;min-width:0}#content .club-hero-copy h3{margin:0;text-transform:none;font:900 italic clamp(21px,5.5vw,36px)/1 system-ui,sans-serif;letter-spacing:-.05em}.club-hero-copy div{font-weight:750}.club-hero-copy span,.club-hero-copy time{font-size:12px;color:#444}.club-hero-number{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6px 6px 6px 22%;background:#df071c;color:white;clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);line-height:1}.club-hero-number strong{font:900 italic clamp(35px,10vw,62px)/.95 system-ui,sans-serif;letter-spacing:-.07em}.club-hero-number span{font-size:clamp(11px,3vw,15px);font-weight:750}.club-sync-pending{background:#ffe0a2;color:#292016;padding:7px 10px;border-radius:7px;font-weight:650}.club-sync-pending span{display:block;font-weight:500}#content .attendance-cta{background:#dfff19;color:#111;border-color:#bed600;font-style:normal}#content .shortcuts button{background:#fffdfa;border-color:#bcb6af;color:#161616}#content .shortcuts span{color:#161616}#content>article:has(>.family-attendance){border-color:#cfc6bc}#content>article:has(>.family-attendance) summary{color:#161616}
+header .brand{display:flex;align-items:center;min-width:0}header .brand .club-wordmark{display:block;position:relative;width:max-content;max-width:100%;padding:0 6px 6px 0;color:#101010;font:950 clamp(16px,5vw,27px)/1 Arial Black,Arial,sans-serif;font-style:normal;letter-spacing:-.08em;white-space:nowrap}header .brand .club-wordmark b{color:#e0071c;font-weight:inherit}header .brand .club-wordmark span{color:#101010;font-weight:inherit}header .brand .club-wordmark em{position:absolute;right:0;bottom:-1px;color:#ce001c;font:800 italic .65em/1 "Segoe Script","Brush Script MT",cursive;letter-spacing:-.05em;transform:rotate(-9deg);text-shadow:1px 0 #faf7f1,-1px 0 #faf7f1}
+main:has(.monitor-home-hero) #roles>span{display:none}.monitor-home-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#content>.monitor-home-hero{margin-top:9px;border:2px solid #141414;min-height:110px}#content .monitor-home-hero .club-hero-copy h3{font-size:clamp(28px,8vw,46px)}.monitor-home-hero .club-hero-copy div{font-size:clamp(16px,4.6vw,22px)}.monitor-home-hero .club-hero-copy span{font-size:14px}.monitor-home-hero .club-hero-number strong{font-size:clamp(48px,13vw,68px)}#content .monitor-home-hero~.attendance-cta{border:2px solid #141414;font-size:clamp(20px,6vw,27px)}#content .monitor-shortcuts button{border:2px solid #141414;font-size:clamp(15px,4.4vw,20px);overflow-wrap:anywhere;align-content:center}.photo-upload-card .photo-file-picker{border-width:2px}
+#content{font-size:clamp(16px,4.4vw,18px)}#content h2{font-size:clamp(27px,7vw,34px);line-height:1.13;font-weight:850;letter-spacing:-.03em}#content article:not(.profile-hero) h3{font-size:clamp(20px,5.6vw,24px);line-height:1.16;font-weight:850;overflow-wrap:anywhere}#content article:not(.profile-hero),#content .outing-gallery{border:2px solid #25211f}#content article article,#content .outing-gallery .outing-gallery{border-width:1px}#content .family-child-sections>details{border:1.5px solid #25211f}#content .family-child-sections summary{font-size:clamp(15px,4.3vw,17px)}#content .monitor-roster-card{border-left:4px solid #bf0922}#content .monitor-roster-controls select,#content .monitor-roster-controls button{font-weight:750}#content .shortcuts button{border:2px solid #25211f;font-size:clamp(15px,4.4vw,20px);overflow-wrap:anywhere}#tabs button{font-size:clamp(12px,3.8vw,16px)}#tabs:has(button:nth-child(5)) button{font-size:clamp(11px,3.25vw,15px)}#content .photo-upload-card label:has(.photo-file-picker){font-weight:750}
+#content .photo-upload-card .photo-file-picker{font-size:0;color:transparent}#content .photo-upload-card .photo-file-picker::file-selector-button{font-size:16px;margin-right:0}#content .photo-selection-count{font-size:15px;font-weight:750;margin:7px 0 4px}#content .photo-selection-files{font-size:14px;overflow-wrap:anywhere;margin:0 0 10px;padding-left:22px}
+#content:has(>label>input[type=password]):has(>label>input[autocomplete=username]){box-sizing:border-box;width:min(100%,440px);margin:clamp(20px,7dvh,64px) auto 24px;padding:clamp(18px,5vw,28px);display:grid;gap:16px;background:#fffdfa;border:2px solid #25211f;border-radius:14px}#content:has(>label>input[type=password]):has(>label>input[autocomplete=username])>label{display:grid;gap:7px;margin:0;font-size:clamp(17px,4.8vw,20px);font-weight:750;color:#161616}#content:has(>label>input[type=password]):has(>label>input[autocomplete=username])>label>input{box-sizing:border-box;width:100%;min-height:54px;margin:0;padding:12px 14px;background:#fff;color:#161616;border:1.5px solid #655c56;border-radius:8px;font-size:clamp(18px,5vw,21px)}#content:has(>label>input[type=password]):has(>label>input[autocomplete=username])>button{width:100%;min-height:54px;margin:3px 0 0;background:#dfff19;color:#161616;border:2px solid #25211f;font-size:20px;font-weight:850}#content:has(>label>input[type=password]):has(>label>input[autocomplete=username])>label>input:focus-visible{outline:2px solid #b9001b;outline-offset:2px}@media(max-height:520px){#content:has(>label>input[type=password]):has(>label>input[autocomplete=username]){margin-top:12px}}
+@media(max-width:600px){body:has(main:has(>#tabs:not([hidden])>button:nth-child(3):last-child))>header{min-height:44px;padding:4px 10px;gap:8px}body:has(main:has(>#tabs:not([hidden])>button:nth-child(3):last-child))>footer:empty{display:none}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child){padding:6px 10px calc(58px + env(safe-area-inset-bottom,0px))}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #tabs{padding:3px 4px calc(3px + env(safe-area-inset-bottom,0px));border-radius:0}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #tabs button{min-height:44px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #status:not(:empty){margin:3px 0}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content>h2:not(.monitor-home-title){margin:5px 0 7px;font-size:clamp(23px,6.6vw,27px)}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content>.profile-hero{min-height:82px;margin:4px 0 7px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) .club-hero-copy{padding:6px 0 6px 10px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) .club-hero-number{padding-top:4px;padding-bottom:4px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content .attendance-cta{min-height:46px;padding:6px 12px;margin:0 0 6px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content .shortcuts{gap:5px;margin:0 0 6px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content .shortcuts button{min-height:44px;padding:5px 7px;gap:5px;line-height:1.13}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content>article:not(.profile-hero){margin:6px 0;padding:8px 9px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content article h3{margin-bottom:3px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content article p{margin:2px 0}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content>article:has(>.family-attendance){gap:2px 5px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content .family-child-sections{gap:5px;margin-top:3px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content .family-child-sections>details{margin-top:0}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) #content .family-child-sections summary{min-height:44px;padding:5px 6px;line-height:1.17}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) .monitor-roster-heading{margin:4px 0}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) .roster-summary{padding:4px 0;margin:0}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child) .monitor-roster-controls select{min-height:44px}}
+@media(max-width:600px){body:has(>main>#content>.profile-hero):has(>main>#tabs:not([hidden])>button:nth-child(3):last-child){min-height:100dvh;display:flex;flex-direction:column}body:has(>main>#content>.profile-hero):has(>main>#tabs:not([hidden])>button:nth-child(3):last-child)>header{flex-shrink:0}body:has(>main>#content>.profile-hero):has(>main>#tabs:not([hidden])>button:nth-child(3):last-child)>footer:empty{display:none}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child):has(>#content>.profile-hero){flex:1 0 auto;display:flex;flex-direction:column;width:100%}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child):has(>#content>.profile-hero)>#content{flex:1 0 auto;display:flex;flex-direction:column;min-width:0}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child):has(>#content>.profile-hero) #content .attendance-cta{min-height:54px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child):has(>#content>.profile-hero) #content>.shortcuts{flex:1 0 auto;grid-auto-rows:minmax(54px,1fr);align-items:stretch;gap:7px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child):has(>#content>.profile-hero) #content>.shortcuts>button{height:100%;min-height:54px;padding:8px;font-size:clamp(16px,4.7vw,21px);align-content:center}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child):has(>#content>.profile-hero) #content>article:has(>.family-attendance){padding-block:10px}main:has(>#tabs:not([hidden])>button:nth-child(3):last-child):has(>#content>.profile-hero) #content .family-child-sections summary{min-height:48px;padding:8px;align-content:center}}
+.family-profile-details{grid-column:1/-1;display:grid;gap:6px;margin:6px 0}.family-profile-details>details{border:1.5px solid #25211f;border-radius:8px;margin:0;padding:0;background:#fffdfa}.family-profile-details summary{padding:9px 10px;min-height:44px;align-content:center;font-weight:800}.family-profile-details>details>:not(summary){margin:0 10px 10px}.family-profile-details dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px}.family-profile-details dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.family-profile-details dt:nth-last-of-type(-n+3),.family-profile-details dd:nth-last-of-type(-n+3){font-weight:800}.family-profile-details form label{display:grid;gap:4px;margin:8px 0}.family-profile-details input,.family-profile-details select,.family-profile-details form button{width:100%;box-sizing:border-box}.family-profile-details [hidden]{display:none!important}
+.family-profile-details form .family-slope-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:4px 10px;padding:8px}.family-profile-details form .family-slope-list label{display:flex;align-items:center;gap:6px;margin:0;min-height:36px}.family-profile-details form .family-slope-list input{width:18px;height:18px;margin:0;flex:none}.family-profile-details .family-issue{border-top:1px solid #ccc;padding-top:4px}.family-profile-details .family-issue textarea{box-sizing:border-box;width:100%;min-height:86px}
+.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.header-actions:empty{display:none}.header-actions button{white-space:nowrap}@media(max-width:380px){.header-actions{gap:4px}.header-actions button{padding-inline:8px}}
+body.family-coral{--coral:#e6463c;--coral-dark:#bd302b;--coral-pale:#fff0ee;background:#eef0f2;color:#141722}body.family-coral>header{background:#fff;border-bottom:1px solid #e3e5e8}body.family-coral header .header-actions button{color:#303844;border:1px solid #707986;border-radius:20px;background:white}body.family-coral .family-home-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:-1px}body.family-coral #content>.profile-hero{background:#d94137;color:#fff;border:0;border-radius:16px;min-height:106px;overflow:hidden;grid-template-columns:1fr 94px;position:relative}body.family-coral #content>.profile-hero:after{display:block;content:'';position:absolute;inset:58% 20% 0 5%;z-index:0;opacity:.29;clip-path:polygon(0 100%,18% 20%,28% 55%,42% 0,58% 80%,65% 40%,80% 0,100% 100%);background:radial-gradient(circle,white 1.3px,transparent 2px) 0 0/7px 7px;width:auto;height:auto}body.family-coral .club-hero-copy{z-index:1;padding:14px 0 25px 16px}body.family-coral #content .club-hero-copy h3{font:850 clamp(25px,6.2vw,37px)/1.06 system-ui;letter-spacing:-.04em;color:white}body.family-coral .club-hero-number{clip-path:none;background:transparent;border:2px solid #ffffffb3;border-radius:50%;width:103px;height:103px;align-self:center;justify-self:end;margin-right:-18px;padding:5px 13px 5px 0;z-index:1}body.family-coral .club-hero-number strong{font-style:normal;color:white}body.family-coral .club-hero-number span{font-size:10px}body.family-coral #content>.shortcuts{gap:9px!important}body.family-coral #content>.shortcuts>button{border:0;border-radius:14px;background:#fff;color:#171a23;box-shadow:0 2px 8px #18202a09;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:77px;padding:10px}body.family-coral #content>.shortcuts>button span{display:none}body.family-coral #content>.shortcuts>button:before,body.family-coral #tabs button:before,body.family-coral .family-profile-details>details>summary:before,body.family-coral .family-child-sections>details>summary:before{content:'';display:block;width:24px;height:24px;flex:none;background:var(--coral-dark);mask:var(--family-icon) center/contain no-repeat}body.family-coral #content>.shortcuts>button:before{width:30px;height:30px}body.family-coral #content>.shortcuts>button:nth-child(1){--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%207-3%209h18c0-2-3-2-3-9M10%2021h4%22%2F%3E%3C%2Fsvg%3E")}body.family-coral #content>.shortcuts>button:nth-child(2){--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%228%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m3%2016%206-6%206%206%203-3%203%203%22%2F%3E%3C%2Fsvg%3E")}body.family-coral #content>article:has(>.family-attendance){border:0!important;border-radius:16px;background:#fff;box-shadow:0 3px 12px #18202a0a;padding:14px!important;gap:4px 7px}body.family-coral #content>article:has(>.family-attendance)>h3{font-size:clamp(19px,5vw,24px);letter-spacing:-.025em;color:#171a23}body.family-coral #content>article:has(>.family-attendance)>p{color:#4c5564;font-size:14px;font-weight:550}body.family-coral .family-attendance li{border:0!important;background:#e9ecf0!important;color:#35404c!important;border-radius:6px!important}body.family-coral .family-attendance li[data-mark=P]{background:#087a3c!important;color:#fff!important}body.family-coral .family-attendance li[data-mark=F]{background:#d0353c!important;color:#fff!important}body.family-coral #content .family-profile-details,body.family-coral #content .family-child-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:4px 0;align-items:start}body.family-coral #content .family-profile-details>details,body.family-coral #content .family-child-sections>details{min-width:0;border:0;border-radius:11px;margin:0;background:var(--coral-pale)}body.family-coral #content .family-profile-details>details[open],body.family-coral #content .family-child-sections>details[open],body.family-coral .family-profile-details>.family-group-preference{grid-column:1/-1}body.family-coral #content .family-profile-details>details>summary,body.family-coral #content .family-child-sections>details>summary{display:flex;align-items:center;gap:7px;padding:9px;min-height:50px;font-size:clamp(13px,3.6vw,16px);line-height:1.2;font-weight:750;color:#141722;list-style:none;overflow-wrap:anywhere}body.family-coral summary::-webkit-details-marker{display:none}body.family-coral .family-profile-details>.family-level{--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2021h8M12%2015v6M7%204h10v7a5%205%200%200%201-10%200V4zM7%206H3v2a5%205%200%200%200%204%205M17%206h4v2a5%205%200%200%201-4%205%22%2F%3E%3C%2Fsvg%3E")}body.family-coral .family-profile-details>.family-services{--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M3%2010h18M7%2015h3%22%2F%3E%3C%2Fsvg%3E")}body.family-coral .family-profile-details>.family-group-preference{--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M2%2020v-2a6%206%200%200%201%2012%200v2M16%204a3%203%200%200%201%200%206M16%2014a5%205%200%200%201%206%205%22%2F%3E%3C%2Fsvg%3E")}body.family-coral .family-child-sections>details:nth-child(1){--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%228%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m3%2016%206-6%206%206%203-3%203%203%22%2F%3E%3C%2Fsvg%3E")}body.family-coral .family-child-sections>details:nth-child(2){--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2011a8%208%200%200%201-8%208H4l2-4a8%208%200%201%201%2014-4zM8%2011h8M8%2014h5%22%2F%3E%3C%2Fsvg%3E")}body.family-coral #tabs{background:#c9342d;border:0}body.family-coral #tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;min-height:54px;box-shadow:none}body.family-coral #tabs button:before{width:22px;height:22px;background:#fff}body.family-coral #tabs button:nth-child(1){--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%209-7%209%207v10H3zM9%2020v-6h6v6%22%2F%3E%3C%2Fsvg%3E")}body.family-coral #tabs button:nth-child(2){--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%207-3%209h18c0-2-3-2-3-9M10%2021h4%22%2F%3E%3C%2Fsvg%3E")}body.family-coral #tabs button:nth-child(3){--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%228%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m3%2016%206-6%206%206%203-3%203%203%22%2F%3E%3C%2Fsvg%3E")}body.family-coral #tabs button[aria-current]{box-shadow:inset 0 -3px #fff;color:#fff}body.family-coral #content form button.primary{background:#c9342d;color:white;border-color:#c9342d}body.family-coral #content{padding-bottom:10px}@media(max-width:340px){body.family-coral #content .family-profile-details,body.family-coral #content .family-child-sections{grid-template-columns:1fr}body.family-coral .club-hero-number{width:86px;height:86px}body.family-coral #content>.profile-hero{grid-template-columns:1fr 80px}}@media(max-width:600px){body.family-coral #content>.profile-hero{min-height:106px!important}body.family-coral main{padding-bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body.family-coral #tabs button{min-height:54px!important}body.family-coral #content>.shortcuts>button{min-height:77px!important}}
+body{--coral:#e6463c;--coral-dark:#bd302b;--coral-pale:#fff0ee;background:#eef0f2;color:#141722}body>header{background:#fff;border-bottom:1px solid #e3e5e8}body header .header-actions button{color:#303844;border:1px solid #707986;border-radius:20px;background:#fff}body:not(.family-coral) #content>.profile-hero{background:#d94137;color:#fff;border:0;border-radius:16px;min-height:108px;overflow:hidden}body:not(.family-coral) #content>.profile-hero .club-hero-copy{padding:14px 4px 14px 16px;color:#fff;z-index:1}body:not(.family-coral) #content>.profile-hero .club-hero-copy h3{font-style:normal;color:#fff}body:not(.family-coral) #content>.profile-hero .club-hero-copy :is(span,time,div){color:#fff}body:not(.family-coral) #content>.profile-hero .club-hero-number{clip-path:none;background:transparent;border:2px solid #ffffffb3;border-radius:50%;width:106px;height:106px;align-self:center;justify-self:end;padding:5px;margin-right:-9px;color:#fff}body:not(.family-coral) #content>.profile-hero .club-hero-number strong{font-style:normal;color:#fff}body:not(.family-coral) #content .attendance-cta{background:#c9342d;color:#fff;border:0;border-radius:14px}body:not(.family-coral) #content .shortcuts button{border:0;border-radius:14px;background:white;color:#171a23;box-shadow:0 2px 8px #18202a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px;gap:7px}body:not(.family-coral) #content .shortcuts button span{display:none}body:not(.family-coral) #content .shortcuts button:before,body:not(.family-coral) #tabs button:before{content:'';display:block;width:28px;height:28px;flex:none;background:var(--coral-dark);mask:var(--section-icon) center/contain no-repeat}body:not(.family-coral) #tabs{background:#c9342d;border:0}body:not(.family-coral) #tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:white;min-height:54px;box-shadow:none}body:not(.family-coral) #tabs button:before{width:20px;height:20px;background:white}body:not(.family-coral) #tabs button[aria-current]{box-shadow:inset 0 -3px #fff;color:white}body:not(.family-coral) #content article:not(.profile-hero),body:not(.family-coral) #content .outing-gallery{border:1px solid #e4e7eb;border-radius:14px;background:#fff;box-shadow:0 2px 8px #18202a09}body #content input:not([type=checkbox]):not([type=radio]),body #content textarea,body #content select{border-color:#c5cbd1;border-radius:10px}body #content button.primary:not(.attendance-cta):not(.roster-present):not(.roster-absent){background:#c9342d;border-color:#c9342d;color:#fff}body #content .monitor-roster-heading button{background:#dfff19!important;color:#111!important}body #content .monitor-roster-card{border-left:4px solid #d94137!important}body #content .roster-summary{background:#eef0f2}body #content .family-health-information{grid-column:1/-1;--family-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2011a8%208%200%200%201-8%208H4l2-4a8%208%200%201%201%2014-4zM8%2011h8M8%2014h5%22%2F%3E%3C%2Fsvg%3E")}body #content .family-health-information textarea{min-height:94px;width:100%;box-sizing:border-box}body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password]){border:0;background:#fff;box-shadow:0 12px 28px #29354410;border-radius:20px}body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password])>button{background:#c9342d;border:0;color:white;border-radius:12px}body #content:has(>article input[autocomplete=new-password])>article{border:0;border-radius:20px;background:white;box-shadow:0 8px 24px #29354410}body #content:has(>article input[autocomplete=new-password])>article button.primary{background:#c9342d;color:white;border-color:#c9342d}body [data-section=inicio]{--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%209-7%209%207v10H3zM9%2020v-6h6v6%22%2F%3E%3C%2Fsvg%3E")}body [data-section=avisos]{--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%207-3%209h18c0-2-3-2-3-9M10%2021h4%22%2F%3E%3C%2Fsvg%3E")}body [data-section=fotos]{--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%228%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m3%2016%206-6%206%206%203-3%203%203%22%2F%3E%3C%2Fsvg%3E")}body :is([data-section=mi-grupo],[data-section=grupos],[data-section=cambio-de-grupo]){--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M2%2020v-2a6%206%200%200%201%2012%200v2M16%204a3%203%200%200%201%200%206M16%2014a5%205%200%200%201%206%205%22%2F%3E%3C%2Fsvg%3E")}body [data-section=niveles]{--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2021h8M12%2015v6M7%204h10v7a5%205%200%200%201-10%200V4zM7%206H3v2a5%205%200%200%200%204%205M17%206h4v2a5%205%200%200%201-4%205%22%2F%3E%3C%2Fsvg%3E")}body [data-section=observaciones]{--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2011a8%208%200%200%201-8%208H4l2-4a8%208%200%201%201%2014-4zM8%2011h8M8%2014h5%22%2F%3E%3C%2Fsvg%3E")}body [data-section=gestion]{--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M3%2010h18M7%2015h3%22%2F%3E%3C%2Fsvg%3E")}body [data-section=accesos]{--section-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%2216%22%20height%3D%2211%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%2010V7a4%204%200%200%201%208%200v3M12%2014v3%22%2F%3E%3C%2Fsvg%3E")}@media(max-width:600px){body:is(.monitor-coral,.admin-coral) main{padding-bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:is(.monitor-coral,.admin-coral) #tabs button{min-height:54px!important}body:not(.family-coral) #content>.profile-hero{min-height:108px!important}body:not(.family-coral) #content .shortcuts button{min-height:74px!important}}
+body.family-coral #content .family-profile-details>details:is(.family-group-preference,.family-health-information):not([open]){grid-column:auto}body.family-coral #content .family-profile-details>details:is(.family-group-preference,.family-health-information)[open]{grid-column:1/-1}body.family-coral #content .family-jacket-row{grid-column:1/-1;border:0;border-radius:11px;background:#fff0ee;padding:8px 10px;margin:4px 0;min-width:0}body.family-coral #content .family-jacket-row>label{display:flex;align-items:center;gap:10px;margin:0;min-height:36px;font-weight:750;font-size:15px}body.family-coral #content .family-jacket-row input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:#c9342d}body.family-coral #content .family-jacket-row small:empty{display:none}
+body.family-coral #content .family-profile-details>.family-jacket-row{grid-column:auto;margin:0;min-height:50px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:7px 9px}body.family-coral #content .family-profile-details>.family-jacket-row>label{font-size:clamp(13px,3.6vw,16px);line-height:1.2;gap:7px;min-height:36px}body.family-coral #content .family-profile-details>details.family-health-information{grid-column:1/-1!important}body.family-coral #content .family-profile-details>.family-jacket-row input[type=checkbox]{width:20px;height:20px}
+.grclub-backup-note{max-width:640px;margin:18px auto;padding:16px;border:1px solid #e6463c;border-radius:12px;background:#fff0ee;color:#7b221d} </style><header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTE4Ij48cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjExOCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjAiIHk9IjgzIiB0ZXh0TGVuZ3RoPSI3NTQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTEiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkdSYW5hZGFTUE9SVDwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjEwOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiNmYTE0MjgiPkNsdWI8L3RleHQ+PC9zdmc+" alt="GranadaSPORT Club"><strong class="club-wordmark" aria-label="GranadaSPORT Club"><b>G</b>Ranada<span>SPORT</span><em>Club</em></strong></div><small>Gestión de jornadas de esquí</small></header><main><nav id="roles"></nav><div id="status"></div><nav id="tabs"></nav><section id="content"></section></main><footer></footer><script>const BACKUP_URL=''; // Activar solo tras autorizar y verificar el servidor independiente.
+async function backupFetch(options){
+ if(!BACKUP_URL)throw Error('Servidor alternativo pendiente de activación.');
+ const payload=JSON.parse(options.body||'{}');payload.backup=1;
+ if(payload.familyActivation){const a=payload.familyActivation;const pin=String(a.pin||'');if(!/^\d{4}$/.test(pin))throw Error('El PIN debe tener cuatro cifras.');a.token=await familyCredential(a.phone,pin);delete a.pin;}
+ return fetch(BACKUP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',redirect:'follow'});
+}
+
+if(!BACKUP_URL){document.getElementById("content").innerHTML='<article class="grclub-backup-note"><h2>GRClub · Acceso alternativo</h2><p>La interfaz de respaldo está publicada. La conexión segura al servidor del club está pendiente de autorización y verificación.</p><p>No introduzcas claves ni datos personales en esta página hasta que esté habilitada.</p></article>';}else{
+const $ = selector => document.querySelector(selector);
+let session, local, page, season, day, busy = false, message = '';
+let navigationSession = '';
+const levelGuide = [
+  ['0','Iniciación','Llano','Muy lento'],
+  ['A1','Freno en cuña','Alfombras','Muy lento'],
+  ['A2','Freno y giro en cuña','Alfombras','Muy lento'],
+  ['B1','Freno y giro en cuña','Borreguiles','Muy lento','green'],
+  ['B2','Freno y giro en cuña','Borreguiles / Perdiz','Lento','green'],
+  ['B3','A veces hago paralelo','Silla Veleta','Moderado','blue'],
+  ['B4','Muchas veces en paralelo','Río / Montebajo','Ágil','blue'],
+  ['C1','Paralelo','Cauchiles','Ágil','blue'],
+  ['C2','Paralelo / Viraje corto','Zayas','Rápido','red'],
+  ['C3','Paralelo / Conducido','Laguna','Rápido','red'],
+  ['D','Cambio de ritmo','Negras','Muy rápido','black']
+];
+const levels = levelGuide.map(row => row[0]);
+
+function navigationState(anchor = false) {
+  return {grclub:navigationSession, anchor, page};
+}
+function startNavigation() {
+  navigationSession = crypto.randomUUID();
+  history.replaceState(navigationState(true),'');
+  history.pushState(navigationState(),'');
+}
+function navigate(name) {
+  if (page === name) return;
+  if (navigationSession) history.replaceState(navigationState(),'');
+  page = name;
+  if (navigationSession) history.pushState(navigationState(),'');
+  render();
+  window.scrollTo(0,0);
+}
+addEventListener('popstate',event => {
+  if (!session || !navigationSession) return;
+  const target = event.state;
+  if (target?.grclub !== navigationSession || target.anchor) {
+    page = 'Inicio';
+    history.pushState(navigationState(),'');
+  } else {
+    page = target.page;
+  }
+  render();
+  window.scrollTo(0,0);
+});
+
+function renderLevelGuide(parent) {
+  button(parent,'← Niveles',() => history.back());
+  const container = node(parent,'div');
+  container.className = 'levels-guide';
+  const table = node(container,'table');
+  const head = node(node(table,'thead'),'tr');
+  for (const label of ['Nivel','¿Qué hago?','Pistas','Ritmo']) {
+    node(head,'th',label).scope = 'col';
+  }
+  const body = node(table,'tbody');
+  for (const [level,description,slope,pace,color] of levelGuide) {
+    const row = node(body,'tr');
+    node(row,'th',level).scope = 'row';
+    node(row,'td',description);
+    node(row,'td',slope).className = color || '';
+    node(row,'td',pace);
+  }
+}
+const database = new Promise((resolve,reject) => {
+  const request = indexedDB.open('grclub-app',1);
+  request.onupgradeneeded = () => request.result.createObjectStore('accounts');
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error);
+});
+async function store(method, ...arguments_) {
+  const db = await database;
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction('accounts', method === 'get' ? 'readonly' : 'readwrite');
+    const req = tx.objectStore('accounts')[method](...arguments_);
+    tx.oncomplete = () => resolve(req.result);
+    tx.onabort = () => reject(tx.error);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function saveLocal(data) {
+  if (session.phoneLogin) return;
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  const ciphertext = await crypto.subtle.encrypt({name:'AES-GCM',iv},session.encryption,bytes);
+  await store('put',{iv,ciphertext},session.key);
+}
+async function loadLocal(key,encryption) {
+  const record = await store('get',key);
+  if (!record) return {pending:[],failed:[],view:null};
+  const bytes = await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},encryption,record.ciphertext);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function node(parent, tag, text) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  parent.append(element);
+  return element;
+}
+function button(parent, text, click, primary = false) {
+  const element = node(parent,'button',text);
+  element.type = 'button';
+  element.classList.toggle('primary',primary);
+  element.onclick = click;
+  return element;
+}
+function field(parent, label, type, choices) {
+  const wrapper = node(parent,'label',label + ' ');
+  const element = node(wrapper,choices ? 'select' : type === 'textarea' ? 'textarea' : 'input');
+  if (choices) {
+    for (const [value,name] of choices) node(element,'option',name).value = value;
+  } else if (type !== 'textarea') element.type = type;
+  return element;
+}
+function form(parent, title, fields, submit) {
+  const panel = node(parent,'article');
+  node(panel,'h3',title);
+  const elements = Object.fromEntries(fields.map(([key,label,type,choices]) => [key,field(panel,label,type,choices)]));
+  button(panel,'Guardar',() => {
+    try {
+      submit(Object.fromEntries(Object.entries(elements).map(([key,element]) =>
+        [key,element.type === 'checkbox' ? element.checked : element.type === 'number' ? Number(element.value) : element.value.trim()])));
+    } catch (error) {
+      message = error.message;
+      $('#status').textContent = message;
+    }
+  },true);
+}
+function options(items, label = x => x.name || x.id) {
+  return items.map(x => [x.id,label(x)]);
+}
+async function request(extra) {
+  const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:session.email,token:session.token,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
+  const result = await response.json();
+  if (result.error) {
+    const error = new Error(result.error);
+    error.denied = result.error === 'Acceso denegado' || result.error.startsWith('Acceso bloqueado');
+    throw error;
+  }
+  return result;
+}
+function photoDraftOpen() {
+  return [...document.querySelectorAll('.photo-file-picker')].some(picker => picker.dataset.selecting || picker.files.length) || Boolean(document.querySelector('.photo-upload-card input:checked,.photo-upload-card[data-files-selected=true],.outing-gallery[open]'));
+}
+function renderAfterSync() { if (!session || (!photoDraftOpen() && !document.querySelector('.family-profile-details details[open] form[data-editing]'))) render(); }
+async function sync() {
+  if (!session || busy || !navigator.onLine) return;
+  busy = true;
+  try {
+    do {
+      const result = await request({operations:local.pending.slice(0,25)});
+      const completed = new Set(result.results.map(x => x.id));
+      local.failed.push(...result.results.filter(x => x.error).map(x =>
+        ({...x, operation:local.pending.find(op => op.id === x.id)})));
+      local.pending = local.pending.filter(x => !completed.has(x.id));
+      local.view = result.view;
+      await saveLocal(local);
+    } while (local.pending.length);
+    message = '';
+  } catch (error) {
+    message = error.message;
+    if (error.denied) {
+      await store('delete',session.key);
+      session = undefined;
+    }
+  } finally {
+    busy = false;
+    renderAfterSync();
+  }
+}
+async function queue(type,data) {
+  if (busy) return;
+  busy = true;
+  const op = {id:crypto.randomUUID(),type,data};
+  try {
+    const updated = {...local,pending:[...local.pending,op]};
+    await saveLocal(updated);
+    local = updated;
+  } catch {
+    message = 'No se pudo guardar en el dispositivo.';
+  } finally {
+    busy = false;
+    render();
+  }
+  await sync();
+}
+function groupSheetImport(parent, season) {
+  const panel = node(parent,'article');
+  node(panel,'h3','Grupos y monitores desde Google Sheets');
+  const link = node(panel,'a','Abrir hoja de carga');
+  link.href = 'https://docs.google.com/spreadsheets/d/18ciUQODkOjNsT4_mkRnRKW7BuGATYDvguuButSrkpTs/edit#gid=2402';
+  link.target = '_blank';
+  link.rel = 'noopener';
+  node(panel,'p','Pega una fila por grupo en CARGA_GRUPOS y revisa el listado antes de importarlo.');
+  const resultPanel = node(panel,'div');
+  resultPanel.setAttribute('aria-live','polite');
+  const review = button(panel,'Revisar listado',async () => {
+    if (busy) return;
+    busy = true;
+    review.disabled = true;
+    resultPanel.textContent = 'Leyendo Google Sheets…';
+    try {
+      const result = await request({operations:[{id:crypto.randomUUID(),type:'previewSheetGroups',data:{season}}]});
+      const preview = result.results[0];
+      if (!preview?.ok) throw Error(preview?.error || 'No se pudo revisar el listado');
+      resultPanel.replaceChildren();
+      const list = node(resultPanel,'ul');
+      for (const group of preview.groups) node(list,'li',
+        group.action + ' · ' + group.name + ' · ' + group.monitorName + ' (' + group.monitor + ') · ' + group.limit + ' plazas');
+      if (!preview.groups.some(group => group.action !== 'Sin cambios')) return;
+      const operation = {id:crypto.randomUUID(),type:'applySheetGroups',data:{season,version:preview.version}};
+      const apply = button(resultPanel,'Importar grupos',async () => {
+        if (busy) return;
+        busy = true;
+        apply.disabled = true;
+        try {
+          const result = await request({operations:[operation]});
+          const outcome = result.results[0];
+          if (!outcome?.ok) throw Error(outcome?.error || 'No se pudo importar el listado');
+          local.view = result.view;
+          await saveLocal(local);
+          message = 'Grupos importados';
+          render();
+        } catch (error) {
+          node(resultPanel,'p',error.message);
+          apply.disabled = false;
+        } finally {
+          busy = false;
+        }
+      },true);
+    } catch (error) {
+      resultPanel.textContent = error.message;
+    } finally {
+      review.disabled = false;
+      busy = false;
+    }
+  });
+  review.before(resultPanel);
+}
+
+const bannerLogo = document.querySelector('.brand img');
+if (bannerLogo) {
+  const hideBrokenLogo = () => {bannerLogo.hidden = true};
+  bannerLogo.addEventListener('error',hideBrokenLogo);
+  if (bannerLogo.complete && !bannerLogo.naturalWidth) hideBrokenLogo();
+}
+function render() {
+  document.body.classList.remove('family-coral','monitor-coral','admin-coral');
+  const p = $('#content'), tabs = $('#tabs'), bar = $('#roles');
+  for (const element of [p,tabs,bar]) element.replaceChildren();
+  tabs.hidden = true;
+  $('#status').textContent = [navigator.onLine ? 'Con red' : 'Sin cobertura',
+    session && local.pending.length ? local.pending.length + ' por sincronizar' : '',
+    session && local.failed.length ? 'Cambio sin guardar · ' + local.failed.at(-1).error : '',message].filter(Boolean).join(' · ');
+  const syncStatus = $('#status');
+  syncStatus.classList.toggle('club-sync-pending',Boolean(session && local.pending.length && !local.failed.length));
+  if (session && !navigator.onLine && local.pending.length && !local.failed.length) {
+    const count = local.pending.length;
+    syncStatus.textContent = count + (count === 1 ? ' cambio guardado en el móvil' : ' cambios guardados en el móvil');
+    node(syncStatus,'span','Se enviarán al recuperar conexión');
+    if (message) node(syncStatus,'span',message);
+  }
+  if (!session) {
+    if (familyActivationCode) { renderFamilyActivation(p); return; }
+    if (familyRequestScreen) { renderFamilyRequest(p); return; }
+    if (forgotScreen) { renderForgotAccess(p); return; }
+    if (!loginScreen && !requestedApproval) { const card=node(p,'article');card.className='grclub-welcome';node(card,'h2','Bienvenido a GRClub');node(card,'p','Acceso a la app de GranadaSPORT Club.');button(card,'Activar mi cuenta',()=>{familyRequestScreen=true;render();},true);button(card,'Ya tengo cuenta · Entrar',()=>{loginScreen=true;render();});return; }
+    if (requestedApproval) node(p,'p','Entra como Administración para comprobar y autorizar la solicitud.');
+    const email = field(p,'Teléfono o correo','email');
+    email.type = 'text';
+    email.autocomplete = 'username';
+    if(loginPhone&&!requestedApproval)email.value=loginPhone;
+    const token = field(p,'Clave o PIN de acceso','password');
+    email.addEventListener('input',()=>{token.inputMode=mobileForFamily(email.value) || email.value.trim().toLowerCase()==='adm' ? 'numeric' : 'text';});
+    button(p,'Entrar',async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const phone = mobileForFamily(email.value);
+        const address = phone || email.value.trim().toLowerCase();
+        const loginToken = phone ? await familyCredential(phone,token.value) : token.value.trim();
+        const key = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(address + ':' + loginToken))),
+          byte => byte.toString(16).padStart(2,'0')).join('');
+        const rawKey = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grclub-cache:' + address + ':' + loginToken));
+        const encryption = await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['encrypt','decrypt']);
+        local = phone || address === 'adm' ? {pending:[],failed:[],view:null} : await loadLocal(key,encryption);
+        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm')};
+        page = 'Inicio';
+        season = day = undefined;
+        startNavigation();
+        message = '';
+      } catch {
+        message = 'Almacenamiento local no disponible.';
+      } finally {
+        busy = false;
+        render();
+      }
+      await sync();
+    },true);
+    if (!requestedApproval) { button(p,'¿Olvidé mi clave?',()=>{loginPhone=mobileForFamily(email.value)?email.value:'';forgotScreen=true;render();});button(p,'Primera vez · Activar mi cuenta',()=>{familyRequestScreen=true;render();}); }
+    return;
+  }
+  button(bar,'Salir',async () => {
+    if (busy) return;
+    if (local.pending.length && !confirm('Salir y borrar los cambios pendientes de este dispositivo?')) return;
+    await store('delete',session.key);
+    session = undefined;
+    navigationSession = '';
+    render();
+  });
+  if (local.pending.length) button(bar,'Sincronizar',sync);
+  if (local.failed.length) button(bar,'Quitar aviso',async () => {
+    local.failed = [];
+    await saveLocal(local);
+    render();
+  });
+  const view = local.view;
+  if (!view) {
+    node(p,'p','La primera entrada requiere conexión.');
+    return;
+  }
+  rememberAccess();
+  node(bar,'span',view.actor.role);
+  const admin = view.actor.role === 'Dirección', family = view.actor.role === 'Familias';
+  if(requestedApproval && admin) { document.body.classList.add('admin-coral'); renderFamilyApproval(p); return; }
+  document.body.classList.add(family ? 'family-coral' : admin ? 'admin-coral' : 'monitor-coral');
+  const pages = admin ? ['Inicio','Grupos','Gestión','Accesos','Asistencia','Niveles','Cambio de grupo','Observaciones','Avisos','Fotos'] :
+    family ? ['Inicio','Avisos','Fotos'] : ['Inicio','Mi grupo','Cambio de grupo','Observaciones','Avisos','Fotos'];
+  if (!admin && !family && ['Asistencia','Niveles'].includes(page)) page = 'Mi grupo';
+  if (!pages.includes(page) && (page !== 'INFO de Niveles' || family)) page = 'Inicio';
+  const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(new Date()).map(({type,value}) => [type,value]));
+  const today = [dateParts.year,dateParts.month,dateParts.day].join('-');
+  const nav = admin ? ['Inicio','Grupos','Gestión','Accesos','Avisos'] : family ? pages : ['Inicio','Mi grupo','Fotos'];
+  const go = navigate;
+  for (const name of nav) {
+    const item = button(tabs,name,() => go(name),page===name);
+    item.dataset.section=navSection(name);
+    if (page===name) item.setAttribute('aria-current','page');
+  }
+  tabs.hidden = false;
+  if (!view.seasons.some(x => x.id === season)) {
+    const open = view.seasons.filter(x => !x.closed);
+    season = open.find(x => view.days.some(d => d.season===x.id && d.date===today))?.id ||
+      open.find(x => view.people.some(person => person.season===x.id))?.id ||
+      open[0]?.id || view.seasons[0]?.id;
+  }
+  const seasonField = field(p,'Temporada','',options(view.seasons,x => x.id + (x.closed ? ' · cerrada' : '')));
+  seasonField.value = season || '';
+  seasonField.onchange = () => {season=seasonField.value;day=undefined;render();history.replaceState(navigationState(),'');};
+  const days = view.days.filter(x => x.season === season).sort((a,b) => a.date.localeCompare(b.date));
+  if (!days.some(x => x.id === day)) day =
+    (days.find(x => x.date===today) || days.find(x => x.date>today) || days.at(-1))?.id;
+  const photoPage = !admin && !family && page === 'Fotos';
+  const dayField = field(p,'Jornada','',days.length ? options(days,x => (x.date===today ? 'Hoy · ' : '') + x.date) : [['','Sin jornadas']]);
+  if (photoPage) dayField.closest('label').classList.add('hide-photo-jornada');
+  dayField.value = day || '';
+  dayField.onchange = () => {day=dayField.value;render();history.replaceState(navigationState(),'');};
+  dayField.disabled = !days.length;
+  dayField.closest('label').hidden = family;
+  const groups = view.groups.filter(x => x.season === season);
+  const people = view.people.filter(x => x.season === season);
+  const groupOptions = options(groups);
+  const seasonClosed = view.seasons.find(x => x.id === season)?.closed;
+  const records = (items, renderItem) => items.forEach(item => renderItem(node(p,'article'),item));
+  const personName = id => view.people.find(x => x.id === id)?.name || 'Deportista';
+  const groupInfo = id => groups.find(x => x.id === id);
+  const groupName = id => groupInfo(id)?.name || id;
+  const groupNumber = (group,index) => String(Number(group?.id?.match(/(\d+)$/)?.[1]) || index + 1) ||
+    String(index + 1).padStart(2,'0');
+  const groupLabel = group => {
+    const level = group.levels?.join(' / ') || 'Sin nivel';
+    return ['Gr ' + groupNumber(group,groups.indexOf(group)),group.monitorName || group.monitor || 'Monitor sin asignar','Nivel ' + level].join(' · ');
+  };
+  const moves = view.moves.filter(move => move.season === season ||
+    (!move.season && groups.some(group => group.id === move.from)));
+  function moveCard(card,move) {
+    node(card,'h3',move.name || personName(move.person));
+    node(card,'p',groupName(move.from) + ' → ' + groupName(move.to));
+    node(card,'p',move.status);
+    if (move.status !== 'Pendiente' || seasonClosed || !(move.canResolve ?? admin)) return;
+    const actions = node(card,'div');
+    actions.className = 'move-actions';
+    button(actions,'Aceptar',() => queue('resolve',{move:move.id,status:'Autorizado'}),true);
+    button(actions,'Denegar',() => queue('resolve',{move:move.id,status:'Rechazado'}));
+  }
+  function personCard(card,x) {
+    node(card,'h3',x.name);
+    node(card,'p',groupName(x.group) + (family && x.familyDetails ? '' : ' · Nivel ' + (x.level === '0' ? '0 · Iniciación' : x.level)));
+    const group = groupInfo(x.group);
+    if (family) node(card,'p','Monitor: ' + (group?.monitorName || 'Sin asignar'));
+    if (!family) { if(admin && x.hasJacket) node(card,'p','Tiene chaqueta del club'); return; }
+    const attendance = node(card,'ol');
+    attendance.className = 'family-attendance';
+    attendance.setAttribute('aria-label','Asistencia en las cinco subidas');
+    for (let index = 0; index < 5; index++) {
+      const outing = days[index];
+      const result = view.attendance.find(mark => mark.person === x.id && mark.day === outing?.id)?.value;
+      const symbol = result === 'P' ? '✓' : result === 'F' ? 'F' : '–';
+      const box = node(attendance,'li');
+      box.dataset.mark = result || '';
+      const state = result === 'P' ? 'asistió' : result === 'F' ? 'faltó' : outing ? 'sin marcar' : 'sin programar';
+      box.title = [outing?.date,state].filter(Boolean).join(' · ');
+      box.setAttribute('aria-label','Subida ' + (index + 1) + ': ' + box.title);
+      node(box,'small','Subida ' + (index + 1));
+      node(box,'strong',symbol).setAttribute('aria-hidden','true');
+    }
+    demoFamilyProfile(card,x);
+    const details = node(card,'details');
+    node(details,'summary','Observaciones de ' + athleteGivenName(x.name));
+    const observations = view.notes.filter(note => note.person === x.id);
+    for (const note of observations.slice().reverse()) {
+      const date = view.days.find(d => d.id === note.day)?.date;
+      if (date) node(details,'small',date);
+      node(details,'p',note.value);
+    }
+    if (!observations.length) node(details,'p','Todavía no hay observaciones.');
+  }
+  const pendingValue = (type,id) => [...local.pending].reverse().find(x => x.type===type && x.data.person===id && x.data.day===day)?.data.value;
+  const heading = node(p,'h2',page);
+  if (page === 'Mi grupo' && !admin && !family) {
+    const title = node(p,'div'); title.className = 'monitor-roster-heading';
+    title.append(heading);
+    button(title,'INFO de Niveles',() => go('INFO de Niveles'),true);
+  }
+
+  switch (page) {
+    case 'Accesos':
+      accessPanel(p);
+      break;
+    case 'Inicio': {
+      if (admin) { demoExperienceReview(p,people); demoFamilyIssueReview(p,people,view.familyIssues); familyPreferencesReview(p,people); familyHealthReview(p,people); }
+      const mine = groups.filter(group => group.mine || group.monitor === view.actor.email);
+      const hero = node(p,'article');
+      hero.className = 'profile-hero' + (!admin && !family ? ' monitor-home-hero' : '');
+      if (!admin && !family) heading.classList.add('monitor-home-title');
+      if (family) heading.classList.add('family-home-title');
+      const copy = node(hero,'div'); copy.className = 'club-hero-copy';
+      const group = !admin && !family ? mine[0] : null;
+      const title = family ? 'Mis deportistas' : admin ? 'Administración' : group ? group.monitorName || group.monitor || 'Monitor' : 'Sin grupo asignado';
+      node(copy,'h3',title);
+      if (group) node(copy,'div','Nivel ' + (group.levels?.join(' / ') || 'sin asignar'));
+      const totalLabel = people.length === 1 ? 'deportista' : 'deportistas';
+      const currentDay = days.find(d => d.id === day);
+      if (group) node(copy,'span',people.length + ' ' + totalLabel);
+      if (currentDay && admin) node(copy,'time',currentDay.date).dateTime = currentDay.date;
+      const badge = node(hero,'div'); badge.className = 'club-hero-number';
+      if (group) node(badge,'span','Grupo');
+      node(badge,'strong',group ? String(groupNumber(group,groups.indexOf(group))).padStart(2,'0') : String(people.length));
+      if (!group) node(badge,'span',totalLabel);
+      if (!family) {
+        const cta = button(p,admin ? '✓ Pasar lista' : 'Mi grupo',() => go(admin ? 'Asistencia' : 'Mi grupo'),true);
+        cta.classList.add('attendance-cta');
+      }
+      const shortcuts = node(p,'div');
+      shortcuts.className = admin || family ? 'shortcuts' : 'shortcuts monitor-shortcuts';
+      const icons = {'Mi grupo':'♙','Grupos':'♙','Gestión':'▤','Accesos':'⚿','Niveles':'↗','Cambio de grupo':'⇄','Observaciones':'✎','Fotos':'▣','Avisos':'⚑'};
+      for (const name of pages.filter(name => !['Inicio','Asistencia','Mi grupo'].includes(name))) {
+        const shortcut = button(shortcuts,name,() => go(name));
+        shortcut.dataset.section=navSection(name);
+        const icon = document.createElement('span');
+        icon.textContent = icons[name] || '•';
+        icon.setAttribute('aria-hidden','true');
+        shortcut.prepend(icon);
+      }
+      const incoming = moves.filter(move => move.status === 'Pendiente' && (move.canResolve ?? admin));
+      if (incoming.length) {
+        node(p,'h3','Solicitudes de cambio de grupo');
+        records(incoming,(card,move) => {card.classList.add('incoming');moveCard(card,move)});
+      }
+      if (admin || family) records(people,personCard);
+      break;
+    }
+    case 'Mi grupo': {
+      const summary = node(p,'div'); summary.className = 'roster-summary';
+      const group = groups.find(item => item.mine);
+      if (group) node(summary,'b',group.name + ' · ' + people.length + (people.length === 1 ? ' deportista' : ' deportistas'));
+      const attendance = new Map(view.attendance.filter(mark => mark.day === day).map(mark => [mark.person,mark.value]));
+      const marks = new Map(people.map(person => [person.id,pendingValue('attendance',person.id) || attendance.get(person.id) || '?']));
+      const values = [...marks.values()];
+      if (day) node(summary,'div',values.filter(value => value === 'P').length + ' presentes · ' + values.filter(value => value === 'F').length + ' faltas · ' + values.filter(value => value === '?').length + ' sin marcar');
+      if (!people.length) node(p,'p','No hay deportistas en tu grupo.');
+      records(people,(card,person) => {
+        card.className = 'monitor-roster-card';
+        node(card,'h3',person.name);
+        const controls = node(card,'div'); controls.className = 'monitor-roster-controls';
+        const status = marks.get(person.id);
+        const currentLevel = pendingValue('level',person.id) || person.level || '';
+        if (seasonClosed || !day) { node(controls,'span','Nivel ' + (currentLevel || 'sin asignar')); return; }
+        const present = button(controls,'✓',() => queue('attendance',{person:person.id,day,value:status === 'P' ? '?' : 'P'}));
+        present.className = 'roster-present';
+        present.setAttribute('aria-label','Presente · ' + person.name);
+        present.setAttribute('aria-pressed',String(status === 'P'));
+        const absent = button(controls,'Falta',() => queue('attendance',{person:person.id,day,value:status === 'F' ? '?' : 'F'}));
+        absent.className = 'roster-absent';
+        absent.setAttribute('aria-label','Falta · ' + person.name);
+        absent.setAttribute('aria-pressed',String(status === 'F'));
+        const select = field(controls,'Nivel','',levels.map(level => [level,level]));
+        select.setAttribute('aria-label','Nivel de ' + person.name);
+        if (!levels.includes(currentLevel)) node(select,'option',currentLevel || 'Sin asignar').value = currentLevel;
+        select.value = currentLevel;
+        select.onchange = () => {
+          const newLevel = select.value;
+          if (newLevel === currentLevel) return;
+          if (busy || !confirm('¿Cambiar el nivel de ' + person.name + ' a ' + newLevel + '?')) {select.value = currentLevel; return;}
+          queue('level',{person:person.id,day,value:newLevel});
+        };
+      });
+      break;
+    }
+    case 'Grupos': {
+      const sorted = [...groups].sort((a,b) => a.name.localeCompare(b.name,'es',{numeric:true}));
+      if (!sorted.length) node(p,'p','No hay grupos en esta temporada.');
+      for (const group of sorted) {
+        const members = people.filter(person => person.group === group.id).sort((a,b) => a.name.localeCompare(b.name,'es'));
+        const details = node(node(p,'article'),'details');
+        node(details,'summary',group.name + ' · ' + members.length + (members.length === 1 ? ' deportista' : ' deportistas'));
+        details.open = true;
+        node(details,'p',group.monitorName || 'Monitor sin asignar');
+        if (!members.length) { node(details,'p','Grupo sin deportistas'); continue; }
+        const table = node(details,'table'); table.className = 'group-roster';
+        const head = node(node(table,'thead'),'tr');
+        for (const label of ['Deportista','Edad','Nivel']) node(head,'th',label).scope = 'col';
+        const body = node(table,'tbody');
+        for (const person of members) {
+          const row = node(body,'tr');
+          node(row,'td',person.name);
+          const age = person.age ?? person.edad;
+          node(row,'td', age != null && age !== '' ? String(age) : 'Sin registrar');
+          node(row,'td',person.level || 'Sin asignar');
+        }
+      }
+      break;
+    }
+    case 'Gestión':
+      form(p,'Nueva temporada',[['id','Identificador','text']],d => queue('season',d));
+      if (!season || seasonClosed) break;
+      groupSheetImport(p, season);
+      form(p,'Nuevo grupo',[['id','Identificador','text'],['name','Nombre','text'],['monitor','Correo del monitor','email'],
+        ['limit','Capacidad','number'],['underFive','Deportistas menores de cinco años','checkbox']],d => queue('group',{...d,season}));
+      form(p,'Nueva jornada',[['id','Identificador','text'],['date','Fecha','date']],d => queue('day',{...d,season}));
+      form(p,'Importar una copia de las inscripciones',[['raw','Filas sin cabecera · ID;Nombre;Correo familia;ID grupo','textarea']],d => {
+        const rows = d.raw.split(/\r?\n/).filter(Boolean).map(line => {
+          const columns = line.split(';').map(x => x.trim());
+          if (columns.length !== 4 || !groupOptions.some(([id]) => id === columns[3])) throw Error('Revisa el formato y el grupo de cada fila.');
+          const [id,name,family,group] = columns;
+          return {id,name,family,group};
+        });
+        queue('import',{rows});
+      });
+      button(p,'Cerrar temporada',() => {
+        if (confirm('¿Cerrar la temporada ' + season + '?')) queue('close',{season});
+      });
+      break;
+    case 'INFO de Niveles':
+      renderLevelGuide(p);
+      break;
+    case 'Asistencia':
+    case 'Niveles':
+    case 'Observaciones':
+    case 'Cambio de grupo':
+      if (page === 'Niveles') button(p,'INFO de Niveles',() => go('INFO de Niveles'),true);
+      records(people,(card,x) => {
+        node(card,'h3',x.name);
+        if (seasonClosed || (!day && page !== 'Cambio de grupo')) return;
+        if (page === 'Asistencia') {
+          const value = pendingValue('attendance',x.id) || view.attendance.find(a => a.person===x.id && a.day===day)?.value || '?';
+          const check = button(card,value === 'P' ? '☑' : '☐',() =>
+            queue('attendance',{person:x.id,day,value:value==='P'?'?':'P'}),value==='P');
+          check.classList.add('attendance-check');
+          check.setAttribute('aria-label','Marcar asistencia de ' + x.name);
+          check.setAttribute('aria-pressed',String(value==='P'));
+          const absent = button(card,'Falta',() =>
+            queue('attendance',{person:x.id,day,value:value==='F'?'?':'F'}),value==='F');
+          absent.setAttribute('aria-pressed',String(value==='F'));
+        }
+        if (page === 'Niveles') {
+          const select = field(card,'Nivel','',levels.map(l => [l,l]));
+          const currentLevel = pendingValue('level',x.id) || x.level;
+          if (!levels.includes(currentLevel)) node(select,'option',currentLevel + ' · Nivel anterior').value = currentLevel;
+          select.value = currentLevel;
+          button(card,'Guardar nivel',() => queue('level',{person:x.id,day,value:select.value}));
+        }
+        if (page === 'Observaciones') {
+          const note = field(card,admin ? 'Observación' : 'Observación Para la FAMILIA','textarea');
+          if (!admin) {
+            const reminder = document.createElement('strong');
+            reminder.className = 'family-note-reminder';
+            reminder.textContent = '(Escribe SIEMPRE en POSITIVO y EDUCADAMENTE)';
+            note.before(reminder);
+          }
+          button(card,admin ? 'Guardar observación' : 'Enviar observación a la Familia',
+            () => queue('note',{person:x.id,day,value:note.value.trim()}));
+        }
+        if (page === 'Cambio de grupo') {
+          const destinations = groups.filter(group => group.id !== x.group);
+          const select = field(card,'Destino','', [['','Selecciona un grupo'],...options(destinations,groupLabel)]);
+          const send = button(card,'Solicitar cambio',() => queue('propose',{person:x.id,group:select.value}));
+          send.disabled = true;
+          select.onchange = () => {send.disabled = !select.value};
+        }
+      });
+      if (page === 'Observaciones') records(view.notes.filter(n => n.day===day),(c,n) => node(c,'p',personName(n.person) + ' · ' + n.value));
+      if (page === 'Cambio de grupo' && moves.length) {
+        node(p,'h3','Solicitudes');
+        records(moves,moveCard);
+      }
+      break;
+    case 'Avisos':
+      if (admin && season && !seasonClosed) form(p,'Nuevo aviso',
+        [['value','Mensaje','textarea'],['group','Destinatarios','',[['','Toda la temporada'],...groupOptions]]],d => queue('notice',{...d,season}));
+      const notices = view.notices.filter(n => n.season===season);
+      if (!notices.length) node(p,'p','No hay avisos de Administración.');
+      records(notices,(c,n) => {node(c,'small','Administración');node(c,'p',n.value)});
+      break;
+    case 'Fotos': {
+      const photoDay = day;
+      if (!admin && !family) {
+        const assignedGroup = groups.find(group => group.mine);
+        if (assignedGroup && photoDay && !seasonClosed) {
+          const choice = field(p,'Subida','',days.map((outing,index) => [outing.id,'Subida ' + (index + 1) + ' · ' + outing.date]));
+          choice.value = photoDay;
+          choice.onchange = () => {dayField.value = choice.value; dayField.onchange();};
+          monitorPhotoForm(p,assignedGroup,photoDay,people,view.consents || []);
+        }
+        else node(p,'p','Selecciona una jornada activa de tu grupo.');
+      }
+      if (admin && day && !seasonClosed) form(p,'Registrar una fotografía privada',
+        [['file','ID de archivo en Drive','text'],['group','Grupo','',groupOptions],
+          ['ids','IDs de deportistas separados por coma','text']],d =>
+          queue('photo',{file:d.file,group:d.group,day,people:d.ids.split(',').map(s=>s.trim()).filter(Boolean)}));
+      if (admin) records(people,(c,x) => node(c,'p',x.name + ' · ' + x.id));
+      const published = view.photos.filter(photo => photo.day === photoDay).reverse();
+      const gallery = node(p,'details'); gallery.className = 'outing-gallery';
+      node(gallery,'summary','Galería (' + published.length + ')');
+      if (!published.length) node(gallery,'p','Aún no hay fotos en esta subida.');
+      if (admin) {
+        const byGroup = new Map();
+        for (const photo of published) {
+          if (!byGroup.has(photo.group)) byGroup.set(photo.group,[]);
+          byGroup.get(photo.group).push(photo);
+        }
+        for (const [group,album] of [...byGroup].sort(([a],[b]) => groupName(a).localeCompare(groupName(b),'es',{numeric:true}))) {
+          const details = node(gallery,'details'); details.className = 'outing-gallery'; details.dataset.photoGroup = group;
+          node(details,'summary',groupName(group) + ' · ' + album.length + (album.length === 1 ? ' foto' : ' fotos'));
+          photoGalleryGrid(details,album,photo => groupName(photo.group),true);
+        }
+      } else photoGalleryGrid(gallery,published,photo => groupName(photo.group),true);
+      break;
+    }
+
+  }
+}
+const photoPreviewCaches = new WeakMap();
+function getPhotoPreviews(photos) {
+  let cache = photoPreviewCaches.get(session);
+  if (!cache) {cache = new Map();photoPreviewCaches.set(session,cache);}
+  const key = photos.map(photo => photo.id).join(',');
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < 60000) return hit.result;
+  if (cache.size >= 24) cache.delete(cache.keys().next().value);
+  const result = request({thumbnails:photos.map(photo => photo.id)});
+  cache.set(key,{at:Date.now(),result});
+  result.catch(() => {if (cache.get(key)?.result === result) cache.delete(key);});
+  return result;
+}
+function photoGalleryGrid(parent, photos, label, canDelete = false) {
+  const grid = node(parent,'div'); grid.className = 'outing-gallery-grid';
+  const more = button(parent,'Cargar más fotos',loadNext);
+  more.hidden = true;
+  const galleryPreviews = new Map();
+  let offset = 0;
+  let pendingTiles;
+  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    if (!more.isConnected || more.hidden || (parent.tagName === 'DETAILS' && !parent.open)) return;
+    if (entries.some(entry => entry.isIntersecting)) loadNext();
+  },{rootMargin:'120px'}) : null;
+  async function loadNext() {
+    if (more.disabled || offset >= photos.length) return;
+    more.disabled = true;
+    observer?.unobserve(more);
+    more.hidden = true;
+    const batch = photos.slice(offset,offset+(offset ? 8 : 4));
+    try {
+      if (!pendingTiles) pendingTiles = batch.map(entry => {
+        const name = label(entry);
+        const tile = button(grid,'Ver foto · ' + name,async () => {
+          const dialog = node(document.body,'dialog'); dialog.className = 'photo-viewer';
+          button(dialog,'Cerrar',() => dialog.close());
+          dialog.addEventListener('close',() => {dialog.remove();tile.focus();},{once:true});
+          const controls = node(dialog,'div'); controls.className = 'photo-carousel-controls';
+          const stage = node(dialog,'div');
+          let index = photos.indexOf(entry), generation = 0;
+          const previous = button(controls,'Anterior',() => show(index - 1));
+          const position = node(controls,'span'); position.setAttribute('aria-live','polite');
+          const next = button(controls,'Siguiente',() => show(index + 1));
+          dialog.addEventListener('keydown',event => {
+            if (event.target.tagName === 'VIDEO') return;
+            if (event.key === 'ArrowLeft') show(index - 1);
+            if (event.key === 'ArrowRight') show(index + 1);
+          });
+          let swipe;
+          stage.addEventListener('touchstart',event => {swipe = event.changedTouches[0].clientX;},{passive:true});
+          stage.addEventListener('touchend',event => {
+            if (event.target.tagName === 'VIDEO') return;
+            const distance = event.changedTouches[0].clientX - swipe;
+            if (Math.abs(distance) > 45) show(index + (distance < 0 ? 1 : -1));
+          },{passive:true});
+          if (canDelete) {
+            const remove = button(dialog,'Borrar foto',async () => {
+              if (!confirm('¿Borrar esta foto de la galería?')) return;
+              remove.disabled = true;
+              try {
+                const photoId = photos[index].id;
+                const op = {id:crypto.randomUUID(),type:'deletePhoto',data:{photo:photoId}};
+                const result = await request({operations:[op]});
+                const outcome = result.results?.find(item => item.id === op.id);
+                if (!outcome?.ok) throw Error(outcome?.error || 'No se pudo borrar la foto.');
+                photoPreviewCaches.delete(session);
+                local.view.photos = local.view.photos.filter(photo => photo.id !== photoId);
+                await saveLocal(local).catch(console.error);
+                dialog.close();
+                render();
+                const gallery = document.querySelector('.outing-gallery');
+                if (gallery) {
+                  gallery.open = true;
+                  const groupAlbum = [...gallery.querySelectorAll('details[data-photo-group]')].find(item => item.dataset.photoGroup === parent.dataset.photoGroup);
+                  if (groupAlbum) groupAlbum.open = true;
+                }
+              } catch (error) {
+                node(dialog,'p',error.message).setAttribute('role','status');
+                remove.disabled = false;
+              }
+            });
+            remove.className = 'delete-gallery-photo';
+          }
+          let objectUrl;
+          let activeFile;
+          let sourceController;
+          const photoActions = !canDelete ? node(dialog,'div') : null;
+          if (photoActions) photoActions.className = 'photo-family-actions';
+          function downloadCurrent() {
+            if (!activeFile || !objectUrl) return;
+            const anchor = node(dialog,'a');
+            anchor.href = objectUrl; anchor.download = activeFile.name; anchor.click(); anchor.remove();
+          }
+          function resetImage() {
+            sourceController?.abort();
+            if (objectUrl) URL.revokeObjectURL(objectUrl);
+            objectUrl = undefined;
+            activeFile = undefined;
+          }
+          dialog.addEventListener('close',resetImage,{once:true});
+          async function show(target) {
+            if (target < 0 || target >= photos.length) return;
+            index = target;
+            const current = ++generation;
+            resetImage();
+            const controller = new AbortController(); sourceController = controller;
+            previous.disabled = !index;
+            next.disabled = index === photos.length - 1;
+            position.textContent = (index + 1) + ' de ' + photos.length;
+            stage.replaceChildren();
+            photoActions?.replaceChildren();
+            const item = photos[target];
+            const previewSource = galleryPreviews.get(item.id);
+            const image = previewSource ? node(stage,'img') : null;
+            if (image) {image.alt = 'Vista previa de la fotografía';image.src = previewSource;}
+            const status = node(stage,'p',previewSource ? 'Cargando original…' : 'Cargando…'); status.setAttribute('role','status');
+            try {
+              const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},
+                signal:controller.signal,body:JSON.stringify({email:session.email,token:session.token,photo:item.id,photoFile:true})});
+              const type = (response.headers.get('Content-Type') || '').split(';')[0];
+              let photo, blob;
+              if (response.ok && ['image/jpeg','image/png','image/webp'].includes(type)) blob = await response.blob();
+              else {
+                photo = await response.json();
+                if (!response.ok || photo.error) throw Error(photo.error || 'No se pudo cargar el archivo');
+                if (['image/jpeg','image/png','image/webp'].includes(photo.mime)) blob = await fetch('data:' + photo.mime + ';base64,' + photo.bytes).then(r => r.blob());
+              }
+              if (current !== generation || !dialog.open) return;
+              if (photo?.kind === 'video' && photo.url) {
+                image?.remove();
+                const video = node(stage,'video'); video.controls = true; video.playsInline = true; video.preload = 'metadata'; video.src = photo.url;
+              } else {
+                if (!blob?.size) throw Error('Formato no admitido.');
+                const ext = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[blob.type];
+                activeFile = new File([blob],'GRClub-foto-' + (target+1) + '.' + ext,{type:blob.type});
+                objectUrl = URL.createObjectURL(blob);
+                const original = image || node(stage,'img'); original.alt = 'Fotografía · ' + label(item); original.src = objectUrl;
+                if (photoActions) {
+                  button(photoActions,'Descargar',downloadCurrent);
+                  if (navigator.canShare?.({files:[activeFile]})) button(photoActions,'Compartir',async () => {
+                    try {await navigator.share({files:[activeFile],title:'Foto de GRClub'});}
+                    catch (error) {if (error.name !== 'AbortError') node(photoActions,'p','Usa Descargar para guardar y enviar la foto.').setAttribute('role','status');}
+                  });
+                }
+              }
+              status.remove();
+            } catch (error) {if (!controller.signal.aborted) status.textContent = error.message;}
+          }
+          dialog.showModal();
+          show(index);
+        });
+        tile.className = 'gallery-preview';
+        return {entry,tile,name};
+      });
+      const result = await getPhotoPreviews(batch);
+      if (!grid.isConnected) return;
+      const previews = new Map((result.thumbnails || []).filter(photo => photo.url || photo.bytes).map(photo => [photo.id,photo.url || 'data:image/jpeg;base64,' + photo.bytes]));
+      for (const {entry,tile,name} of pendingTiles) {
+        const thumbnail = previews.get(entry.id);
+        if (thumbnail) {
+          galleryPreviews.set(entry.id,thumbnail);
+          tile.replaceChildren(); tile.setAttribute('aria-label','Ampliar foto · ' + name);
+          const img = node(tile,'img'); img.alt = 'Miniatura · ' + name;
+          img.decoding = 'async';
+          img.src = thumbnail;
+        }
+      }
+      pendingTiles = null;
+      offset += batch.length;
+      more.textContent = 'Cargar más fotos';
+      more.hidden = offset >= photos.length;
+      if (!more.hidden) {
+        observer?.observe(more);
+        more.addEventListener('focus',() => observer?.unobserve(more),{once:true});
+      }
+    } catch (error) {more.textContent = 'Reintentar miniaturas'; more.hidden = false;}
+    finally {more.disabled = false;}
+  }
+  if (parent.tagName === 'DETAILS') parent.addEventListener('toggle',() => {
+    if (!parent.open) observer?.unobserve(more);
+    else if (!offset && !pendingTiles) loadNext();
+    else if (!more.hidden && !pendingTiles) observer?.observe(more);
+  });
+  if (parent.open || parent.tagName !== 'DETAILS') loadNext();
+}
+function photosByOuting(parent, child, view) {
+  const photos = view.photos.filter(photo => photo.children?.includes(child.id));
+  if (!photos.length) {node(parent,'p','Aún no hay fotos del grupo.');return;}
+  const days = view.days.filter(day => day.season === child.season).sort((a,b) => a.date.localeCompare(b.date));
+  days.map((day,index) => ({day,number:index+1})).reverse().forEach(({day,number}) => {
+    const album = photos.filter(photo => photo.day === day.id).reverse();
+    if (!album.length) return;
+    const details = node(parent,'details'); details.className = 'outing-gallery';
+    node(details,'summary','Subida ' + number + ' · ' + album.length + (album.length === 1 ? ' foto' : ' fotos'));
+    photoGalleryGrid(details,album,photo => photo.groupName || 'Grupo');
+  });
+}
+async function photoData(file, maxSide = 1500, maxBytes = 1950000) {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const ratio = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
+    canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
+    const context = canvas.getContext('2d', {alpha:false});
+    context.fillStyle = '#fff';
+    context.fillRect(0,0,canvas.width,canvas.height);
+    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    for (const quality of [0.84,0.65,0.48]) {
+      const encoded = canvas.toDataURL('image/jpeg',quality);
+      if (encoded.length <= maxBytes) return encoded.split(',')[1];
+    }
+    throw Error('La foto pesa demasiado. Elige una imagen más pequeña.');
+  } finally { bitmap.close(); }
+}
+
+async function sendPilotFile(file, id, group, day, people) {
+  const form = new FormData();
+  form.set('email',session.email);
+  form.set('token',session.token);
+  form.set('metadata',JSON.stringify({id,group,day,people}));
+  if (file.type === 'video/mp4') {
+    if (file.size > 12000000) throw Error('El vídeo supera 12 MB');
+    form.set('file',file);
+  } else {
+    const encoded = await photoData(file);
+    const bytes = Uint8Array.from(atob(encoded),char => char.charCodeAt(0));
+    form.set('file',new Blob([bytes],{type:'image/jpeg'}),'foto.jpg');
+    form.set('thumbnail',await photoData(file,320,40000));
+  }
+  const response = await fetch('/media-upload',{method:'POST',body:form});
+  const result = await response.json();
+  if (!response.ok || result.error || !result.view?.photos?.some(photo => photo.id === id)) throw Error(result.error || 'No se confirmó la publicación');
+  return result;
+}
+const photoDrafts = new WeakMap();
+function monitorPhotoForm(parent, group, day, people, consents) {
+  let drafts = photoDrafts.get(session);
+  if (!drafts) {drafts = new Map(); photoDrafts.set(session,drafts);}
+  const draftKey = JSON.stringify([group.id,day]);
+  let draft = drafts.get(draftKey);
+  if (!draft) {
+    draft = {files:[],completed:new Set(),ids:new Map(),people:new Set()};
+    drafts.set(draftKey,draft);
+  }
+  const pilot = document.documentElement.dataset.cloudPilot === 'enabled' && group.season === 'demo-50' && session.email === 'monitor1@example.test';
+  const panel = node(parent,'article');
+  node(panel,'h3',pilot ? 'Añadir fotos y vídeos' : 'Añadir fotos');
+  node(panel,'p',group.name + ' · Se publicará en la jornada seleccionada.');
+  const android = navigator.userAgentData?.platform === 'Android' || /Android/i.test(navigator.userAgent);
+  const picker = field(panel,android ? 'Elegir fotos en Archivos' : 'Cámara o galería','file');
+  if (!android) picker.accept = pilot ? 'image/*,video/*' : 'image/*';
+  picker.multiple = true;
+  const pickers = [picker];
+  const selectedFiles = draft.files;
+  for (const picker of pickers) {
+    picker.classList.add('photo-file-picker');
+    picker.addEventListener('click',() => {picker.dataset.selecting = 'true';});
+  }
+  const description = node(panel,'fieldset');
+  node(description,'legend','Marca a todas las personas que salen en la foto');
+  const options = people.filter(person => person.group === group.id).map(person => {
+    const allowed = consents.some(consent => consent.person === person.id && consent.allowed);
+    const label = node(description,'label');
+    const check = node(label,'input');
+    check.type = 'checkbox'; check.value = person.id; check.disabled = !allowed;
+    check.checked = allowed && draft.people.has(person.id);
+    check.addEventListener('change',() => {
+      if (check.checked) draft.people.add(person.id);
+      else draft.people.delete(person.id);
+    });
+    node(label,'span',person.name + (allowed ? '' : ' · Sin autorización registrada'));
+    return check;
+  });
+  const all = button(description,'Todo el grupo',() => {
+    const eligible = options.filter(check => !check.disabled);
+    const select = eligible.some(check => !check.checked);
+    eligible.forEach(check => {check.checked = select;});
+    draft.people = new Set(eligible.filter(check => check.checked).map(check => check.value));
+  });
+  description.insertBefore(all,description.querySelector('label'));
+  all.disabled = options.every(check => check.disabled);
+  const status = node(panel,'p'); status.setAttribute('role','status');
+  const completedFiles = draft.completed;
+  const uploadIds = draft.ids;
+  const selectionStatus = node(panel,'p'); selectionStatus.setAttribute('aria-live','polite');
+  const fileList = node(panel,'ul');
+  const pickerLabel = picker.closest('label');
+  pickerLabel.after(selectionStatus,fileList);
+  selectionStatus.className = 'photo-selection-count';
+  fileList.className = 'photo-selection-files';
+  const clear = button(panel,'Vaciar selección',() => {
+    picker.value = '';
+    selectedFiles.length = 0;
+    completedFiles.clear(); uploadIds.clear();
+    refreshSelection(); status.textContent = '';
+  });
+  function refreshSelection() {
+    const count = selectedFiles.length - completedFiles.size;
+    panel.dataset.filesSelected = String(count > 0);
+    selectionStatus.textContent = count ? count + (count === 1 ? ' archivo listo para publicar' : ' archivos listos para publicar') : 'Elige las fotos que quieras publicar.';
+    fileList.replaceChildren();
+    selectedFiles.forEach((file,index) => {if (!completedFiles.has(index)) node(fileList,'li',file.name);});
+    fileList.hidden = !count;
+    clear.hidden = !count;
+  }
+  refreshSelection();
+  function receiveSelection() {
+    const added = Array.from(picker.files || []);
+    const key = file => JSON.stringify([file.name,file.size,file.lastModified]);
+    const known = new Set(selectedFiles.map(key));
+    const fresh = [];
+    for (const file of added) {
+      const identity = key(file);
+      if (!known.has(identity)) {known.add(identity);fresh.push(file);}
+    }
+    if (!fresh.length) return;
+    const slots = Math.max(0,10 - (selectedFiles.length - completedFiles.size));
+    selectedFiles.push(...fresh.slice(0,slots));
+    refreshSelection();
+    status.textContent = fresh.length > slots ? 'La tanda admite 10 archivos. Los demás se pueden añadir después de publicar.' : '';
+  }
+  function finishSelection() {
+    receiveSelection();
+    delete picker.dataset.selecting;
+  }
+  picker.addEventListener('input',receiveSelection);
+  picker.addEventListener('change',finishSelection);
+  picker.addEventListener('cancel',() => {
+    finishSelection();
+    if (!selectedFiles.length && android) status.textContent = 'Archivos se cerró sin entregar fotos a GRClub.';
+  });
+  picker.addEventListener('grclub-picker-return',() => {
+    receiveSelection();
+    const pending = picker.dataset.selecting;
+    if (pending && picker.files?.length) finishSelection();
+  });
+  const submit = button(panel,'Publicar archivos',async () => {
+    receiveSelection();
+    const files = [...selectedFiles];
+    const selected = options.filter(check => check.checked).map(check => check.value);
+    if (!files.length) {status.textContent = 'Selecciona al menos un archivo antes de publicar.';return;}
+    if (!selected.length) {status.textContent = 'Los archivos están seleccionados. Marca quién aparece antes de publicar.';return;}
+    if (!navigator.onLine) {status.textContent = 'Necesitas conexión para publicar los archivos.';return;}
+    if (busy) {status.textContent = 'Sincronizando. Vuelve a pulsar Publicar cuando termine.';return;}
+    submit.disabled = true;
+    description.disabled = true;
+    clear.disabled = true;
+    for (const picker of pickers) picker.disabled = true;
+    busy = true;
+    try {
+      const errors = [];
+      for (const [index,file] of files.entries()) {
+        if (completedFiles.has(index)) continue;
+        status.textContent = 'Publicando ' + (index + 1) + ' de ' + files.length + '…';
+        try {
+          if (!uploadIds.has(index)) uploadIds.set(index,crypto.randomUUID());
+          const id = uploadIds.get(index);
+          const result = pilot ? await sendPilotFile(file,id,group.id,day,selected) : await request({uploadPhoto:{id,group:group.id,day,people:selected,mime:'image/jpeg',data:await photoData(file),thumbnail:await photoData(file,320,40000)}});
+          if (!result.view || (!pilot && !result.view.photos?.some(photo => photo.id === id))) throw Error('El servidor no ha confirmado el archivo.');
+          local.view = result.view;
+          completedFiles.add(index);
+        } catch (error) {errors.push(file.name + ': ' + error.message);}
+      }
+      await saveLocal(local).catch(console.error);
+      if (errors.length) throw Error(completedFiles.size + ' guardados. ' + errors.join(' · ') + ' Puedes reintentar los pendientes.');
+      drafts.delete(draftKey);
+      render();
+      const gallery = document.querySelector('.outing-gallery');
+      if (gallery) gallery.open = true;
+      const notice = document.querySelector('.photo-upload-card [role=status]');
+      if (notice) notice.textContent = files.length + (files.length === 1 ? ' archivo publicado.' : ' archivos publicados.');
+    } catch (error) {
+      status.textContent = error.message || 'No se pudo publicar la foto.';
+      submit.disabled = false;
+    } finally {
+      busy = false;
+      description.disabled = false;
+      clear.disabled = false;
+      refreshSelection();
+      for (const picker of pickers) picker.disabled = false;
+    }
+  },true);
+  panel.classList.add('photo-upload-card');
+  if (!options.some(check => !check.disabled)) {
+    submit.disabled = true;
+    status.textContent = 'Este grupo aún no tiene autorizaciones de fotografía registradas.';
+  }
+}
+
+const familyAccessCode = (() => {
+  const match = /^#activar-familia=([a-f0-9]{64})$/.exec(location.hash);
+  if (match) history.replaceState(history.state,'',location.pathname + location.search);
+  return match?.[1];
+})();
+function mobileForFamily(value) {
+  const plain = value.trim().replace(/[ ()-]/g,'').replace(/^(?:\+34|0034|34)(?=[67]\d{8}$)/,'');
+  return /^[67]\d{8}$/.test(plain) ? '34' + plain : '';
+}
+function accessHex(bytes) {
+  return Array.from(new Uint8Array(bytes),byte => byte.toString(16).padStart(2,'0')).join('');
+}
+async function familyCredential(phone,password) {
+  const encoder = new TextEncoder();
+  const material = await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits']);
+  return accessHex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encoder.encode('GRClub:Familias:v1:' + phone),iterations:/^\d{4}$/.test(password) ? 100000 : 600000},material,256));
+}
+
+let requestedApproval = (()=>{const m=/^#autorizar-familia=(34[67]\d{8})\.([a-f0-9]{64})\.(\d{13})$/.exec(location.hash);if(!m)return null;history.replaceState(history.state,'',location.pathname+location.search);return {phone:m[1],hash:m[2],at:Number(m[3])};})();
+let familyRequestScreen=!requestedApproval&&Boolean(recoverFamilyRequest()), familyRequestPhone='', loginScreen=Boolean(requestedApproval)||knownAccess(), forgotScreen=false, loginPhone='';
+function knownAccess(){try{return localStorage.getItem('grclub-known-access')==='1';}catch(_){return false;}}
+function rememberAccess(){loginScreen=true;try{localStorage.setItem('grclub-known-access','1');}catch(_){}}
+function renderForgotAccess(parent){const card=node(parent,'article');node(card,'h2','¿Olvidaste tu clave?');node(card,'p','Solicita al club una nueva clave. Administración verificará tu identidad antes de enviarte una invitación segura.');const phone=field(card,'Móvil registrado','tel');phone.inputMode='tel';phone.value=loginPhone;const msg=node(card,'p');button(card,'Preparar solicitud por WhatsApp',()=>{const n=mobileForFamily(phone.value);if(!n){msg.textContent='Introduce un móvil español válido.';return;}if(card.querySelector('a'))card.querySelector('a').remove();const link=node(card,'a','Abrir WhatsApp · 679 169 263');link.href='https://wa.me/34679169263?text='+encodeURIComponent('Hola, necesito restablecer mi PIN de GRClub. Móvil registrado: +'+n+'. Por favor, verificad mi identidad y enviadme una nueva invitación.');link.target='_blank';link.rel='noopener noreferrer';link.className='primary';msg.textContent='Envía la solicitud desde el móvil registrado.';},true);button(card,'Volver al acceso',()=>{forgotScreen=false;loginScreen=true;render();});}
+function recoverFamilyRequest(){try{const x=JSON.parse(localStorage.getItem('grclub-family-request')||'null');if(x&&/^34[67]\d{8}$/.test(x.phone)&&/^[a-f0-9]{64}$/.test(x.code)&&Date.now()-x.at<86400000)return x;}catch(_){}return null;}
+function renderFamilyRequest(parent){
+ const card=node(parent,'article');node(card,'h2','Activa tu cuenta');node(card,'p','Indica el móvil que figura en tu inscripción. Envía la solicitud al club por WhatsApp y espera la confirmación.');
+ const input=field(card,'Móvil registrado','tel');input.autocomplete='tel';input.inputMode='tel';
+ const prior=recoverFamilyRequest();if(prior)input.value=prior.phone.slice(2);
+ const status=node(card,'p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ let poll, started=Date.now(), working=false;
+ const createPin=button(card,'Crear mi PIN de cuatro cifras',()=>{const x=recoverFamilyRequest();if(!x){status.textContent='Primero prepara y envía la solicitud.';return;}familyActivationCode=x.code;familyRequestPhone=x.phone;familyRequestScreen=false;render();},true);createPin.hidden=true;
+ async function checkApproval(){const x=recoverFamilyRequest();if(!card.isConnected||!x||working)return;working=true;try{const r=await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({familyApprovalStatus:{phone:x.phone,code:x.code}})});const d=await r.json();if(d.approved===true){status.style.color='#08743e';status.style.fontWeight='800';status.textContent='✓ ¡Tu solicitud ha sido autorizada! Ya puedes crear tu PIN.';createPin.hidden=false;clearInterval(poll);return;}if(d.error)status.textContent='No se puede consultar ahora. Vuelve a intentarlo.';else status.textContent='Solicitud pendiente de autorización. Te avisaremos aquí.';}catch(_){status.textContent='Sin conexión. Volveremos a comprobar cuando tengas cobertura.';}finally{working=false;}}
+ function watch(){clearInterval(poll);started=Date.now();checkApproval();poll=setInterval(()=>{if(!card.isConnected||Date.now()-started>600000){clearInterval(poll);return;}if(document.visibilityState==='visible')checkApproval();},45000);}
+ document.addEventListener('visibilitychange',()=>{if(card.isConnected&&document.visibilityState==='visible'&&recoverFamilyRequest())watch();});
+ const prepare=button(card,'Preparar solicitud por WhatsApp',async()=>{const phone=mobileForFamily(input.value);if(!phone){status.textContent='Introduce un móvil español válido.';return;}prepare.disabled=true;try{let x=recoverFamilyRequest();if(!x||x.phone!==phone){x={phone,code:accessHex(crypto.getRandomValues(new Uint8Array(32))),at:Date.now()};localStorage.setItem('grclub-family-request',JSON.stringify(x));}const hash=accessHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x.code)));const url=new URL('./',location.href);url.hash='autorizar-familia='+phone+'.'+hash+'.'+x.at;const msg='GRClub · Solicitud de activación familiar\nMóvil registrado: +'+phone+'\nAdministración: comprueba que el remitente de WhatsApp coincide y autoriza desde este enlace:\n'+url.href;const link=node(card,'a','Abrir WhatsApp · GranadaSPORT Club');link.href='https://wa.me/34679169263?text='+encodeURIComponent(msg);link.target='_blank';link.rel='noopener noreferrer';link.className='primary';status.textContent='Envía el mensaje al club (679 169 263) y vuelve a GRClub.';input.readOnly=true;watch();}catch(e){status.textContent='No se pudo preparar la solicitud.';prepare.disabled=false;}},true);
+ button(card,'Comprobar autorización',()=>{if(!recoverFamilyRequest()){status.textContent='Primero envía la solicitud.';return;}watch();});
+ button(card,'Si el aviso no aparece, continuar tras la autorización',()=>{const x=recoverFamilyRequest();if(!x){status.textContent='Primero prepara y envía la solicitud.';return;}familyActivationCode=x.code;familyRequestPhone=x.phone;familyRequestScreen=false;render();});
+ button(card,'Volver al acceso',()=>{familyRequestScreen=false;loginScreen=true;render();});if(prior)watch();
+}
+function renderFamilyApproval(parent){
+ const card=node(parent,'article');button(card,'Volver a Administración',()=>{requestedApproval=null;render();});node(card,'h2','Autorizar activación familiar');const x=requestedApproval;node(card,'p','Móvil solicitado: +'+x.phone);const status=node(card,'p');status.setAttribute('role','status');
+ if(Date.now()-x.at>=86400000||x.at>Date.now()+300000){status.textContent='Solicitud caducada. Pide una nueva.';return;}
+ if(session.email!=='adm'){status.textContent='Solo Administración puede autorizar esta solicitud.';return;}
+ node(card,'p','Comprueba en WhatsApp que el número real del remitente coincide exactamente con el móvil indicado. No autorices solicitudes reenviadas por otro número.');
+ const check=field(card,'He comprobado el número remitente de WhatsApp','checkbox');const approve=button(card,'Autorizar acceso',async()=>{if(!check.checked){status.textContent='Confirma que has verificado el remitente.';return;}approve.disabled=true;status.textContent='Comprobando inscripción…';try{const list=(await request({access:{action:'list'}})).access;const matches=list.filter(e=>e.role==='Familias'&&String(e.registeredPhone)===x.phone&&e.items.every(i=>i.season!=='demo-50'));if(matches.length!==1)throw Error('No hay una familia única inscrita con este teléfono.');const e=matches[0];if(e.status!=='Pendiente')throw Error('La cuenta ya está activa, bloqueada o dada de baja. Revisa Accesos.');const r=await request({access:{action:'familyInvite',email:e.email,role:'Familias',phone:x.phone,hash:x.hash}});if(!r.invited)throw Error('No se pudo autorizar la solicitud.');status.textContent=r.noticeStored===false?'Autorizada. La familia puede crear su PIN; el aviso automático no se ha podido guardar.':'Autorizada. La familia recibirá el aviso en GRClub y podrá crear su PIN. No hace falta responder por WhatsApp.';check.disabled=true;}catch(err){status.textContent=err.message;approve.disabled=false;}},true);approve.disabled=false;
+}
+
+let familyActivationCode = familyAccessCode;
+function renderFamilyActivation(parent) {
+  const card = node(parent,'article');
+  node(card,'h2','Crea tu clave de acceso');
+  const phone = field(card,'Móvil registrado','tel');
+  if(familyRequestPhone){phone.value=familyRequestPhone.slice(2);phone.readOnly=true;node(card,'p','Elige un PIN personal de cuatro cifras.');}
+  const password = field(card,'Crea un PIN de cuatro cifras','password');
+  const repeat = field(card,'Repite el PIN','password');
+  for (const input of [password,repeat]) { input.inputMode = 'numeric'; input.maxLength = 4; input.pattern = '[0-9]{4}'; }
+  password.autocomplete = repeat.autocomplete = 'new-password';
+  const status = node(card,'p');
+  status.setAttribute('role','status');
+  const activate = button(card,'Activar acceso',async () => {
+    const number = mobileForFamily(phone.value);
+    if (!number || !/^\d{4}$/.test(password.value) || password.value !== repeat.value) {
+      status.textContent = 'Comprueba el móvil y escribe el mismo PIN de cuatro cifras en los dos campos.';
+      return;
+    }
+    activate.disabled = true;
+    status.textContent = 'Activando…';
+    try {
+      const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({familyActivation:{phone:number,code:familyActivationCode,pin:password.value}})});
+      const result = await response.json();
+      if (!result.activated) throw Error(result.error || 'No se pudo activar la cuenta.');
+      familyActivationCode = '';
+      loginPhone=number.slice(2);familyRequestScreen=false;forgotScreen=false;rememberAccess();
+      if(familyRequestPhone){localStorage.removeItem('grclub-family-request');familyRequestPhone='';}
+      message = 'Cuenta activada. Entra con tu teléfono y tu PIN.';
+      render();
+    } catch (error) {
+      status.textContent = error.message;
+      activate.disabled = false;
+    }
+  },true);
+  button(card,'Volver al acceso',()=>{familyActivationCode='';familyRequestPhone='';loginScreen=true;render();});
+}
+function renderFamilyInvitation(row,entry) {
+  const section = node(row,'details');
+  node(section,'summary','Invitar por WhatsApp');
+  const phone = field(section,'Móvil del adulto, comprobado en la inscripción','tel');
+  const status = node(section,'p');
+  status.setAttribute('role','status');
+  const prepare = button(section,'Preparar invitación',async () => {
+    const number = mobileForFamily(phone.value);
+    if (!number) { status.textContent = 'Escribe un número móvil español válido.'; return; }
+    prepare.disabled = true;
+    status.textContent = 'Preparando…';
+    try {
+      const code = accessHex(crypto.getRandomValues(new Uint8Array(32)));
+      const hash = accessHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code)));
+      const result = await request({access:{action:'familyInvite',email:entry.email,role:'Familias',phone:number,hash}});
+      if (!result.invited) throw Error('No se pudo preparar la invitación.');
+      const url = new URL('./',location.href);
+      url.hash = 'activar-familia=' + code;
+      const message = 'Hola, somos GranadaSPORT Club. Activa tu cuenta familiar de GRClub con el móvil de tu inscripción y elige un PIN de cuatro cifras. El enlace caduca en 24 horas: ' + url.href;
+      const link = node(section,'a','Abrir chat en WhatsApp');
+      link.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      status.textContent = 'Invitación preparada. Abre WhatsApp y revisa el mensaje antes de enviarlo.';
+      prepare.hidden = true;
+      phone.readOnly = true;
+    } catch (error) {
+      status.textContent = error.message;
+      prepare.disabled = false;
+    }
+  });
+}
+
+render();
+addEventListener('online',sync);
+addEventListener('offline',renderAfterSync);
+function resumePhotoPicker() {
+  const picker = document.querySelector('.photo-file-picker[data-selecting]');
+  if (!picker) return false;
+  const read = () => {if (picker.isConnected) picker.dispatchEvent(new Event('grclub-picker-return'));};
+  read();
+  setTimeout(read,250);
+  setTimeout(read,1000);
+  return true;
+}
+window.addEventListener('focus',resumePhotoPicker);
+document.addEventListener('visibilitychange',() => {
+  if (document.visibilityState === 'visible' && !resumePhotoPicker()) sync();
+});
+
+
+async function accessPanel(parent) {
+  const panel = node(parent,'article');
+  const search = field(panel,'Buscar por correo, grupo o deportista','search');
+  const status = node(panel,'p','Cargando accesos…');
+  status.setAttribute('aria-live','polite');
+  const credentials = node(panel,'div');
+  const list = node(panel,'div');
+  let entries = [];
+  let saving = false;
+  function show() {
+    list.replaceChildren();
+    const query = search.value.trim().toLowerCase();
+    const matches = entries.filter(entry => [entry.email,...entry.items.map(item => item.name)]
+      .some(value => value.toLowerCase().includes(query)));
+    if (!matches.length) node(list,'p','Sin coincidencias.');
+    for (const entry of matches) {
+      const row = node(list,'article');
+      node(row,'h3',entry.email);
+      node(row,'p',(entry.role === 'Dirección' ? 'Administración' : entry.role) + ' · ' + entry.status);
+      node(row,'p',entry.items.map(item => item.name + ' (' + item.season + ')').join(', '));
+      if (entry.status === 'Otro perfil') continue;
+      const realFamily = entry.role === 'Familias' && entry.items.every(item => item.season !== 'demo-50');
+      if (realFamily) renderFamilyInvitation(row,entry);
+      if (realFamily && entry.status === 'Bloqueado') {
+        button(row,'Desbloquear acceso',async () => {
+          if (saving) return;
+          saving = true;
+          try {
+            entries = (await request({access:{action:'unlockFamily',email:entry.email,role:entry.role}})).access;
+            status.textContent = 'Acceso desbloqueado.';
+            show();
+          } catch (error) { status.textContent = error.message; }
+          finally { saving = false; }
+        });
+      }
+      if (!realFamily || ['Activo','Bloqueado'].includes(entry.status))
+      button(row,['Activo','Bloqueado'].includes(entry.status) ? 'Dar de baja' : 'Activar',() =>
+        change(entry,['Activo','Bloqueado'].includes(entry.status) ? 'disable' : 'enable'));
+    }
+  }
+  async function change(entry,action) {
+    if (saving) return;
+    if (!confirm((action === 'enable' ? 'Activar ' : 'Dar de baja ') + entry.email + '?')) return;
+    saving = true;
+    credentials.replaceChildren();
+    status.textContent = 'Guardando…';
+    try {
+      const demo = ['monitor1@example.test','familia01@example.test'].includes(entry.email);
+      let token, hash;
+      if (action === 'enable' && !demo) {
+        const hex = bytes => Array.from(bytes,byte => byte.toString(16).padStart(2,'0')).join('');
+        token = hex(crypto.getRandomValues(new Uint8Array(32)));
+        hash = hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
+      }
+      const result = await request({access:{action,email:entry.email,role:entry.role,hash}});
+      entries = result.access;
+      status.textContent = action === 'enable' ? 'Acceso activado.' : 'Acceso dado de baja.';
+      if (token) {
+        const value = field(credentials,'Clave de acceso para compartir en privado','text');
+        value.readOnly = true;
+        value.value = token;
+        button(credentials,'Copiar clave',async () => {
+          try {
+            await navigator.clipboard.writeText(token);
+            status.textContent = 'Clave copiada.';
+          } catch {
+            value.select();
+            status.textContent = 'Selecciona y copia la clave.';
+          }
+        });
+      }
+      if (demo && action === 'enable') node(credentials,'p','La clave de esta cuenta ficticia es su correo.');
+      show();
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      saving = false;
+    }
+  }
+  search.oninput = show;
+  try {
+    const result = await request({access:{action:'list'}});
+    entries = result.access;
+    status.textContent = 'Selecciona un correo ya asignado a un grupo o a un deportista.';
+    show();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+
+function demoFamilyProfile(card,person) {
+  const data = person.familyDetails;
+  if (!data) return;
+  const money = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+  const total = data.services.reduce((sum,[,price])=>sum+price,0);
+  const panel = node(card,'div');
+  panel.className = 'family-profile-details';
+  const level = node(panel,'details'); level.className='family-level';
+  const pending = [...local.pending].reverse().find(item=>item.type==='familyExperience' && item.data.person===person.id);
+  if (data.isNew && !data.reviewed) {
+    node(level,'summary',pending ? 'Nivel · Pendiente de sincronizar' : data.experience ? 'Nivel · En revisión' : 'Nivel · Completar experiencia en esquí');
+    const prior = pending?.data || data.experience;
+    demoExperienceForm(level,person,prior);
+  } else {
+    node(level,'summary','Nivel de esquí · ' + (person.level === '0' ? 'Iniciación' : person.level));
+    node(level,'p','Nivel registrado por el club.');
+  }
+  const services = node(panel,'details'); services.className='family-services';
+  node(services,'summary','Servicios y pagos');
+  const charges = node(services,'dl');
+  for (const [label,price] of [...data.services,['Total',total],['Abonado',data.paid],['Pendiente',Math.max(0,total-data.paid)]]) {
+    node(charges,'dt',label); node(charges,'dd',money.format(price));
+  }
+  if (data.lastPayment) node(services,'p','Último abono: '+new Intl.DateTimeFormat('es-ES',{timeZone:'UTC'}).format(new Date(data.lastPayment)));
+  demoFamilyIssue(services,person);
+  familyJacketCheckbox(panel,person);
+  panel.append(level);
+  familyGroupPreferences(panel,person);
+  familyImportantInformation(panel,person);
+}
+function demoExperienceForm(parent,person,prior) {
+  const form = node(parent,'form');
+  form.addEventListener('focusin',()=>{ form.dataset.editing = 'true'; });
+  const days = field(form,'¿Cuántos días ha esquiado en total?','number');
+  days.required = true; days.min = '0'; days.max = '2000'; days.value = prior?.days ?? '';
+  const details = node(form,'div');
+  const recent = field(details,'Días en la última temporada','number');
+  recent.min = '0'; recent.max = '2000'; recent.value = prior?.lastSeason ?? '';
+  const last = field(details,'Última vez que esquiaba, si recuerdas la fecha','date');
+  last.value = prior?.lastDay || '';
+  const slopes = node(details,'fieldset');
+  slopes.className = 'family-slope-list';
+  node(slopes,'legend','¿Qué pistas baja girando y frenando con control?');
+  const savedSlopes = (prior?.slope || '').split(', ');
+  const availableSlopes = [...new Set(levelGuide.flatMap(row=>row[2].split(' / '))), 'No lo sé'];
+  const checks = availableSlopes.map(name=>{
+    const label = node(slopes,'label');
+    const input = node(label,'input');
+    input.type = 'checkbox'; input.value = name; input.checked = savedSlopes.includes(name);
+    node(label,'span',name);
+    input.addEventListener('change',()=>{
+      if (!input.checked) return;
+      for (const other of checks) if (other !== input && (input.value === 'No lo sé' || other.value === 'No lo sé')) other.checked = false;
+    });
+    return input;
+  });
+  const techniqueOptions = [...new Set(levelGuide.map(row=>row[1])), 'No lo sé'];
+  if (prior?.technique && !techniqueOptions.includes(prior.technique)) techniqueOptions.push(prior.technique);
+  const technique = field(details,'¿Cómo gira y frena habitualmente?','text',[['','Selecciona una opción'],...techniqueOptions.map(value=>[value,value])]);
+  technique.value = prior?.technique || '';
+  const refresh = () => { const skis = Number(days.value)>0; details.hidden = !skis; recent.required = technique.required = skis; recent.max = days.value || '2000'; };
+  days.addEventListener('input',refresh); refresh();
+  const save = node(form,'button','Guardar experiencia'); save.classList.add('primary');
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const total = Number(days.value);
+    const selected = checks.filter(input=>input.checked).map(input=>input.value).join(', ');
+    if (total && !selected) { if (!form.querySelector('[role=alert]')) node(form,'p','Marca al menos una pista o selecciona No lo sé.').setAttribute('role','alert'); return; }
+    queue('familyExperience',{person:person.id,days:total,lastSeason:total ? Number(recent.value) : 0,lastDay:total ? last.value : '',slope:total ? selected : '',technique:total ? technique.value : '',friends:prior?.friends || ''});
+  });
+}
+function demoExperienceReview(parent,people) {
+  const submitted = people.filter(person=>person.experience);
+  if (!submitted.length) return;
+  const list = node(parent,'details');
+  node(list,'summary','Experiencia en esquí · ' + submitted.length + ' respuestas');
+  for (const person of submitted) {
+    const response = person.experience;
+    const card = node(list,'article');
+    node(card,'h3',person.name);
+    node(card,'p',response.days + ' días en total · ' + response.lastSeason + ' en la última temporada');
+    for (const [label,value] of [['Última vez',response.lastDay],['Pistas',response.slope],['Técnica',response.technique]]) if (value) node(card,'p',label + ': ' + value);
+    const choose = field(card,'Nivel asignado','text',levelGuide.map(([value,name])=>[value,value+' · '+name]));
+    if (levelGuide.some(([value])=>value===person.level)) choose.value = person.level;
+    button(card,'Confirmar nivel',()=>queue('familyLevelReview',{person:person.id,value:choose.value}),true);
+  }
+}
+
+function demoFamilyIssue(parent,person) {
+  const box = node(parent,'details');
+  box.className = 'family-issue';
+  node(box,'summary','Comunicar un error');
+  const previous = local.view.familyIssues?.some(issue=>issue.person===person.id);
+  if (previous) node(box,'p','Administración ya ha recibido un aviso de esta ficha.');
+  const pending = local.pending.some(item=>item.type==='familyIssue' && item.data.person===person.id);
+  if (pending) { node(box,'p','Aviso pendiente de sincronizar.'); return; }
+  const form = node(box,'form');
+  form.addEventListener('focusin',()=>{form.dataset.editing='true';});
+  const text = field(form,'¿Qué servicio o importe debemos revisar?','textarea');
+  text.required = true; text.maxLength = 500;
+  const submit = node(form,'button','Enviar a Administración'); submit.classList.add('primary');
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if (!text.value.trim() || busy) return;
+    queue('familyIssue',{person:person.id,text:text.value.trim()});
+  });
+}
+function demoFamilyIssueReview(parent,people,issues) {
+  const names = new Map(people.map(person=>[person.id,person.name]));
+  const relevant = (issues || []).filter(issue=>names.has(issue.person));
+  if (!relevant.length) return;
+  const block = node(parent,'details');
+  node(block,'summary','Errores comunicados · ' + relevant.length);
+  for (const issue of relevant.slice().reverse()) {
+    const card = node(block,'article');
+    node(card,'h3',names.get(issue.person));
+    node(card,'p',issue.text);
+    node(card,'small',new Date(issue.at).toLocaleDateString('es-ES'));
+  }
+}
+
+
+function familyGroupPreferences(panel,person) {
+  const box = node(panel,'details'); box.className='family-group-preference';
+  node(box,'summary','Preferencias de grupo');
+  const form = node(box,'form');
+  form.addEventListener('focusin',()=>{ form.dataset.editing='true'; });
+  const input=field(form,'¿Con qué amigos le gustaría esquiar? (opcional)','text');
+  input.maxLength=160; input.placeholder='Hasta dos nombres y apellidos';
+  const pending=[...local.pending].reverse().find(item=>item.type==='familyFriends' && item.data.person===person.id);
+  input.value=pending?.data.friends ?? person.familyDetails.groupPreference ?? '';
+  node(form,'small','Tendremos en cuenta esta preferencia al formar grupos según los niveles.');
+  const status=node(form,'p',pending ? 'Pendiente de sincronizar.' : ''); status.setAttribute('role','status');
+  const save=node(form,'button','Guardar preferencias'); save.classList.add('primary');
+  form.addEventListener('submit',event=>{event.preventDefault();if(busy){status.textContent='Sincronizando. Vuelve a pulsar en unos segundos.';return;}queue('familyFriends',{person:person.id,friends:input.value.trim()});});
+}
+function familyPreferencesReview(parent,people) {
+  const entries=people.filter(person=>person.groupPreference);
+  if(!entries.length)return;
+  const box=node(parent,'details'); node(box,'summary','Preferencias de grupo · '+entries.length);
+  for(const person of entries){const item=node(box,'article');node(item,'h3',person.name);node(item,'p',person.groupPreference);}
+}
+
+
+function navSection(name){return name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll(' ','-');}
+function athleteGivenName(name) {
+  const value=String(name || '').trim();
+  return value.includes(',') ? value.slice(value.indexOf(',')+1).trim() : value.split(/\s+/)[0];
+}
+function familyImportantInformation(panel,person) {
+  const box=node(panel,'details');box.className='family-health-information';node(box,'summary','El club debe saber sobre mí');
+  const form=node(box,'form');form.addEventListener('focusin',()=>{form.dataset.editing='true';});
+  const input=field(form,'Información importante (opcional)','textarea');input.maxLength=600;input.rows=4;input.placeholder='Alergias, enfermedades, medicación u otras necesidades relevantes.';
+  const pending=[...local.pending].reverse().find(item=>item.type==='familyHealth' && item.data.person===person.id);
+  input.value=pending?.data.text ?? person.familyDetails.healthInformation ?? '';
+  node(form,'small','Esta información la consultará Administración.');
+  const status=node(form,'p',pending?'Pendiente de sincronizar.':'');status.setAttribute('role','status');
+  const save=node(form,'button','Guardar información');save.classList.add('primary');
+  form.addEventListener('submit',event=>{event.preventDefault();if(busy){status.textContent='Sincronizando. Vuelve a pulsar en unos segundos.';return;}queue('familyHealth',{person:person.id,text:input.value.trim()});});
+}
+function familyHealthReview(parent,people) {
+  const entries=people.filter(person=>person.healthInformation);
+  if(!entries.length)return;
+  const box=node(parent,'details');node(box,'summary','El club debe saber · '+entries.length);
+  for(const person of entries){const item=node(box,'article');node(item,'h3',person.name);const text=node(item,'p',person.healthInformation);text.style.whiteSpace='pre-wrap';}
+}
+
+
+function familyJacketCheckbox(card,person){
+  if(!person.familyDetails)return;
+  const row=node(card,'div');row.className='family-jacket-row';
+  const label=node(row,'label');const check=node(label,'input');check.type='checkbox';
+  const pending=[...local.pending].reverse().find(item=>item.type==='familyJacket' && item.data.person===person.id);
+  const prior=pending?.data.checked ?? person.familyDetails.hasJacket ?? false;
+  check.checked=prior;node(label,'span',prior?'Ya tiene chaqueta del club':'No tiene chaqueta del club');
+  const status=node(row,'small',pending?'Pendiente de sincronizar.':'');status.setAttribute('role','status');
+  check.addEventListener('change',()=>{if(busy){check.checked=prior;status.textContent='Sincronizando; vuelve a marcar en unos segundos.';return;}queue('familyJacket',{person:person.id,checked:check.checked});});
+}
+
+}</script></html>
