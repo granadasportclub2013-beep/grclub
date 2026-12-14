@@ -326,9 +326,11 @@ function render() {
     if (forgotScreen) { renderForgotAccess(p); return; }
     if (!loginScreen && !requestedApproval) { const card=node(p,'article');card.className='grclub-welcome';node(card,'h2','Bienvenido a GRClub');node(card,'p','Acceso a la app de GranadaSPORT Club.');button(card,'Activar mi cuenta',()=>{familyRequestScreen=true;render();},true);button(card,'Ya tengo cuenta · Entrar',()=>{loginScreen=true;render();});return; }
     if (requestedApproval) node(p,'p','Entra como Administración para comprobar y autorizar la solicitud.');
-    const email = field(p,'Teléfono o correo','email');
+    const email = field(p,'Teléfono móvil','tel');
     email.type = 'text';
     email.autocomplete = 'username';
+    email.inputMode = 'text';
+    email.placeholder = requestedApproval ? 'Usuario de Administración' : 'Número de teléfono';
     if(loginPhone&&!requestedApproval)email.value=loginPhone;
     const token = field(p,'Clave o PIN de acceso','password');
     email.addEventListener('input',()=>{token.inputMode=mobileForFamily(email.value) || email.value.trim().toLowerCase()==='adm' ? 'numeric' : 'text';});
@@ -1187,6 +1189,7 @@ function renderFamilyInvitation(row,entry) {
   const section = node(row,'details');
   node(section,'summary','Invitar por WhatsApp');
   const phone = field(section,'Móvil del adulto, comprobado en la inscripción','tel');
+  const registered=mobileForFamily(String(entry.registeredPhone || ''));if(registered){phone.value=registered.slice(2);phone.readOnly=true;}
   const status = node(section,'p');
   status.setAttribute('role','status');
   const prepare = button(section,'Preparar invitación',async () => {
@@ -1234,9 +1237,10 @@ document.addEventListener('visibilitychange',() => {
 });
 
 
+function accessDisplay(entry){const p=mobileForFamily(String(entry.registeredPhone || ''));return p ? p.slice(2) : (entry.role==='Dirección'?'Administración':entry.items?.map(item=>item.name).join(' / ') || 'Sin teléfono registrado');}
 async function accessPanel(parent) {
   const panel = node(parent,'article');
-  const search = field(panel,'Buscar por teléfono, correo o deportista','search');
+  const search = field(panel,'Buscar por teléfono o deportista','search');
   const status = node(panel,'p','Cargando accesos…');
   status.setAttribute('aria-live','polite');
   const credentials = node(panel,'div');
@@ -1246,12 +1250,13 @@ async function accessPanel(parent) {
   function show() {
     list.replaceChildren();
     const query = search.value.trim().toLowerCase();
-    const matches = entries.filter(entry => [entry.email,...entry.items.map(item => item.name)]
+    const matches = entries.filter(entry => [...entry.items.map(item => item.name)]
       .some(value => String(value).toLowerCase().includes(query)) || (mobileForFamily(query) && mobileForFamily(String(entry.registeredPhone || ''))===mobileForFamily(query)));
     if (!matches.length) node(list,'p','Sin coincidencias.');
     for (const entry of matches) {
       const row = node(list,'article');
-      node(row,'h3',entry.email);
+      const label=accessDisplay(entry);
+      node(row,'h3',label);
       node(row,'p',(entry.role === 'Dirección' ? 'Administración' : entry.role) + ' · ' + entry.status);
       node(row,'p',entry.items.map(item => item.name + ' (' + item.season + ')').join(', '));
       if (entry.status === 'Otro perfil') continue;
@@ -1276,7 +1281,7 @@ async function accessPanel(parent) {
   }
   async function change(entry,action) {
     if (saving) return;
-    if (!confirm((action === 'enable' ? 'Activar ' : 'Dar de baja ') + entry.email + '?')) return;
+    if (!confirm((action === 'enable' ? 'Activar ' : 'Dar de baja ') + accessDisplay(entry) + '?')) return;
     saving = true;
     credentials.replaceChildren();
     status.textContent = 'Guardando…';
@@ -1317,7 +1322,7 @@ async function accessPanel(parent) {
   try {
     const result = await request({access:{action:'list'}});
     entries = result.access;
-    status.textContent = 'Selecciona un correo ya asignado a un grupo o a un deportista.';
+    status.textContent = 'Selecciona el móvil registrado de una familia o deportista.';
     show();
   } catch (error) {
     status.textContent = error.message;
