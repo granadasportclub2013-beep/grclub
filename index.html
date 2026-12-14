@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><title>GRClub</title><style>*{box-sizing:border-box}body{margin:0;font:17px system-ui;background:#edf5f4;color:#12383b}header{background:#080808;color:white;padding:18px;font-size:25px;font-weight:900}header b{color:#f02332}header small{font-size:15px}main{max-width:640px;margin:auto;padding:16px}button,input,select,textarea{font:inherit;padding:12px;border:1px solid #b5cecc;border-radius:10px;background:white;color:#12383b}button{cursor:pointer;min-height:48px}button.primary{background:#e6f739;border-color:#e6f739;font-weight:bold}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}article{background:white;border-radius:12px;padding:14px;margin:10px 0}h2{margin:8px 0}.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}.p{background:#d7f0db}.f{background:#ffd9dd}img{width:100%;max-width:160px;border-radius:8px}label{display:block;margin:8px 0}footer{font-size:13px;padding:12px}textarea{width:100%}
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><title>GRClub</title><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GRClub"><link rel="icon" href="./icon.svg" type="image/svg+xml"><style>*{box-sizing:border-box}body{margin:0;font:17px system-ui;background:#edf5f4;color:#12383b}header{background:#080808;color:white;padding:18px;font-size:25px;font-weight:900}header b{color:#f02332}header small{font-size:15px}main{max-width:640px;margin:auto;padding:16px}button,input,select,textarea{font:inherit;padding:12px;border:1px solid #b5cecc;border-radius:10px;background:white;color:#12383b}button{cursor:pointer;min-height:48px}button.primary{background:#e6f739;border-color:#e6f739;font-weight:bold}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}article{background:white;border-radius:12px;padding:14px;margin:10px 0}h2{margin:8px 0}.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}.p{background:#d7f0db}.f{background:#ffd9dd}img{width:100%;max-width:160px;border-radius:8px}label{display:block;margin:8px 0}footer{font-size:13px;padding:12px}textarea{width:100%}
 :root{color-scheme:light;--ink:#071e23;--muted:#527075;--teal:#084951;--tile:#dceced;--acid:#e7fa3d}
 body{background:#f2f6f5;color:var(--ink)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,calc((100vw - 704px)/2));background:#0d0e0e;font-size:21px}header br{display:none}header small{font-size:12px;font-weight:600;color:#dceced;text-align:right}
 main{max-width:736px;padding:12px 16px 110px}#roles{align-items:center;margin:0 0 8px;gap:8px}#roles span{order:-1;margin-right:auto;font-size:13px;font-weight:800;color:var(--teal)}#roles button{min-height:36px;padding:6px 12px;font-size:13px}
@@ -136,6 +136,19 @@ async function store(method, ...arguments_) {
   });
 }
 
+
+const REMEMBER_KEY='grclub-family-device-session-v1';
+function rememberedPhone(){try{return localStorage.getItem('grclub-remembered-phone')||'';}catch(_){return '';}}
+function rememberPhone(phone,yes){try{if(yes)localStorage.setItem('grclub-remembered-phone',phone.slice(2));else localStorage.removeItem('grclub-remembered-phone');}catch(_){}}
+async function forgetFamilySession(){await store('delete',REMEMBER_KEY).catch(()=>{});}
+async function keepFamilySession(current){const deviceKey=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));const expires=Date.now()+7*86400000;const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},deviceKey,new TextEncoder().encode(JSON.stringify({phone:current.email,token:current.token,expires})));await store('put',{deviceKey,iv,ciphertext},REMEMBER_KEY);current.rememberUntil=expires;}
+async function restoreFamilySession(){if(requestedApproval||familyActivationCode||familyRequestScreen||session||busy)return;try{const record=await store('get',REMEMBER_KEY);if(!record||session||busy)return;const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},record.deviceKey,record.ciphertext);const data=JSON.parse(new TextDecoder().decode(plain));if(!/^34[67]\d{8}$/.test(data.phone)||! /^[a-f0-9]{64}$/.test(data.token)||!Number.isFinite(data.expires)||data.expires<=Date.now()||session||busy){if(!session)await forgetFamilySession();return;}session={email:data.phone,token:data.token,key:crypto.randomUUID(),phoneLogin:true,rememberUntil:data.expires};local={pending:[],failed:[],view:null};page='Inicio';season=day=undefined;startNavigation();render();await sync();}catch(_){await forgetFamilySession();}}
+let installEvent=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;});
+window.addEventListener('appinstalled',()=>{installEvent=null;});
+function installGRClub(){if(installEvent){const prompt=installEvent;installEvent=null;prompt.prompt().catch(()=>installInstructions());}else installInstructions();}
+function installInstructions(){const d=node(document.body,'dialog');node(d,'h2','Instalar GRClub');const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);node(d,'p',ios?'En Safari, pulsa Compartir y después Añadir a pantalla de inicio.':'En Chrome, abre el menú ⋮ y pulsa Instalar aplicación o Añadir a pantalla de inicio.');node(d,'p','Si has abierto GRClub desde WhatsApp, abre primero el enlace en tu navegador (Safari o Chrome).');button(d,'Cerrar',()=>d.close(),true);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}
+
 async function saveLocal(data) {
   if (session.phoneLogin) return;
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -227,12 +240,14 @@ async function sync() {
       local.pending = local.pending.filter(x => !completed.has(x.id));
       local.view = result.view;
       await saveLocal(local);
+      if(session.manualLogin&&result.view?.actor?.role==='Familias'&&mobileForFamily(session.email)){session.manualLogin=false;rememberPhone(session.email,session.rememberNumber);if(session.rememberRequested){session.rememberRequested=false;try{await keepFamilySession(session);}catch(_){message='Este navegador no permite mantener la sesión.';}}else await forgetFamilySession();}
     } while (local.pending.length);
     message = '';
   } catch (error) {
     message = error.message;
     if (error.denied) {
-      await store('delete',session.key);
+      await forgetFamilySession();
+      await store('delete',session.key).catch(()=>{});
       session = undefined;
     }
   } finally {
@@ -336,15 +351,19 @@ function render() {
     if (familyActivationCode) { renderFamilyActivation(p); return; }
     if (familyRequestScreen) { renderFamilyRequest(p); return; }
     if (forgotScreen) { renderForgotAccess(p); return; }
-    if (!loginScreen && !requestedApproval) { const card=node(p,'article');card.className='grclub-welcome';node(card,'h2','Bienvenido a GRClub');node(card,'p','Acceso a la app de GranadaSPORT Club.');button(card,'Activar mi cuenta',()=>{familyRequestScreen=true;render();},true);button(card,'Ya tengo cuenta · Entrar',()=>{loginScreen=true;render();});return; }
+    if (!loginScreen && !requestedApproval) { const card=node(p,'article');card.className='grclub-welcome';node(card,'h2','Bienvenido a GRClub');node(card,'p','Acceso a la app de GranadaSPORT Club.');button(card,'Activar mi cuenta',()=>{familyRequestScreen=true;render();},true);button(card,'Ya tengo cuenta · Entrar',()=>{loginScreen=true;render();});button(card,'Instalar GRClub en mi móvil',installGRClub);return; }
     if (requestedApproval) node(p,'p','Entra como Administración para comprobar y autorizar la solicitud.');
     const email = field(p,'Teléfono móvil','tel');
     email.type = 'text';
     email.autocomplete = 'username';
     email.inputMode = 'text';
     email.placeholder = requestedApproval ? 'Usuario de Administración' : 'Número de teléfono';
-    if(loginPhone&&!requestedApproval)email.value=loginPhone;
+    if(!requestedApproval)email.value=loginPhone||rememberedPhone();
     const token = field(p,'Clave o PIN de acceso','password');
+    token.autocomplete='current-password';if(mobileForFamily(email.value))token.inputMode='numeric';
+    const rememberNumber=field(p,'Recordar mi teléfono','checkbox');rememberNumber.checked=Boolean(rememberedPhone());
+    const keep=field(p,'Mantener sesión iniciada durante 7 días (solo móvil personal)','checkbox');
+    if(requestedApproval){rememberNumber.closest('label').hidden=true;keep.closest('label').hidden=true;}
     email.addEventListener('input',()=>{token.inputMode=mobileForFamily(email.value) || email.value.trim().toLowerCase()==='adm' ? 'numeric' : 'text';});
     button(p,'Entrar',async () => {
       if (busy) return;
@@ -358,7 +377,7 @@ function render() {
         const rawKey = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grclub-cache:' + address + ':' + loginToken));
         const encryption = await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['encrypt','decrypt']);
         local = phone || address === 'adm' ? {pending:[],failed:[],view:null} : await loadLocal(key,encryption);
-        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm')};
+        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm'),rememberRequested:Boolean(phone&&keep.checked),rememberNumber:Boolean(phone&&rememberNumber.checked),manualLogin:true};
         page = 'Inicio';
         season = day = undefined;
         startNavigation();
@@ -371,13 +390,14 @@ function render() {
       }
       await sync();
     },true);
-    if (!requestedApproval) { button(p,'¿Olvidé mi clave?',()=>{loginPhone=mobileForFamily(email.value)?email.value:'';forgotScreen=true;render();});button(p,'Primera vez · Activar mi cuenta',()=>{familyRequestScreen=true;render();}); }
+    if (!requestedApproval) { button(p,'Instalar GRClub en mi móvil',installGRClub);button(p,'¿Olvidé mi clave?',()=>{loginPhone=mobileForFamily(email.value)?email.value:'';forgotScreen=true;render();});button(p,'Primera vez · Activar mi cuenta',()=>{familyRequestScreen=true;render();}); }
     return;
   }
   button(bar,'Salir',async () => {
     if (busy) return;
     if (local.pending.length && !confirm('Salir y borrar los cambios pendientes de este dispositivo?')) return;
-    await store('delete',session.key);
+    await forgetFamilySession();
+    await store('delete',session.key).catch(()=>{});
     session = undefined;
     navigationSession = '';
     render();
@@ -398,6 +418,7 @@ function render() {
   rememberAccess();
   node(bar,'span',view.actor.role);
   const admin = view.actor.role === 'Dirección', family = view.actor.role === 'Familias';
+  if(family&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)button(bar,'Instalar GRClub',installGRClub);
   if(requestedApproval && admin) { document.body.classList.add('admin-coral'); renderFamilyApproval(p); return; }
   document.body.classList.add(family ? 'family-coral' : admin ? 'admin-coral' : 'monitor-coral');
   const pages = admin ? ['Inicio','Grupos','Gestión','Accesos','Asistencia','Niveles','Cambio de grupo','Observaciones','Avisos','Fotos'] :
@@ -1138,7 +1159,7 @@ async function familyCredential(phone,password) {
 }
 
 let requestedApproval = (()=>{const m=/^#autorizar-familia=(34[67]\d{8})\.([a-f0-9]{64})\.(\d{13})$/.exec(location.hash);if(!m)return null;history.replaceState(history.state,'',location.pathname+location.search);return {phone:m[1],hash:m[2],at:Number(m[3])};})();
-let familyRequestScreen=!requestedApproval&&Boolean(recoverFamilyRequest()), familyRequestPhone=familyAccessLink.phone, loginScreen=Boolean(requestedApproval)||knownAccess(), forgotScreen=false, loginPhone='';
+let familyRequestScreen=!requestedApproval&&Boolean(recoverFamilyRequest()), familyRequestPhone=familyAccessLink.phone, loginScreen=Boolean(requestedApproval)||knownAccess()||Boolean(rememberedPhone()), forgotScreen=false, loginPhone='';
 function knownAccess(){try{return localStorage.getItem('grclub-known-access')==='1';}catch(_){return false;}}
 function rememberAccess(){loginScreen=true;try{localStorage.setItem('grclub-known-access','1');}catch(_){}}
 function renderForgotAccess(parent){const card=node(parent,'article');node(card,'h2','¿Olvidaste tu clave?');node(card,'p','Solicita al club una nueva clave. Administración verificará tu identidad antes de enviarte una invitación segura.');const phone=field(card,'Móvil registrado','tel');phone.inputMode='tel';phone.value=loginPhone;const msg=node(card,'p');button(card,'Preparar solicitud por WhatsApp',()=>{const n=mobileForFamily(phone.value);if(!n){msg.textContent='Introduce un móvil español válido.';return;}if(card.querySelector('a'))card.querySelector('a').remove();const link=node(card,'a','Abrir WhatsApp · 679 169 263');link.href='https://wa.me/34679169263?text='+encodeURIComponent('Hola, necesito restablecer mi PIN de GRClub. Móvil registrado: +'+n+'. Por favor, verificad mi identidad y enviadme una nueva invitación.');link.target='_blank';link.rel='noopener noreferrer';link.className='primary';msg.textContent='Envía la solicitud desde el móvil registrado.';},true);button(card,'Volver al acceso',()=>{forgotScreen=false;loginScreen=true;render();});}
@@ -1235,6 +1256,7 @@ function renderFamilyInvitation(row,entry) {
 }
 
 render();
+restoreFamilySession();
 addEventListener('online',sync);
 addEventListener('offline',renderAfterSync);
 function resumePhotoPicker() {
