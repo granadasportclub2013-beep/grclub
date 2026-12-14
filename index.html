@@ -50,7 +50,7 @@ async function backupFetch(options){
  if(!BACKUP_URL)throw Error('Servidor alternativo pendiente de activación.');
  const payload=JSON.parse(options.body||'{}');payload.backup=1;
  if(payload.familyActivation){const a=payload.familyActivation;const pin=String(a.pin||'');if(!/^\d{4}$/.test(pin))throw Error('El PIN debe tener cuatro cifras.');const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('GRClub:Familias:v1:'+a.phone),iterations:100000},key,256);a.token=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');delete a.pin;}
- return fetch(BACKUP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',redirect:'follow'});
+ return fetch(BACKUP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',redirect:'follow',signal:options.signal});
 }
 
 (async function(){const content=document.getElementById("content");content.textContent="Comprobando acceso seguro…";try{const r=await backupFetch({body:JSON.stringify({email:"",token:"",operations:[]})});const d=await r.json();if(d.error!=="Acceso denegado"||d.view||d.results)throw Error("Comprobación de seguridad no superada");content.textContent="";
@@ -189,9 +189,20 @@ function options(items, label = x => x.name || x.id) {
   return items.map(x => [x.id,label(x)]);
 }
 async function request(extra) {
-  const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({email:session.email,token:session.token,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
-  const result = await response.json();
+  const firstRead = !local?.view && Array.isArray(extra.operations) && !extra.operations.length;
+  const timer = firstRead ? new AbortController() : null;
+  const timeout = timer ? setTimeout(()=>timer.abort(),25000) : null;
+  let result;
+  try {
+    const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},signal:timer?.signal,
+      body:JSON.stringify({email:session.email,token:session.token,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
+    if (!response.ok) throw Error('El servidor no ha respondido correctamente.');
+    result = await response.json();
+  } catch(err) {
+    if(timer?.signal.aborted) throw Error('El servidor está tardando demasiado. Vuelve a intentarlo.');
+    if(err instanceof TypeError) throw Error('No se ha podido conectar con el servidor de GRClub.');
+    throw err;
+  } finally {if(timeout)clearTimeout(timeout);}
   if (result.error) {
     const error = new Error(result.error);
     error.denied = result.error === 'Acceso denegado' || result.error.startsWith('Acceso bloqueado');
@@ -206,6 +217,7 @@ function renderAfterSync() { if (!session || (!photoDraftOpen() && !document.que
 async function sync() {
   if (!session || busy || !navigator.onLine) return;
   busy = true;
+  if(!local.view){message='';render();}
   try {
     do {
       const result = await request({operations:local.pending.slice(0,25)});
@@ -378,7 +390,9 @@ function render() {
   });
   const view = local.view;
   if (!view) {
-    node(p,'p','La primera entrada requiere conexión.');
+    node(p,'h2',busy?'Conectando con GRClub…':'No se han cargado tus datos');
+    node(p,'p',busy?'Estamos comprobando tu acceso. Puede tardar unos segundos.':!navigator.onLine?'El dispositivo indica que no tiene conexión. Cuando vuelva la cobertura, pulsa Reintentar.':message || 'Necesitamos conectar con el servidor la primera vez.');
+    const retry=button(p,'Reintentar conexión',sync,true);retry.disabled=busy||!navigator.onLine;
     return;
   }
   rememberAccess();
