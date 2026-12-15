@@ -210,14 +210,14 @@ async function request(extra) {
   let result;
   try {
     const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},signal:timer?.signal,
-      body:JSON.stringify({email:session.email,token:session.token,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
+      body:JSON.stringify({email:session.email,token:session.token,sheetPin:firstRead?session.sheetPin:undefined,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
     if (!response.ok) throw Error('El servidor no ha respondido correctamente.');
     result = await response.json();
   } catch(err) {
     if(timer?.signal.aborted) throw Error('El servidor está tardando demasiado. Vuelve a intentarlo.');
     if(err instanceof TypeError) throw Error('No se ha podido conectar con el servidor de GRClub.');
     throw err;
-  } finally {if(timeout)clearTimeout(timeout);}
+  } finally {if(timeout)clearTimeout(timeout);if(firstRead&&session)delete session.sheetPin;}
   if (result.error) {
     const error = new Error(result.error);
     error.denied = result.error === 'Acceso denegado' || result.error.startsWith('Acceso bloqueado');
@@ -380,7 +380,7 @@ function render() {
         const rawKey = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grclub-cache:' + address + ':' + loginToken));
         const encryption = await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['encrypt','decrypt']);
         local = phone || address === 'adm' ? {pending:[],failed:[],view:null} : await loadLocal(key,encryption);
-        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm'),rememberRequested:Boolean(phone&&keep.checked),rememberNumber:Boolean(phone&&keep.checked),manualLogin:true};
+        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm'),rememberRequested:Boolean(phone&&keep.checked),rememberNumber:Boolean(phone&&keep.checked),sheetPin:phone?token.value.trim():undefined,manualLogin:true};
         page = 'Inicio';
         season = day = undefined;
         startNavigation();
