@@ -1292,7 +1292,9 @@ async function accessPanel(parent) {
       const row = node(list,'article');
       const label=accessDisplay(entry);
       node(row,'h3',label);
-      node(row,'p',(entry.role === 'Dirección' ? 'Administración' : entry.role) + ' · ' + entry.status);
+      const accessState=node(row,'p');accessState.style.cssText='display:flex;align-items:center;gap:8px;font-weight:750';
+      const indicator=node(accessState,'span');indicator.setAttribute('aria-hidden','true');indicator.style.cssText='display:inline-block;width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:'+({'Activo':'#087c47','Pendiente':'#e3a00a','Bloqueado':'#c71926','Baja':'#c71926','Otro perfil':'#87919f'}[entry.status]||'#87919f');
+      node(accessState,'span',(entry.role === 'Dirección' ? 'Administración' : entry.role) + ' · ' + entry.status);
       node(row,'p',entry.items.map(item => item.name + ' (' + item.season + ')').join(', '));
       if (entry.status === 'Otro perfil') continue;
       const realFamily = entry.role === 'Familias' && entry.items.every(item => item.season !== 'demo-50');
