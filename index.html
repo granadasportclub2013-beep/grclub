@@ -353,7 +353,6 @@ function render() {
     if (familyActivationCode) { renderFamilyActivation(p); return; }
     if (familyRequestScreen) { renderFamilyRequest(p); return; }
     if (forgotScreen) { renderForgotAccess(p); return; }
-    if (!loginScreen && !requestedApproval) { const card=node(p,'article');card.className='grclub-welcome';node(card,'h2','Bienvenido a GRClub');node(card,'p','Acceso a la app de GranadaSPORT Club.');button(card,'Activar mi cuenta',()=>{familyRequestScreen=true;render();},true);button(card,'Ya tengo cuenta · Entrar',()=>{loginScreen=true;render();});button(card,'Instalar GRClub en mi móvil',installGRClub);return; }
     if (requestedApproval) node(p,'p','Entra como Administración para comprobar y autorizar la solicitud.');
     const email = field(p,'Teléfono móvil','tel');
     email.type = 'text';
@@ -394,7 +393,7 @@ function render() {
       }
       await sync();
     },true);
-    if (!requestedApproval) { button(p,'Instalar GRClub en mi móvil',installGRClub);button(p,'¿Olvidé mi clave?',()=>{loginPhone=mobileForFamily(email.value)?email.value:'';forgotScreen=true;render();});button(p,'Primera vez · Activar mi cuenta',()=>{familyRequestScreen=true;render();}); }
+    if (!requestedApproval) { button(p,'Instalar GRClub en mi móvil',installGRClub);button(p,'¿Olvidé mi clave?',()=>{loginPhone=mobileForFamily(email.value)?email.value:'';forgotScreen=true;render();}); }
     return;
   }
   button(bar,'Salir',async () => {
@@ -1164,7 +1163,7 @@ async function familyCredential(phone,password) {
 
 let requestedApproval = (()=>{const m=/^#autorizar-familia=(34[67]\d{8})\.([a-f0-9]{64})\.(\d{13})$/.exec(location.hash);if(!m)return null;history.replaceState(history.state,'',location.pathname+location.search);return {phone:m[1],hash:m[2],at:Number(m[3])};})();
 const familyLoginLink=(()=>{const m=/^#entrar-familia=(34[67]\d{8})$/.exec(location.hash);if(!m)return '';history.replaceState(history.state,'',location.pathname+location.search);try{const p=recoverFamilyRequest();if(p?.phone===m[1])localStorage.removeItem('grclub-family-request');}catch(_){}return m[1];})();
-let familyRequestScreen=!requestedApproval&&!familyLoginLink&&Boolean(recoverFamilyRequest()), familyRequestPhone=familyAccessLink.phone, loginScreen=Boolean(requestedApproval)||Boolean(familyLoginLink)||knownAccess()||Boolean(rememberedPhone()), forgotScreen=false, loginPhone=familyLoginLink?familyLoginLink.slice(2):'';
+let familyRequestScreen=false, familyRequestPhone=familyAccessLink.phone, loginScreen=true, forgotScreen=false, loginPhone=familyLoginLink?familyLoginLink.slice(2):'';
 function knownAccess(){try{return localStorage.getItem('grclub-known-access')==='1';}catch(_){return false;}}
 function rememberAccess(){loginScreen=true;try{localStorage.setItem('grclub-known-access','1');}catch(_){}}
 function renderForgotAccess(parent){const card=node(parent,'article');node(card,'h2','¿Olvidaste tu clave?');node(card,'p','Solicita al club una nueva clave. Administración verificará tu identidad antes de enviarte una invitación segura.');const phone=field(card,'Móvil registrado','tel');phone.inputMode='tel';phone.value=loginPhone;const msg=node(card,'p');button(card,'Preparar solicitud por WhatsApp',()=>{const n=mobileForFamily(phone.value);if(!n){msg.textContent='Introduce un móvil español válido.';return;}if(card.querySelector('a'))card.querySelector('a').remove();const link=node(card,'a','Abrir WhatsApp · 679 169 263');link.href='https://wa.me/34679169263?text='+encodeURIComponent('Hola, necesito restablecer mi PIN de GRClub. Móvil registrado: +'+n+'. Por favor, verificad mi identidad y enviadme una nueva invitación.');link.target='_blank';link.rel='noopener noreferrer';link.className='primary';msg.textContent='Envía la solicitud desde el móvil registrado.';},true);button(card,'Volver al acceso',()=>{forgotScreen=false;loginScreen=true;render();});}
