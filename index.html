@@ -1235,38 +1235,22 @@ function renderFamilyActivation(parent) {
   button(card,'Volver al acceso',()=>{familyActivationCode='';familyRequestPhone='';loginScreen=true;render();});
 }
 function renderFamilyInvitation(row,entry) {
-  const section = node(row,'details');
-  node(section,'summary','Invitar por WhatsApp');
-  const phone = field(section,'Móvil del adulto, comprobado en la inscripción','tel');
-  const registered=mobileForFamily(String(entry.registeredPhone || ''));if(registered){phone.value=registered.slice(2);phone.readOnly=true;}
-  const status = node(section,'p');
-  status.setAttribute('role','status');
-  const prepare = button(section,'Preparar invitación',async () => {
-    const number = mobileForFamily(phone.value);
-    if (!number) { status.textContent = 'Escribe un número móvil español válido.'; return; }
-    prepare.disabled = true;
-    status.textContent = 'Preparando…';
-    try {
-      const code = accessHex(crypto.getRandomValues(new Uint8Array(32)));
-      const hash = accessHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code)));
-      const result = await request({access:{action:'familyInvite',email:entry.email,role:'Familias',phone:number,hash}});
-      if (!result.invited) throw Error('No se pudo preparar la invitación.');
-      const url = new URL('./',location.href);
-      url.hash = 'activar-familia=' + code + '.' + number;
-      const pin=entry.status==='Pendiente'?await activateGeneratedFamilyPin(number,code):null;
-      const message=pin!==null?generatedFamilyMessage(number,pin):'Hola, somos GranadaSPORT Club. Activa tu cuenta familiar de GRClub con el móvil de tu inscripción y elige un PIN de cuatro cifras. El enlace caduca en 24 horas: '+url.href;
-      const link = node(section,'a','Abrir chat en WhatsApp');
-      link.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      status.textContent = 'Invitación preparada. Abre WhatsApp y revisa el mensaje antes de enviarlo.';
-      prepare.hidden = true;
-      phone.readOnly = true;
-    } catch (error) {
-      status.textContent = error.message;
-      prepare.disabled = false;
-    }
-  });
+  const section=node(row,'details');node(section,'summary','Invitar por WhatsApp');
+  const registered=mobileForFamily(String(entry.registeredPhone||''));
+  node(section,'p',registered?'Teléfono de acceso: '+registered.slice(2):'Sin teléfono registrado.');
+  const status=node(section,'p');status.setAttribute('role','status');
+  const prepare=button(section,'Preparar mensaje con usuario y PIN',async()=>{
+    if(!registered){status.textContent='Revisa el teléfono de la inscripción.';return;}
+    prepare.disabled=true;status.textContent='Consultando el PIN asignado en la hoja…';
+    try{
+      const result=await request({access:{action:'prepareWhatsApp',email:entry.email,role:'Familias',phone:registered}});
+      if(result.phone!==registered||!/^\d{4}$/.test(String(result.pin||'')))throw Error(result.error||'No se ha encontrado un PIN válido para este teléfono.');
+      const message=generatedFamilyMessage(registered,String(result.pin));
+      const link=node(section,'a','Abrir WhatsApp con mensaje preparado');link.href='https://wa.me/'+registered+'?text='+encodeURIComponent(message);link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='display:block;padding:12px;margin:8px 0;border-radius:10px;background:#087c47;color:white;font-weight:800;text-align:center;text-decoration:none';
+      status.textContent='Mensaje preparado con teléfono, PIN y enlace. Revisa el destinatario y pulsa Enviar en WhatsApp.';prepare.hidden=true;
+      section.addEventListener('toggle',()=>{if(!section.open){link.remove();prepare.hidden=false;status.textContent='';prepare.disabled=false;}});
+    }catch(error){status.textContent=error.message;prepare.disabled=false;}
+  },true);
 }
 
 render();
