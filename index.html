@@ -1196,7 +1196,7 @@ async function activateGeneratedFamilyPin(phone,code) {
 }
 function generatedFamilyMessage(phone,pin){
   const url=new URL('./',location.href);url.hash='entrar-familia='+phone;
-  return '¡Hola! GranadaSPORT Club: tu acceso a GRClub está preparado.\n\nTeléfono: '+phone.slice(2)+'\nPIN: '+pin+'\n\nAccede aquí: '+url.href+'\n\nUsa el PIN solo para tu cuenta y no lo compartas.';
+  return '¡Hola Familia!\nVuestro acceso a GRClub está preparado.\n\n*Usuario:* '+phone.slice(2)+'\n*PIN:* '+pin+'\n\nEnlace de acceso a GRClub: '+url.href+'\n\nEntra y consulta. Especialmente si _sois nuevos_, ¡rellenad el apartado de nivel!\n\n¡Nos vemos en la nieve!';
 }
 let familyActivationCode = familyAccessCode;
 function renderFamilyActivation(parent) {
