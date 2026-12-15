@@ -1238,6 +1238,16 @@ function renderFamilyInvitation(row,entry) {
   const section=node(row,'details');node(section,'summary','Invitar por WhatsApp');
   const registered=mobileForFamily(String(entry.registeredPhone||''));
   node(section,'p',registered?'Teléfono de acceso: '+registered.slice(2):'Sin teléfono registrado.');
+  const waStatus=node(row,'p');waStatus.setAttribute('role','status');
+  const mark=button(row,'Marcar WhatsApp enviado',async()=>{
+    if(!registered)return;
+    const sent=entry.whatsappStatus!=='ENVIADO';
+    mark.disabled=true;
+    try{const r=await request({access:{action:'markWhatsAppSent',email:entry.email,role:'Familias',phone:registered,sent}});if(r.phone!==registered||r.whatsappStatus!==(sent?'ENVIADO':'NO ENVIADO'))throw Error('No se pudo confirmar el registro.');entry.whatsappStatus=r.whatsappStatus;updateMark();}catch(e){waStatus.textContent=e.message;}finally{mark.disabled=false;}
+  });
+  function updateMark(){const sent=entry.whatsappStatus==='ENVIADO';waStatus.textContent=sent?'WhatsApp: ENVIADO ✓':'WhatsApp: '+(entry.whatsappStatus||'NO ENVIADO');waStatus.style.color=sent?'#087c47':'#8f0016';waStatus.style.fontWeight='750';mark.textContent=sent?'Marcar como no enviado':'Marcar WhatsApp enviado';}
+  updateMark();if(!registered)mark.disabled=true;
+
   const status=node(section,'p');status.setAttribute('role','status');
   const prepare=button(section,'Preparar mensaje con usuario y PIN',async()=>{
     if(!registered){status.textContent='Revisa el teléfono de la inscripción.';return;}
@@ -1247,7 +1257,7 @@ function renderFamilyInvitation(row,entry) {
       if(result.phone!==registered||!/^\d{4}$/.test(String(result.pin||'')))throw Error(result.error||'No se ha encontrado un PIN válido para este teléfono.');
       const message=generatedFamilyMessage(registered,String(result.pin));
       const link=node(section,'a','Abrir WhatsApp con mensaje preparado');link.href='https://wa.me/'+registered+'?text='+encodeURIComponent(message);link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='display:block;padding:12px;margin:8px 0;border-radius:10px;background:#087c47;color:white;font-weight:800;text-align:center;text-decoration:none';
-      status.textContent='Mensaje preparado con teléfono, PIN y enlace. Revisa el destinatario y pulsa Enviar en WhatsApp.';prepare.hidden=true;
+      status.textContent='Mensaje preparado con teléfono, PIN y enlace. Revisa el destinatario y pulsa Enviar en WhatsApp. Al volver, marca WhatsApp enviado.';prepare.hidden=true;
       section.addEventListener('toggle',()=>{if(!section.open){link.remove();prepare.hidden=false;status.textContent='';prepare.disabled=false;}});
     }catch(error){status.textContent=error.message;prepare.disabled=false;}
   },true);
