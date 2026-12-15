@@ -1,1 +1,25 @@
-{"name":"GranadaSPORT Club","short_name":"GRClub","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#eef0f2","theme_color":"#c9342d","lang":"es","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "GranadaSPORT Club",
+  "short_name": "GRClub",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef0f2",
+  "theme_color": "#c9342d",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo%20GR.jpg",
+      "sizes": "156x130",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
