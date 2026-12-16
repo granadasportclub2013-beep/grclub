@@ -1282,43 +1282,71 @@ async function accessPanel(parent) {
   const list = node(panel,'div');
   let entries = [];
   let saving = false;
+  const accessSections = new Map([
+    ['Pendiente','Pendientes'], ['Activo','Activos'], ['Bloqueado','Bloqueados'],
+    ['Baja','Bajas'], ['Otro perfil','Otros perfiles']
+  ]);
+  const compareNames = new Intl.Collator('es',{sensitivity:'base'}).compare;
+  function surnameKey(entry) {
+    const names = entry.items.map(item => String(item.name || '').trim()).filter(Boolean);
+    const keys = names.map(name => {
+      if (name.includes(',')) return name;
+      const words = name.split(/\s+/);
+      const surnameCount = words.length > 2 ? 2 : 1;
+      return words.slice(-surnameCount).join(' ') + ', ' + words.slice(0,-surnameCount).join(' ');
+    });
+    return keys.sort(compareNames)[0] || accessDisplay(entry);
+  }
   function show() {
     list.replaceChildren();
     const query = search.value.trim().toLowerCase();
     const matches = entries.filter(entry => [...entry.items.map(item => item.name)]
       .some(value => String(value).toLowerCase().includes(query)) || (mobileForFamily(query) && mobileForFamily(String(entry.registeredPhone || ''))===mobileForFamily(query)));
     if (!matches.length) node(list,'p','Sin coincidencias.');
+    const groups = new Map();
     for (const entry of matches) {
-      const row = node(list,'article');
-      const label=accessDisplay(entry);
-      node(row,'h3',label);
-      const accessState=node(row,'p');accessState.style.cssText='display:flex;align-items:center;gap:8px;font-weight:750';
-      const indicator=node(accessState,'span');indicator.setAttribute('aria-hidden','true');indicator.style.cssText='display:inline-block;width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:'+({'Activo':'#087c47','Pendiente':'#e3a00a','Bloqueado':'#c71926','Baja':'#c71926','Otro perfil':'#87919f'}[entry.status]||'#87919f');
-      node(accessState,'span',(entry.role === 'Dirección' ? 'Administración' : entry.role) + ' · ' + entry.status);
-      node(row,'p',entry.items.map(item => item.name + ' (' + item.season + ')').join(', '));
-      if (entry.status === 'Otro perfil') continue;
-      const realFamily = entry.role === 'Familias' && entry.items.every(item => item.season !== 'demo-50');
-      if (realFamily && entry.status === 'Baja') {
-        node(row,'p','El acceso está dado de baja. Reactívalo para preparar el mensaje.');
-        button(row,'Reactivar acceso',() => change(entry,'reactivateFamily'));
-      } else if (realFamily) {
-        renderFamilyInvitation(row,entry);
+      const key = accessSections.get(entry.status) || 'Otros perfiles';
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push({entry, name:surnameKey(entry)});
+    }
+    for (const title of accessSections.values()) {
+      const group = groups.get(title);
+      if (!group?.length) continue;
+      const section = node(list,'section');
+      node(section,'h3',title + ' (' + group.length + ')');
+      group.sort((a,b) => compareNames(a.name,b.name));
+      for (const {entry} of group) {
+        const row = node(section,'article');
+        const label=accessDisplay(entry);
+        node(row,'h3',label);
+        const accessState=node(row,'p');accessState.style.cssText='display:flex;align-items:center;gap:8px;font-weight:750';
+        const indicator=node(accessState,'span');indicator.setAttribute('aria-hidden','true');indicator.style.cssText='display:inline-block;width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:'+({'Activo':'#087c47','Pendiente':'#e3a00a','Bloqueado':'#c71926','Baja':'#c71926','Otro perfil':'#87919f'}[entry.status]||'#87919f');
+        node(accessState,'span',(entry.role === 'Dirección' ? 'Administración' : entry.role) + ' · ' + entry.status);
+        node(row,'p',entry.items.map(item => item.name + ' (' + item.season + ')').join(', '));
+        if (entry.status === 'Otro perfil') continue;
+        const realFamily = entry.role === 'Familias' && entry.items.every(item => item.season !== 'demo-50');
+        if (realFamily && entry.status === 'Baja') {
+          node(row,'p','El acceso está dado de baja. Reactívalo para preparar el mensaje.');
+          button(row,'Reactivar acceso',() => change(entry,'reactivateFamily'));
+        } else if (realFamily) {
+          renderFamilyInvitation(row,entry);
+        }
+        if (realFamily && entry.status === 'Bloqueado') {
+          button(row,'Desbloquear acceso',async () => {
+            if (saving) return;
+            saving = true;
+            try {
+              entries = (await request({access:{action:'unlockFamily',email:entry.email,role:entry.role}})).access;
+              status.textContent = 'Acceso desbloqueado.';
+              show();
+            } catch (error) { status.textContent = error.message; }
+            finally { saving = false; }
+          });
+        }
+        if (!realFamily || ['Activo','Bloqueado'].includes(entry.status))
+        button(row,['Activo','Bloqueado'].includes(entry.status) ? 'Dar de baja' : 'Activar',() =>
+          change(entry,['Activo','Bloqueado'].includes(entry.status) ? 'disable' : 'enable'));
       }
-      if (realFamily && entry.status === 'Bloqueado') {
-        button(row,'Desbloquear acceso',async () => {
-          if (saving) return;
-          saving = true;
-          try {
-            entries = (await request({access:{action:'unlockFamily',email:entry.email,role:entry.role}})).access;
-            status.textContent = 'Acceso desbloqueado.';
-            show();
-          } catch (error) { status.textContent = error.message; }
-          finally { saving = false; }
-        });
-      }
-      if (!realFamily || ['Activo','Bloqueado'].includes(entry.status))
-      button(row,['Activo','Bloqueado'].includes(entry.status) ? 'Dar de baja' : 'Activar',() =>
-        change(entry,['Activo','Bloqueado'].includes(entry.status) ? 'disable' : 'enable'));
     }
   }
   async function change(entry,action) {
