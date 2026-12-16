@@ -1298,7 +1298,12 @@ async function accessPanel(parent) {
       node(row,'p',entry.items.map(item => item.name + ' (' + item.season + ')').join(', '));
       if (entry.status === 'Otro perfil') continue;
       const realFamily = entry.role === 'Familias' && entry.items.every(item => item.season !== 'demo-50');
-      if (realFamily) renderFamilyInvitation(row,entry);
+      if (realFamily && entry.status === 'Baja') {
+        node(row,'p','El acceso está dado de baja. Reactívalo para preparar el mensaje.');
+        button(row,'Reactivar acceso',() => change(entry,'reactivateFamily'));
+      } else if (realFamily) {
+        renderFamilyInvitation(row,entry);
+      }
       if (realFamily && entry.status === 'Bloqueado') {
         button(row,'Desbloquear acceso',async () => {
           if (saving) return;
@@ -1318,7 +1323,7 @@ async function accessPanel(parent) {
   }
   async function change(entry,action) {
     if (saving) return;
-    if (!confirm((action === 'enable' ? 'Activar ' : 'Dar de baja ') + accessDisplay(entry) + '?')) return;
+    if (!confirm((action === 'reactivateFamily' ? 'Reactivar ' : action === 'enable' ? 'Activar ' : 'Dar de baja ') + accessDisplay(entry) + '?')) return;
     saving = true;
     credentials.replaceChildren();
     status.textContent = 'Guardando…';
@@ -1332,7 +1337,7 @@ async function accessPanel(parent) {
       }
       const result = await request({access:{action,email:entry.email,role:entry.role,hash}});
       entries = result.access;
-      status.textContent = action === 'enable' ? 'Acceso activado.' : 'Acceso dado de baja.';
+      status.textContent = action === 'reactivateFamily' ? 'Acceso reactivado.' : action === 'enable' ? 'Acceso activado.' : 'Acceso dado de baja.';
       if (token) {
         const value = field(credentials,'Clave de acceso para compartir en privado','text');
         value.readOnly = true;
