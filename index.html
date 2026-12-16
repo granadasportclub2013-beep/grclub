@@ -47,6 +47,7 @@ body.family-coral #content .family-profile-details>details:is(.family-group-pref
 body.family-coral #content .family-profile-details>.family-jacket-row{grid-column:auto;margin:0;min-height:50px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:7px 9px}body.family-coral #content .family-profile-details>.family-jacket-row>label{font-size:clamp(13px,3.6vw,16px);line-height:1.2;gap:7px;min-height:36px}body.family-coral #content .family-profile-details>details.family-health-information{grid-column:1/-1!important}body.family-coral #content .family-profile-details>.family-jacket-row input[type=checkbox]{width:20px;height:20px}
 .grclub-backup-note{max-width:640px;margin:18px auto;padding:16px;border:1px solid #e6463c;border-radius:12px;background:#fff0ee;color:#7b221d} 
 body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password])>label.login-remember{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:10px;min-height:36px;margin:0;font-size:15px;font-weight:600;color:#48515c;cursor:pointer}body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password])>label.login-remember[hidden]{display:none!important}body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password])>label.login-remember>input[type=checkbox]{width:19px;height:19px;min-height:19px;min-width:19px;flex:none;margin:0;padding:0;accent-color:#c9342d}
+html,body{overscroll-behavior-y:contain}
 </style><header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTE4Ij48cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjExOCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjAiIHk9IjgzIiB0ZXh0TGVuZ3RoPSI3NTQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTEiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkdSYW5hZGFTUE9SVDwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjEwOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiNmYTE0MjgiPkNsdWI8L3RleHQ+PC9zdmc+" alt="GranadaSPORT Club"><strong class="club-wordmark" aria-label="GranadaSPORT Club"><b>G</b>Ranada<span>SPORT</span><em>Club</em></strong></div><small>Gestión de jornadas de esquí</small></header><main><nav id="roles"></nav><div id="status"></div><nav id="tabs"></nav><section id="content"></section></main><footer></footer><script>const BACKUP_URL="https://script.google.com/macros/s/AKfycbwUyy2ipeDrq1ddqDjkzAk6h1wCc94qaeoigJHn4kMdmcyui5vKoyP1zJsoo-jIOF-q/exec"; // Activar solo tras autorizar y verificar el servidor independiente.
 async function backupFetch(options){
  if(!BACKUP_URL)throw Error('Servidor alternativo pendiente de activación.');
@@ -59,6 +60,7 @@ async function backupFetch(options){
 const $ = selector => document.querySelector(selector);
 let session, local, page, season, day, busy = false, message = '';
 let navigationSession = '';
+let navigationDepth = 0;
 const levelGuide = [
   ['0','Iniciación','Llano','Muy lento'],
   ['A1','Freno en cuña','Alfombras','Muy lento'],
@@ -75,10 +77,11 @@ const levelGuide = [
 const levels = levelGuide.map(row => row[0]);
 
 function navigationState(anchor = false) {
-  return {grclub:navigationSession, anchor, page};
+  return {grclub:navigationSession, anchor, page, depth:navigationDepth};
 }
 function startNavigation() {
   navigationSession = crypto.randomUUID();
+  navigationDepth = 0;
   history.replaceState(navigationState(true),'');
   history.pushState(navigationState(),'');
 }
@@ -86,7 +89,10 @@ function navigate(name) {
   if (page === name) return;
   if (navigationSession) history.replaceState(navigationState(),'');
   page = name;
-  if (navigationSession) history.pushState(navigationState(),'');
+  if (navigationSession) {
+    navigationDepth++;
+    history.pushState(navigationState(),'');
+  }
   render();
   window.scrollTo(0,0);
 }
@@ -95,9 +101,11 @@ addEventListener('popstate',event => {
   const target = event.state;
   if (target?.grclub !== navigationSession || target.anchor) {
     page = 'Inicio';
+    navigationDepth = 0;
     history.pushState(navigationState(),'');
   } else {
     page = target.page;
+    navigationDepth = target.depth || 0;
   }
   render();
   window.scrollTo(0,0);
@@ -324,6 +332,62 @@ function groupSheetImport(parent, season) {
   review.before(resultPanel);
 }
 
+let refreshTouch;
+let pullingToRefresh = false;
+async function refreshCurrentScreen() {
+  if (!session || busy || pullingToRefresh || photoDraftOpen() ||
+      document.querySelector('dialog[open],.family-profile-details form[data-editing]')) return;
+  if (!navigator.onLine) {
+    $('#status').textContent = 'Sin cobertura. La pantalla sigue disponible.';
+    return;
+  }
+  pullingToRefresh = true;
+  const activePage = page;
+  const searchValue = $('#content input[type=search]')?.value;
+  $('#status').textContent = 'Actualizando…';
+  try {
+    await sync();
+    const search = $('#content input[type=search]');
+    if (page === activePage && search && searchValue !== undefined) {
+      search.value = searchValue;
+      search.dispatchEvent(new Event('input'));
+    }
+  } finally {
+    pullingToRefresh = false;
+  }
+}
+function insideScrollableContent(target) {
+  for (let element = target; element instanceof Element && element !== document.body; element = element.parentElement) {
+    if (element.scrollHeight > element.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(element).overflowY)) return true;
+  }
+  return false;
+}
+window.addEventListener('touchstart',event => {
+  refreshTouch = null;
+  if (!session || busy || pullingToRefresh || event.touches.length !== 1 || window.scrollY > 1 ||
+      event.target.closest?.('input,textarea,select,dialog,[contenteditable=true]') || insideScrollableContent(event.target)) return;
+  const touch = event.touches[0];
+  refreshTouch = {id:touch.identifier,x:touch.clientX,y:touch.clientY,dy:0};
+},{passive:true});
+window.addEventListener('touchmove',event => {
+  if (!refreshTouch) return;
+  const touch = event.touches[0];
+  const dy = touch.clientY - refreshTouch.y;
+  const dx = Math.abs(touch.clientX - refreshTouch.x);
+  if (event.touches.length !== 1 || touch.identifier !== refreshTouch.id || dy < -8 || dx > Math.max(14,dy * .65)) {
+    refreshTouch = null;
+    return;
+  }
+  refreshTouch.dy = dy;
+  if (dy > 8 && event.cancelable) event.preventDefault();
+},{passive:false});
+window.addEventListener('touchend',() => {
+  const shouldRefresh = refreshTouch?.dy >= 72;
+  refreshTouch = null;
+  if (shouldRefresh) void refreshCurrentScreen();
+},{passive:true});
+window.addEventListener('touchcancel',() => {refreshTouch = null;},{passive:true});
+
 const bannerLogo = document.querySelector('.brand img');
 if (bannerLogo) {
   const hideBrokenLogo = () => {bannerLogo.hidden = true};
@@ -393,6 +457,10 @@ function render() {
     if (!requestedApproval) { button(p,'Instalar GRClub en mi móvil',installGRClub);button(p,'¿Olvidé mi clave?',()=>{loginPhone=mobileForFamily(email.value)?email.value:'';forgotScreen=true;render();}); }
     return;
   }
+  const backButton = button(bar,'Atrás',() => {
+    if (!busy && navigationDepth > 0) history.back();
+  });
+  backButton.disabled = navigationDepth === 0;
   button(bar,'Salir',async () => {
     if (busy) return;
     if (local.pending.length && !confirm('Salir y borrar los cambios pendientes de este dispositivo?')) return;
