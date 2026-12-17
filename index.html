@@ -54,7 +54,11 @@ html,body{overscroll-behavior-y:contain}
 .club-bank-account input{display:block;width:100%;font-family:monospace;font-size:clamp(12px,4vw,16px)}
 .club-bank-account button{width:100%;min-height:44px}
 .club-bank-account [hidden],.club-bank-account [role=status]:empty{display:none}
-</style><header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTE4Ij48cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjExOCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjAiIHk9IjgzIiB0ZXh0TGVuZ3RoPSI3NTQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTEiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkdSYW5hZGFTUE9SVDwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjEwOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiNmYTE0MjgiPkNsdWI8L3RleHQ+PC9zdmc+" alt="GranadaSPORT Club"><strong class="club-wordmark" aria-label="GranadaSPORT Club"><b>G</b>Ranada<span>SPORT</span><em>Club</em></strong></div><small>Gestión de jornadas de esquí</small></header><main><nav id="roles"></nav><div id="status"></div><nav id="tabs"></nav><section id="content"></section></main><footer></footer><script>const BACKUP_URL="https://script.google.com/macros/s/AKfycbwUyy2ipeDrq1ddqDjkzAk6h1wCc94qaeoigJHn4kMdmcyui5vKoyP1zJsoo-jIOF-q/exec"; // Activar solo tras autorizar y verificar el servidor independiente.
+#profile-tabs[hidden]{display:none}
+#profile-tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:4px;padding:4px;margin:0 0 8px;background:#fff;border:1px solid #e3e5e8;border-radius:12px}
+#profile-tabs button{flex:1;min-width:0;min-height:44px;padding:5px 3px;border:0;border-radius:8px;font-size:clamp(12px,3.8vw,16px);font-weight:750;color:#303844}
+#profile-tabs button[aria-current]{background:#c9342d;color:white}
+</style><header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTE4Ij48cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjExOCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjAiIHk9IjgzIiB0ZXh0TGVuZ3RoPSI3NTQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTEiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkdSYW5hZGFTUE9SVDwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjEwOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiNmYTE0MjgiPkNsdWI8L3RleHQ+PC9zdmc+" alt="GranadaSPORT Club"><strong class="club-wordmark" aria-label="GranadaSPORT Club"><b>G</b>Ranada<span>SPORT</span><em>Club</em></strong></div><small>Gestión de jornadas de esquí</small></header><main><nav id="roles"></nav><nav id="profile-tabs" aria-label="Perfiles" hidden></nav><div id="status"></div><nav id="tabs"></nav><section id="content"></section></main><footer></footer><script>const BACKUP_URL="https://script.google.com/macros/s/AKfycbwUyy2ipeDrq1ddqDjkzAk6h1wCc94qaeoigJHn4kMdmcyui5vKoyP1zJsoo-jIOF-q/exec"; // Activar solo tras autorizar y verificar el servidor independiente.
 async function backupFetch(options){
  if(!BACKUP_URL)throw Error('Servidor alternativo pendiente de activación.');
  const payload=JSON.parse(options.body||'{}');payload.backup=1;
@@ -275,6 +279,7 @@ async function sync() {
   }
 }
 async function queue(type,data) {
+  if (isProfilePreview()) {message='Demostración de solo lectura.';render();return;}
   if (busy) return;
   busy = true;
   const op = {id:crypto.randomUUID(),type,data};
@@ -406,10 +411,26 @@ if (bannerLogo) {
   bannerLogo.addEventListener('error',hideBrokenLogo);
   if (bannerLogo.complete && !bannerLogo.naturalWidth) hideBrokenLogo();
 }
+function isProfilePreview() {
+  const view=local?.view;
+  return Boolean(view && (view.familyPreview || session?.loginProfile==='clubMonitor' && !view.groups.some(group=>group.mine)));
+}
+function previewProfileView(view) {
+  const season='2026-27', group='ejemplo-03', day='ejemplo-1', person='ejemplo-lucia';
+  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const family=view.actor.role==='Familias';
+  return {...view,seasons:[{id:season,closed:false}],days:[{id:day,season,date}],
+    groups:[{id:group,name:'Grupo 03',season,mine:!family,monitor:view.actor.email,monitorName:'Monitor de ejemplo',levels:['A2']}],
+    people:[{id:person,name:'Lucía Ejemplo',age:9,group,season,level:'A2',familyDetails:{services:[['Clases de esquí',250]],paid:250,reviewed:true}}],
+    attendance:[{person,day,value:'P'}],notes:[{person,day,value:'Buen control de velocidad en pistas verdes.'}],
+    notices:[],moves:[],photos:[],consents:[]};
+}
 function render() {
   document.body.classList.remove('family-coral','monitor-coral','admin-coral');
   const p = $('#content'), tabs = $('#tabs'), bar = $('#roles');
-  for (const element of [p,tabs,bar]) element.replaceChildren();
+  const profileTabs=$('#profile-tabs');
+  for (const element of [p,tabs,bar,profileTabs]) element.replaceChildren();
+  profileTabs.hidden=true;
   tabs.hidden = true;
   $('#status').textContent = [navigator.onLine ? 'Con red' : 'Sin cobertura',
     session && local.pending.length ? local.pending.length + ' por sincronizar' : '',
@@ -473,23 +494,6 @@ function render() {
     if (!busy && navigationDepth > 0) history.back();
   });
   backButton.disabled = navigationDepth === 0;
-  const profileNames={family:'Familia',monitor:'Monitor',clubFamily:'Familia',clubMonitor:'Monitor',clubAdmin:'Administración'};
-  if (!requestedApproval && session.loginProfiles?.length>1) {
-    const label=node(bar,'label','Perfil');
-    const select=node(label,'select');
-    select.setAttribute('aria-label','Cambiar perfil');
-    for (const role of session.loginProfiles) node(select,'option',profileNames[role]).value=role;
-    select.value=session.loginProfile;
-    select.disabled=busy || !navigator.onLine || Boolean(local.pending.length);
-    select.addEventListener('change',async()=>{
-      if (busy || local.pending.length) return;
-      session.loginProfile=select.value;
-      local={pending:[],failed:[],view:null};
-      page='Inicio';season=day=undefined;
-      startNavigation();
-      await sync();
-    });
-  }
   button(bar,'Salir',async () => {
     if (busy) return;
     if (local.pending.length && !confirm('Salir y borrar los cambios pendientes de este dispositivo?')) return;
@@ -505,7 +509,9 @@ function render() {
     await saveLocal(local);
     render();
   });
-  const view = local.view;
+  const sourceView=local.view;
+  const preview=isProfilePreview();
+  const view=preview ? previewProfileView(sourceView) : sourceView;
   if (!view) {
     node(p,'h2',busy?'Conectando con GRClub…':'No se han cargado tus datos');
     node(p,'p',busy?'Estamos comprobando tu acceso. Puede tardar unos segundos.':!navigator.onLine?'El dispositivo indica que no tiene conexión. Cuando vuelva la cobertura, pulsa Reintentar.':message || 'Necesitamos conectar con el servidor la primera vez.');
@@ -513,31 +519,28 @@ function render() {
     return;
   }
   rememberAccess();
+  if (!requestedApproval && session.loginProfiles?.length>1) {
+    const names={family:'Familia',monitor:'Monitor',clubFamily:'Familia',clubMonitor:'Monitor',clubAdmin:'Administración'};
+    profileTabs.hidden=false;
+    for (const role of session.loginProfiles) {
+      const tab=button(profileTabs,names[role],async()=>{
+        if (role===session.loginProfile || busy || local.pending.length || !navigator.onLine) return;
+        session.loginProfile=role;
+        local={pending:[],failed:[],view:null};
+        page='Inicio';season=day=undefined;
+        startNavigation();
+        await sync();
+      });
+      tab.disabled=busy || !navigator.onLine || Boolean(local.pending.length);
+      if (role===session.loginProfile) tab.setAttribute('aria-current','true');
+    }
+  }
   node(bar,'span',view.actor.role);
   const admin = view.actor.role === 'Dirección', family = view.actor.role === 'Familias';
   if(family&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)button(bar,'Instalar GRClub',installGRClub);
   if(requestedApproval && admin) { document.body.classList.add('admin-coral'); renderFamilyApproval(p); return; }
   document.body.classList.add(family ? 'family-coral' : admin ? 'admin-coral' : 'monitor-coral');
-  if (view.familyPreview) {
-    node(p,'h2','Familia · Demostración');
-    node(p,'p','Estos datos son ficticios. La vista es de solo lectura.');
-    const sample=node(p,'article');
-    node(sample,'h3','Lucía Ejemplo');
-    node(sample,'p','Grupo 03 · Nivel A2');
-    for (const [title,description] of [
-      ['Servicios y pagos','Clases de esquí · 250 € abonados'],
-      ['Nivel de esquí','A2 · Frena y gira en cuña'],
-      ['Preferencias de grupo','Aquí la familia puede indicar con quién le gustaría esquiar.'],
-      ['El club debe saber sobre mí','Aquí la familia puede compartir información importante con el club.'],
-      ['Fotos del grupo','Aquí aparecen las fotos publicadas para el grupo.'],
-      ['Observaciones','Buen control de la velocidad en las pistas verdes.']
-    ]) {
-      const details=node(sample,'details');
-      node(details,'summary',title);
-      node(details,'p',description);
-    }
-    return;
-  }
+  if (preview) node(p,'p','Demostración con datos ficticios · Solo lectura');
   const pages = admin ? ['Inicio','Grupos','Gestión','Accesos','Asistencia','Niveles','Cambio de grupo','Observaciones','Avisos','Fotos'] :
     family ? ['Inicio','Avisos','Fotos'] : ['Inicio','Mi grupo','Cambio de grupo','Observaciones','Avisos','Fotos'];
   if (!admin && !family && ['Asistencia','Niveles'].includes(page)) page = 'Mi grupo';
@@ -560,9 +563,11 @@ function render() {
       open.find(x => view.people.some(person => person.season===x.id))?.id ||
       open[0]?.id || view.seasons[0]?.id;
   }
-  const seasonField = field(p,'Temporada','',options(view.seasons,x => x.id + (x.closed ? ' · cerrada' : '')));
-  seasonField.value = season || '';
-  seasonField.onchange = () => {season=seasonField.value;day=undefined;render();history.replaceState(navigationState(),'');};
+  if (admin) {
+    const seasonField = field(p,'Temporada','',options(view.seasons,x => x.id + (x.closed ? ' · cerrada' : '')));
+    seasonField.value = season || '';
+    seasonField.onchange = () => {season=seasonField.value;day=undefined;render();history.replaceState(navigationState(),'');};
+  }
   const days = view.days.filter(x => x.season === season).sort((a,b) => a.date.localeCompare(b.date));
   if (!days.some(x => x.id === day)) day =
     (days.find(x => x.date===today) || days.find(x => x.date>today) || days.at(-1))?.id;
@@ -1210,6 +1215,7 @@ function monitorPhotoForm(parent, group, day, people, consents) {
     if (!files.length) {status.textContent = 'Selecciona al menos un archivo antes de publicar.';return;}
     if (!selected.length) {status.textContent = 'Los archivos están seleccionados. Marca quién aparece antes de publicar.';return;}
     if (!navigator.onLine) {status.textContent = 'Necesitas conexión para publicar los archivos.';return;}
+    if (isProfilePreview()) {status.textContent='Demostración de solo lectura.';return;}
     if (busy) {status.textContent = 'Sincronizando. Vuelve a pulsar Publicar cuando termine.';return;}
     submit.disabled = true;
     description.disabled = true;
@@ -1552,6 +1558,7 @@ function renderClubBankAccount(parent,person) {
   const panel=node(parent,'details');
   panel.className='club-bank-account';
   node(panel,'summary','Número de cuenta');
+  if (isProfilePreview()) {node(panel,'p','El IBAN real del club aparece en la ficha de cada familia.');return;}
   const body=node(panel,'div');
   node(body,'strong','Transferencia a Granada Sport Club');
   const holder=node(body,'p');
