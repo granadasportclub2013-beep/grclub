@@ -221,7 +221,7 @@ async function request(extra) {
   let result;
   try {
     const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},signal:timer?.signal,
-      body:JSON.stringify({email:session.email,token:session.token,sheetPin:firstRead?session.sheetPin:undefined,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
+      body:JSON.stringify({email:session.email,token:session.token,sheetPin:firstRead?session.sheetPin:undefined,loginProfile:session.loginProfile,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
     if (!response.ok) throw Error('El servidor no ha respondido correctamente.');
     result = await response.json();
   } catch(err) {
@@ -427,6 +427,11 @@ function render() {
     email.inputMode = 'text';
     email.placeholder = requestedApproval ? 'Usuario de Administración' : 'Número de teléfono';
     if(!requestedApproval)email.value=loginPhone||rememberedPhone();
+    const profileLabel=node(p,'label','Perfil');
+    const profile=node(profileLabel,'select');
+    node(profile,'option','Familia').value='family';
+    node(profile,'option','Monitor').value='monitor';
+    profileLabel.hidden=Boolean(requestedApproval);
     const token = field(p,'Clave o PIN de acceso','password');
     token.autocomplete='current-password';if(mobileForFamily(email.value))token.inputMode='numeric';
     const keep=field(p,'Recordar mis datos','checkbox');
@@ -434,6 +439,7 @@ function render() {
     rememberLabel.title='Mantener la sesión familiar durante 7 días (solo dispositivo personal)';
     keep.setAttribute('aria-description','Recuerda el teléfono y mantiene la sesión familiar durante 7 días. Solo en un dispositivo personal.');
     if(requestedApproval)rememberLabel.hidden=true;
+    profile.addEventListener('change',()=>{rememberLabel.hidden=profile.value==='monitor';});
     email.addEventListener('input',()=>{token.inputMode=mobileForFamily(email.value) || email.value.trim().toLowerCase()==='adm' ? 'numeric' : 'text';});
     button(p,'Entrar',async () => {
       if (busy) return;
@@ -441,13 +447,14 @@ function render() {
       try {
         const phone = mobileForFamily(email.value);
         const address = phone || email.value.trim().toLowerCase();
-        const loginToken = phone ? await familyCredential(phone,token.value) : token.value.trim();
+        const monitorLogin = Boolean(phone && profile.value==='monitor');
+        const loginToken = monitorLogin ? Array.from(crypto.getRandomValues(new Uint8Array(32)),byte=>byte.toString(16).padStart(2,'0')).join('') : phone ? await familyCredential(phone,token.value) : token.value.trim();
         const key = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(address + ':' + loginToken))),
           byte => byte.toString(16).padStart(2,'0')).join('');
         const rawKey = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grclub-cache:' + address + ':' + loginToken));
         const encryption = await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['encrypt','decrypt']);
         local = phone || address === 'adm' ? {pending:[],failed:[],view:null} : await loadLocal(key,encryption);
-        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm'),rememberRequested:Boolean(phone&&keep.checked),rememberNumber:Boolean(phone&&keep.checked),sheetPin:phone?token.value.trim():undefined,manualLogin:true};
+        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm'),rememberRequested:Boolean(phone&&!monitorLogin&&keep.checked),rememberNumber:Boolean(phone&&!monitorLogin&&keep.checked),sheetPin:phone?token.value.trim():undefined,loginProfile:monitorLogin?'monitor':undefined,manualLogin:true};
         page = 'Inicio';
         season = day = undefined;
         startNavigation();
