@@ -1511,6 +1511,8 @@ function renderClubBankAccount(parent,person) {
   node(panel,'summary','Número de cuenta');
   const body=node(panel,'div');
   node(body,'strong','Transferencia a Granada Sport Club');
+  const holder=node(body,'p');
+  node(holder,'strong','Titular: CDGSC');
   const label=node(body,'label','IBAN');
   const account=node(label,'input');
   account.type='text';
