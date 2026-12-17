@@ -48,6 +48,12 @@ body.family-coral #content .family-profile-details>.family-jacket-row{grid-colum
 .grclub-backup-note{max-width:640px;margin:18px auto;padding:16px;border:1px solid #e6463c;border-radius:12px;background:#fff0ee;color:#7b221d} 
 body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password])>label.login-remember{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:10px;min-height:36px;margin:0;font-size:15px;font-weight:600;color:#48515c;cursor:pointer}body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password])>label.login-remember[hidden]{display:none!important}body #content:has(>label>input[autocomplete=username]):has(>label>input[type=password])>label.login-remember>input[type=checkbox]{width:19px;height:19px;min-height:19px;min-width:19px;flex:none;margin:0;padding:0;accent-color:#c9342d}
 html,body{overscroll-behavior-y:contain}
+.club-bank-account{border-top:1px solid #e8c8c5;margin-top:12px;padding-top:4px}
+.club-bank-account summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:800}
+.club-bank-account label{display:block;margin:10px 0}
+.club-bank-account input{display:block;width:100%;font-family:monospace;font-size:clamp(12px,4vw,16px)}
+.club-bank-account button{width:100%;min-height:44px}
+.club-bank-account [hidden],.club-bank-account [role=status]:empty{display:none}
 </style><header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTE4Ij48cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjExOCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjAiIHk9IjgzIiB0ZXh0TGVuZ3RoPSI3NTQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTEiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkdSYW5hZGFTUE9SVDwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjEwOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiNmYTE0MjgiPkNsdWI8L3RleHQ+PC9zdmc+" alt="GranadaSPORT Club"><strong class="club-wordmark" aria-label="GranadaSPORT Club"><b>G</b>Ranada<span>SPORT</span><em>Club</em></strong></div><small>Gestión de jornadas de esquí</small></header><main><nav id="roles"></nav><div id="status"></div><nav id="tabs"></nav><section id="content"></section></main><footer></footer><script>const BACKUP_URL="https://script.google.com/macros/s/AKfycbwUyy2ipeDrq1ddqDjkzAk6h1wCc94qaeoigJHn4kMdmcyui5vKoyP1zJsoo-jIOF-q/exec"; // Activar solo tras autorizar y verificar el servidor independiente.
 async function backupFetch(options){
  if(!BACKUP_URL)throw Error('Servidor alternativo pendiente de activación.');
@@ -1492,12 +1498,67 @@ function demoFamilyProfile(card,person) {
     node(charges,'dt',label); node(charges,'dd',money.format(price));
   }
   if (data.lastPayment) node(services,'p','Último abono: '+new Intl.DateTimeFormat('es-ES',{timeZone:'UTC'}).format(new Date(data.lastPayment)));
+  renderClubBankAccount(services,person);
   demoFamilyIssue(services,person);
   familyJacketCheckbox(panel,person);
   panel.append(level);
   familyGroupPreferences(panel,person);
   familyImportantInformation(panel,person);
 }
+function renderClubBankAccount(parent,person) {
+  const panel=node(parent,'details');
+  panel.className='club-bank-account';
+  node(panel,'summary','Número de cuenta');
+  const body=node(panel,'div');
+  node(body,'strong','Transferencia a Granada Sport Club');
+  const label=node(body,'label','IBAN');
+  const account=node(label,'input');
+  account.type='text';
+  account.readOnly=true;
+  const status=node(body,'p');
+  status.setAttribute('role','status');
+  let iban='',loading=false;
+  const copy=button(body,'Copiar número de cuenta',async()=>{
+    if(!iban)return;
+    try {
+      await navigator.clipboard.writeText(iban);
+      status.textContent='Número de cuenta copiado.';
+    } catch {
+      account.focus();
+      account.select();
+      account.setSelectionRange(0,account.value.length);
+      status.textContent='Número seleccionado. Usa la opción Copiar del dispositivo.';
+    }
+  });
+  copy.disabled=true;
+  copy.classList.add('primary');
+  node(body,'p','En el concepto o asunto de la transferencia, escribe el nombre y los apellidos del socio/a.');
+  node(body,'strong','Concepto: '+person.name);
+  const retry=button(body,'Volver a intentar',loadAccount);
+  retry.hidden=true;
+  async function loadAccount(){
+    if(loading||iban)return;
+    loading=true;
+    retry.hidden=true;
+    status.textContent='Cargando número de cuenta…';
+    try {
+      const result=await request({clubBank:true});
+      const value=String(result?.iban||'').trim();
+      if(!/^ES\d{22}$/.test(value))throw Error('Número no disponible');
+      iban=value;
+      account.value=iban.match(/.{1,4}/g).join(' ');
+      copy.disabled=false;
+      status.textContent='';
+    } catch {
+      status.textContent='No se ha podido cargar el número de cuenta.';
+      retry.hidden=false;
+    } finally {
+      loading=false;
+    }
+  }
+  panel.addEventListener('toggle',()=>{if(panel.open)void loadAccount();});
+}
+
 function demoExperienceForm(parent,person,prior) {
   const form = node(parent,'form');
   form.addEventListener('focusin',()=>{ form.dataset.editing = 'true'; });
