@@ -221,7 +221,7 @@ async function request(extra) {
   let result;
   try {
     const response = await backupFetch({method:'POST',headers:{'Content-Type':'application/json'},signal:timer?.signal,
-      body:JSON.stringify({email:session.email,token:session.token,sheetPin:firstRead?session.sheetPin:undefined,loginProfile:session.loginProfile,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
+      body:JSON.stringify({email:session.email,token:session.token,sheetPin:firstRead?session.sheetPin:undefined,loginProfile:session.loginProfile,profileToken:session.profileToken,adminClient:session.email==='adm' ? 1 : undefined,...extra})});
     if (!response.ok) throw Error('El servidor no ha respondido correctamente.');
     result = await response.json();
   } catch(err) {
@@ -251,6 +251,12 @@ async function sync() {
       local.failed.push(...result.results.filter(x => x.error).map(x =>
         ({...x, operation:local.pending.find(op => op.id === x.id)})));
       local.pending = local.pending.filter(x => !completed.has(x.id));
+      if (result.loginProfiles) session.loginProfiles=result.loginProfiles;
+      if (result.loginProfile) session.loginProfile=result.loginProfile;
+      if (session.loginProfiles?.length>1 && session.manualLogin) {
+        session.manualLogin=false;
+        await forgetFamilySession();
+      }
       local.view = result.view;
       await saveLocal(local);
       if(session.manualLogin&&result.view?.actor?.role==='Familias'&&mobileForFamily(session.email)){session.manualLogin=false;rememberPhone(session.email,session.rememberNumber);if(session.rememberRequested){session.rememberRequested=false;try{await keepFamilySession(session);}catch(_){message='Este navegador no permite mantener la sesión.';}}else await forgetFamilySession();}
@@ -427,11 +433,6 @@ function render() {
     email.inputMode = 'text';
     email.placeholder = requestedApproval ? 'Usuario de Administración' : 'Número de teléfono';
     if(!requestedApproval)email.value=loginPhone||rememberedPhone();
-    const profileLabel=node(p,'label','Perfil');
-    const profile=node(profileLabel,'select');
-    node(profile,'option','Familia').value='family';
-    node(profile,'option','Monitor').value='monitor';
-    profileLabel.hidden=Boolean(requestedApproval);
     const token = field(p,'Clave o PIN de acceso','password');
     token.autocomplete='current-password';if(mobileForFamily(email.value))token.inputMode='numeric';
     const keep=field(p,'Recordar mis datos','checkbox');
@@ -439,7 +440,6 @@ function render() {
     rememberLabel.title='Mantener la sesión familiar durante 7 días (solo dispositivo personal)';
     keep.setAttribute('aria-description','Recuerda el teléfono y mantiene la sesión familiar durante 7 días. Solo en un dispositivo personal.');
     if(requestedApproval)rememberLabel.hidden=true;
-    profile.addEventListener('change',()=>{rememberLabel.hidden=profile.value==='monitor';});
     email.addEventListener('input',()=>{token.inputMode=mobileForFamily(email.value) || email.value.trim().toLowerCase()==='adm' ? 'numeric' : 'text';});
     button(p,'Entrar',async () => {
       if (busy) return;
@@ -447,14 +447,13 @@ function render() {
       try {
         const phone = mobileForFamily(email.value);
         const address = phone || email.value.trim().toLowerCase();
-        const monitorLogin = Boolean(phone && profile.value==='monitor');
-        const loginToken = monitorLogin ? Array.from(crypto.getRandomValues(new Uint8Array(32)),byte=>byte.toString(16).padStart(2,'0')).join('') : phone ? await familyCredential(phone,token.value) : token.value.trim();
+        const loginToken = phone ? await familyCredential(phone,token.value) : token.value.trim();
         const key = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(address + ':' + loginToken))),
           byte => byte.toString(16).padStart(2,'0')).join('');
         const rawKey = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grclub-cache:' + address + ':' + loginToken));
         const encryption = await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['encrypt','decrypt']);
         local = phone || address === 'adm' ? {pending:[],failed:[],view:null} : await loadLocal(key,encryption);
-        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm'),rememberRequested:Boolean(phone&&!monitorLogin&&keep.checked),rememberNumber:Boolean(phone&&!monitorLogin&&keep.checked),sheetPin:phone?token.value.trim():undefined,loginProfile:monitorLogin?'monitor':undefined,manualLogin:true};
+        session = {email:address,token:loginToken,key,encryption,phoneLogin:Boolean(phone || address==='adm'),rememberRequested:Boolean(phone&&keep.checked),rememberNumber:Boolean(phone&&keep.checked),sheetPin:phone?token.value.trim():undefined,loginProfile:phone?'auto':undefined,profileToken:phone?Array.from(crypto.getRandomValues(new Uint8Array(32)),byte=>byte.toString(16).padStart(2,'0')).join(''):undefined,manualLogin:true};
         page = 'Inicio';
         season = day = undefined;
         startNavigation();
@@ -474,6 +473,23 @@ function render() {
     if (!busy && navigationDepth > 0) history.back();
   });
   backButton.disabled = navigationDepth === 0;
+  const profileNames={family:'Familia',monitor:'Monitor',clubFamily:'Familia',clubMonitor:'Monitor',clubAdmin:'Administración'};
+  if (!requestedApproval && session.loginProfiles?.length>1) {
+    const label=node(bar,'label','Perfil');
+    const select=node(label,'select');
+    select.setAttribute('aria-label','Cambiar perfil');
+    for (const role of session.loginProfiles) node(select,'option',profileNames[role]).value=role;
+    select.value=session.loginProfile;
+    select.disabled=busy || !navigator.onLine || Boolean(local.pending.length);
+    select.addEventListener('change',async()=>{
+      if (busy || local.pending.length) return;
+      session.loginProfile=select.value;
+      local={pending:[],failed:[],view:null};
+      page='Inicio';season=day=undefined;
+      startNavigation();
+      await sync();
+    });
+  }
   button(bar,'Salir',async () => {
     if (busy) return;
     if (local.pending.length && !confirm('Salir y borrar los cambios pendientes de este dispositivo?')) return;
@@ -502,6 +518,26 @@ function render() {
   if(family&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)button(bar,'Instalar GRClub',installGRClub);
   if(requestedApproval && admin) { document.body.classList.add('admin-coral'); renderFamilyApproval(p); return; }
   document.body.classList.add(family ? 'family-coral' : admin ? 'admin-coral' : 'monitor-coral');
+  if (view.familyPreview) {
+    node(p,'h2','Familia · Demostración');
+    node(p,'p','Estos datos son ficticios. La vista es de solo lectura.');
+    const sample=node(p,'article');
+    node(sample,'h3','Lucía Ejemplo');
+    node(sample,'p','Grupo 03 · Nivel A2');
+    for (const [title,description] of [
+      ['Servicios y pagos','Clases de esquí · 250 € abonados'],
+      ['Nivel de esquí','A2 · Frena y gira en cuña'],
+      ['Preferencias de grupo','Aquí la familia puede indicar con quién le gustaría esquiar.'],
+      ['El club debe saber sobre mí','Aquí la familia puede compartir información importante con el club.'],
+      ['Fotos del grupo','Aquí aparecen las fotos publicadas para el grupo.'],
+      ['Observaciones','Buen control de la velocidad en las pistas verdes.']
+    ]) {
+      const details=node(sample,'details');
+      node(details,'summary',title);
+      node(details,'p',description);
+    }
+    return;
+  }
   const pages = admin ? ['Inicio','Grupos','Gestión','Accesos','Asistencia','Niveles','Cambio de grupo','Observaciones','Avisos','Fotos'] :
     family ? ['Inicio','Avisos','Fotos'] : ['Inicio','Mi grupo','Cambio de grupo','Observaciones','Avisos','Fotos'];
   if (!admin && !family && ['Asistencia','Niveles'].includes(page)) page = 'Mi grupo';
