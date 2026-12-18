@@ -62,6 +62,12 @@ html,body{overscroll-behavior-y:contain}
 #app-update{margin:0 0 8px;padding:8px 10px;border:1px solid #e3e5e8;border-radius:10px;background:white}
 #app-update button{min-height:44px;padding:6px 12px;color:#303844;font-size:14px}
 #app-update p{margin:0 0 6px;font-size:14px}
+
+.admin-weather{margin:12px 0 14px;border:0;border-radius:20px;overflow:hidden;background:#151515;color:#fff;box-shadow:0 10px 24px #15151522}
+.admin-weather>summary{list-style:none;display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:12px;padding:14px;color:#fff;cursor:pointer}
+.admin-weather>summary::-webkit-details-marker{display:none}.admin-weather-score{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ed1b2f 0 35%,#ffffff24 35%);position:relative}.admin-weather-score::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#151515}.admin-weather-score strong{position:relative;z-index:1;font-size:21px}.admin-weather-title b{display:block;font-size:17px}.admin-weather-title small{display:block;margin-top:3px;color:#d4d7da}.admin-weather-chevron{font-size:26px;transition:transform .2s}.admin-weather[open] .admin-weather-chevron{transform:rotate(90deg)}
+.admin-weather-body{padding:0 14px 14px}.admin-weather-tag{display:inline-block;margin:0 0 10px;padding:5px 8px;border-radius:7px;background:#ffd9dd;color:#9e0016;font-size:11px;font-weight:900;letter-spacing:.04em}.admin-weather-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.admin-weather-time{padding:8px 3px;border-radius:9px;text-align:center;color:#111;font-size:11px}.admin-weather-time b{display:block;font-size:12px}.admin-weather-time:nth-child(1){background:#ffd9dd}.admin-weather-time:nth-child(2){background:#ffe9ca}.admin-weather-time:nth-child(3){background:#fff4bd}.admin-weather-time:nth-child(4){background:#e5f4d0}.admin-weather-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.admin-weather-metric{padding:9px 5px;border-radius:9px;background:#ffffff12;text-align:center}.admin-weather-metric small{display:block;color:#cfd2d6}.admin-weather-metric b{display:block;margin-top:3px;font-size:14px}.admin-weather-alert{margin:10px 0 0;padding:10px;border:1px solid #ff5362;border-radius:10px;color:#ff8b95;font-size:13px;font-weight:800}.admin-weather-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;color:#cfd2d6;font-size:11px}.admin-weather-note{margin:9px 0 0;color:#aeb3b7;font-size:10px;line-height:1.35}
+@media(max-width:390px){.admin-weather>summary{grid-template-columns:58px 1fr auto;gap:8px;padding:12px}.admin-weather-score{width:56px;height:56px}.admin-weather-timeline{grid-template-columns:repeat(2,1fr)}.admin-weather-metrics{grid-template-columns:1fr}}
 </style><header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTE4Ij48cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjExOCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjAiIHk9IjgzIiB0ZXh0TGVuZ3RoPSI3NTQiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTEiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkdSYW5hZGFTUE9SVDwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjEwOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiNmYTE0MjgiPkNsdWI8L3RleHQ+PC9zdmc+" alt="GranadaSPORT Club"><strong class="club-wordmark" aria-label="GranadaSPORT Club"><b>G</b>Ranada<span>SPORT</span><em>Club</em></strong></div><small>Gestión de jornadas de esquí</small></header><main><nav id="roles"></nav><div id="app-update" hidden></div><nav id="profile-tabs" aria-label="Perfiles" hidden></nav><div id="status"></div><nav id="tabs"></nav><section id="content"></section></main><footer></footer><script>const BACKUP_URL="https://script.google.com/macros/s/AKfycbwUyy2ipeDrq1ddqDjkzAk6h1wCc94qaeoigJHn4kMdmcyui5vKoyP1zJsoo-jIOF-q/exec"; // Activar solo tras autorizar y verificar el servidor independiente.
 async function backupFetch(options){
  if(!BACKUP_URL)throw Error('Servidor alternativo pendiente de activación.');
@@ -674,6 +680,23 @@ function render() {
       if (group) node(badge,'span','Grupo');
       node(badge,'strong',group ? String(groupNumber(group,groups.indexOf(group))).padStart(2,'0') : String(people.length));
       if (!group) node(badge,'span',totalLabel);
+
+      if (admin) {
+        const weather=node(p,'details');weather.className='admin-weather';
+        const summary=node(weather,'summary');
+        const score=node(summary,'span');score.className='admin-weather-score';node(score,'strong','3,5');
+        const weatherTitle=node(summary,'span');weatherTitle.className='admin-weather-title';node(weatherTitle,'b','Jornada complicada');node(weatherTitle,'small','Domingo 20 · actualizado 15:00');
+        const chevron=node(summary,'span','›');chevron.className='admin-weather-chevron';chevron.setAttribute('aria-hidden','true');
+        const body=node(weather,'div');body.className='admin-weather-body';
+        const tag=node(body,'span','ANÁLISIS IA · ESTIMACIÓN');tag.className='admin-weather-tag';
+        const timeline=node(body,'div');timeline.className='admin-weather-timeline';
+        for(const [time,label] of [['08–10','Difícil'],['10–13','Desfavorable'],['13–16','Mejorando'],['+16','Aceptable']]){const item=node(timeline,'div');item.className='admin-weather-time';node(item,'b',time);node(item,'span',label);}
+        const metrics=node(body,'div');metrics.className='admin-weather-metrics';
+        for(const [label,value] of [['VIENTO','63–90+ km/h'],['NIEVE','≈ 7 cm'],['TEMPERATURA','−6 / −2 °C']]){const item=node(metrics,'div');item.className='admin-weather-metric';node(item,'small',label);node(item,'b',value);}
+        const alert=node(body,'p','⚠ El viento puede limitar la apertura de remontes.');alert.className='admin-weather-alert';
+        const meta=node(body,'div');meta.className='admin-weather-meta';node(meta,'span','Coincidencia de modelos: MEDIA');node(meta,'span','Próxima actualización: 17:00');
+        const note=node(body,'p','Estimación de apoyo. No sustituye el parte oficial de Cetursa ni la decisión del club.');note.className='admin-weather-note';
+      }
       if (!family) {
         const cta = button(p,admin ? '✓ Pasar lista' : 'Mi grupo',() => go(admin ? 'Asistencia' : 'Mi grupo'),true);
         cta.classList.add('attendance-cta');
@@ -1866,3 +1889,4 @@ function familyJacketCheckbox(card,person){
 }
 
 }catch(e){content.textContent="Acceso de respaldo temporalmente no disponible. No introduzcas datos. Vuelve a intentarlo en unos minutos.";}})();</script></html>
+
