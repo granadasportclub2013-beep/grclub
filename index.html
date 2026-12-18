@@ -1357,7 +1357,7 @@ function renderFamilyActivation(parent) {
   },true);
   button(card,'Volver al acceso',()=>{familyActivationCode='';familyRequestPhone='';loginScreen=true;render();});
 }
-function renderFamilyInvitation(row,entry) {
+function renderAccessInvitation(row,entry,monitor=false) {
   const section=node(row,'details');node(section,'summary','Invitar por WhatsApp');
   const registered=mobileForFamily(String(entry.registeredPhone||''));
   node(section,'p',registered?'Teléfono de acceso: '+registered.slice(2):'Sin teléfono registrado.');
@@ -1366,9 +1366,17 @@ function renderFamilyInvitation(row,entry) {
     if(!registered){status.textContent='Revisa el teléfono de la inscripción.';return;}
     prepare.disabled=true;status.textContent='Consultando el PIN asignado en la hoja…';
     try{
-      const result=await request({access:{action:'prepareWhatsApp',email:entry.email,role:'Familias',phone:registered}});
+      const result=await request({access:{action:monitor?'prepareMonitorWhatsApp':'prepareWhatsApp',email:entry.email,role:'Familias',phone:registered}});
       if(result.phone!==registered||!/^\d{4}$/.test(String(result.pin||'')))throw Error(result.error||'No se ha encontrado un PIN válido para este teléfono.');
-      const message=generatedFamilyMessage(registered,String(result.pin));
+      if (!section.open || !section.isConnected) {prepare.disabled=false;status.textContent='';return;}
+      const message=monitor ? [
+        '¡Hola, '+result.name+'!',
+        'Tu acceso a GRClub como monitor está preparado.',
+        '*Usuario:* '+registered.slice(2),
+        '*PIN:* '+result.pin,
+        'https://granadasportclub2013-beep.github.io/grclub/',
+        'Si también tienes perfil de Familia, puedes cambiar desde las pestañas de arriba.'
+      ].join('\n\n') : generatedFamilyMessage(registered,String(result.pin));
       const link=node(section,'a','Abrir WhatsApp con mensaje preparado');link.href='https://wa.me/'+registered+'?text='+encodeURIComponent(message);link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='display:block;padding:12px;margin:8px 0;border-radius:10px;background:#087c47;color:white;font-weight:800;text-align:center;text-decoration:none';
       status.textContent='Mensaje preparado con teléfono, PIN y enlace. Revisa el destinatario y pulsa Enviar en WhatsApp.';prepare.hidden=true;
       section.addEventListener('toggle',()=>{if(!section.open){link.remove();prepare.hidden=false;status.textContent='';prepare.disabled=false;}});
@@ -1397,7 +1405,46 @@ document.addEventListener('visibilitychange',() => {
 
 function accessDisplay(entry){const p=mobileForFamily(String(entry.registeredPhone || ''));return p ? p.slice(2) : (entry.role==='Dirección'?'Administración':entry.items?.map(item=>item.name).join(' / ') || 'Sin teléfono registrado');}
 async function accessPanel(parent) {
-  const panel = node(parent,'article');
+  const tabs=node(parent,'nav');
+  tabs.setAttribute('aria-label','Tipo de acceso');
+  const panel=node(parent,'article');
+  const monitors=node(parent,'article');
+  monitors.hidden=true;
+  const familyTab=button(tabs,'Familias',()=>selectAccess(false),true);
+  const monitorTab=button(tabs,'Monitores',()=>selectAccess(true));
+  familyTab.setAttribute('aria-pressed','true');
+  monitorTab.setAttribute('aria-pressed','false');
+  let loadId=0;
+  async function selectAccess(showMonitors) {
+    const current=++loadId;
+    panel.hidden=showMonitors;
+    monitors.hidden=!showMonitors;
+    monitors.replaceChildren();
+    for (const [tab,active] of [[familyTab,!showMonitors],[monitorTab,showMonitors]]) {
+      tab.classList.toggle('primary',active);
+      tab.setAttribute('aria-pressed',String(active));
+    }
+    if (!showMonitors) return;
+    const status=node(monitors,'p','Cargando monitores…');
+    status.setAttribute('role','status');
+    try {
+      const result=await request({access:{action:'listMonitors'}});
+      if (current!==loadId || !monitors.isConnected) return;
+      const rows=result.monitors.sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'}));
+      if (!rows.length) {status.textContent='No hay monitores registrados.';return;}
+      status.remove();
+      for (const monitor of rows) {
+        const card=node(monitors,'article');
+        node(card,'h3',monitor.name);
+        node(card,'p',monitor.phone.slice(2));
+        if (monitor.duplicate) node(card,'p','Este teléfono tiene más de una ficha en la hoja Monitores.');
+        else if (!monitor.hasPin) node(card,'p','Falta un PIN de cuatro cifras en la hoja Monitores.');
+        else renderAccessInvitation(card,{registeredPhone:monitor.phone},true);
+      }
+    } catch (error) {
+      if (current===loadId) status.textContent=error.message;
+    }
+  }
   const search = field(panel,'Buscar por teléfono o deportista','search');
   const status = node(panel,'p','Cargando accesos…');
   status.setAttribute('aria-live','polite');
@@ -1452,7 +1499,7 @@ async function accessPanel(parent) {
           node(row,'p','El acceso está dado de baja. Reactívalo para preparar el mensaje.');
           button(row,'Reactivar acceso',() => change(entry,'reactivateFamily'));
         } else if (realFamily) {
-          renderFamilyInvitation(row,entry);
+          renderAccessInvitation(row,entry);
         }
         if (realFamily && entry.status === 'Bloqueado') {
           button(row,'Desbloquear acceso',async () => {
@@ -1487,7 +1534,7 @@ async function accessPanel(parent) {
         hash = hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
       }
       const result = await request({access:{action,email:entry.email,role:entry.role,hash}});
-      entries = result.access;
+      entries = result.access.filter(entry=>entry.role==='Familias');
       status.textContent = action === 'reactivateFamily' ? 'Acceso reactivado.' : action === 'enable' ? 'Acceso activado.' : 'Acceso dado de baja.';
       if (token) {
         const value = field(credentials,'Clave de acceso para compartir en privado','text');
