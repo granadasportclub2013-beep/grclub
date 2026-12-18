@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "location": "Sierra Nevada · 2.500 m",
+  "targetDate": "2026-12-20",
+  "targetLabel": "Domingo 20 de diciembre",
+  "updatedAt": "2026-12-18T15:00:00+01:00",
+  "updatedLabel": "15:00",
+  "score": 3.5,
+  "headline": "Jornada complicada",
+  "slots": [
+    { "time": "08:00–10:00", "label": "Difícil", "score": 3 },
+    { "time": "10:00–13:00", "label": "Desfavorable", "score": 4 },
+    { "time": "13:00–16:00", "label": "Mejorando", "score": 5.5 }
+  ],
+  "metrics": { "gustMax": 90, "snowTotal": 7, "tempMin": -6, "tempMax": -2, "visibilityMin": null, "precipitationMax": null },
+  "warning": "El viento puede limitar la apertura de remontes.",
+  "summary": "Mañana complicada por nieve, mala visibilidad y viento fuerte. La previsión mejora progresivamente durante la tarde.",
+  "consensus": { "used": 0, "attempted": 15, "failed": 0, "names": [] },
+  "source": "Informe inicial pendiente de la primera actualización automática",
+  "disclaimer": "Análisis meteorológico de apoyo. No sustituye el parte oficial de Cetursa ni la decisión del club."
+}
