@@ -1,39 +1,53 @@
 {
-  "schemaVersion": 1,
-  "location": "Sierra Nevada · 2.500 m",
+  "schemaVersion": 2,
+  "location": "Sierra Nevada · cota de referencia 2.500 m",
+  "period": "08:00–16:00",
   "targetDate": "2026-12-20",
   "targetLabel": "Domingo, 20 de diciembre",
-  "updatedAt": "2026-12-18T17:20:00+01:00",
-  "updatedLabel": "17:20",
-  "score": 4.7,
-  "headline": "Condiciones desfavorables",
+  "updatedAt": "2026-12-18T19:13:00+01:00",
+  "updatedLabel": "19:13",
+  "score": 0,
+  "headline": "Jornada muy complicada",
   "slots": [
     {
       "time": "08:00–10:00",
-      "label": "Difícil",
-      "score": 4
+      "label": "Muy difícil",
+      "score": 0,
+      "gust": 72,
+      "wind": 23
     },
     {
       "time": "10:00–13:00",
-      "label": "Difícil",
-      "score": 4
+      "label": "Muy difícil",
+      "score": 0,
+      "gust": 73,
+      "wind": 24
     },
     {
       "time": "13:00–16:00",
-      "label": "Aceptable",
-      "score": 6
+      "label": "Muy difícil",
+      "score": 0,
+      "gust": 70,
+      "wind": 25
     }
   ],
   "metrics": {
-    "gustMax": 57,
+    "gustMax": 73,
+    "gustMedianMax": 57,
+    "gustHigh": 102,
+    "windMax": 25,
+    "closureRisk": "alto",
+    "closurePercent": 73,
+    "closureHours": 4,
     "snowTotal": 0.2,
     "tempMin": -6,
     "tempMax": -5,
     "visibilityMin": 60,
     "precipitationMax": 94
   },
-  "warning": "Atención a las rachas fuertes en cotas altas. Posibles problemas de visibilidad.",
-  "summary": "Condiciones desfavorables por rachas de hasta 57 km/h, precipitación con probabilidad máxima del 94%. La previsión mejora durante la jornada.",
+  "decision": "Riesgo alto, pero no equivale a cierre confirmado: esperar al parte oficial más próximo antes de anular.",
+  "warning": "Riesgo alto de limitación o cierre de remontes expuestos: el 73% de los modelos supera 50 km/h en algún momento, durante 4 h con consenso mayoritario (mediana 57; escenario prudente 73; escenario alto 102). Visibilidad muy reducida en el peor tramo: aproximadamente 60 m.",
+  "summary": "Jornada muy complicada entre 08:00 y 16:00 por rachas operativas de 73 km/h, probabilidad de precipitación de hasta el 94%. La previsión se mantiene bastante estable.",
   "consensus": {
     "used": 13,
     "attempted": 15,
@@ -52,8 +66,9 @@
       "DMI",
       "KNMI",
       "Open-Meteo Best Match"
-    ]
+    ],
+    "method": "P75 para viento y precipitación; P25 para visibilidad; la peor franja pesa un 60%."
   },
-  "source": "Consenso automatizado de modelos meteorológicos mediante Open-Meteo",
-  "disclaimer": "Análisis meteorológico de apoyo. No sustituye el parte oficial de Cetursa ni la decisión del club."
+  "source": "Consenso automatizado de modelos meteorológicos nacionales e internacionales mediante Open-Meteo",
+  "disclaimer": "Análisis meteorológico de apoyo centrado en 08:00–16:00. La decisión final corresponde a Cetursa y al club."
 }
