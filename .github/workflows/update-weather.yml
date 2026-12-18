@@ -1,0 +1,56 @@
+name: Actualizar análisis meteorológico
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather-update
+  cancel-in-progress: false
+
+jobs:
+  update-weather:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar hora de Madrid
+        id: clock
+        shell: bash
+        run: |
+          HOUR=$(TZ=Europe/Madrid date +%H)
+          if [[ " 08 13 17 21 " == *" $HOUR "* ]] || [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Descargar repositorio
+        if: steps.clock.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        if: steps.clock.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Consultar modelos y generar informe
+        if: steps.clock.outputs.run == 'true'
+        run: node scripts/update-weather.mjs
+
+      - name: Publicar el informe
+        if: steps.clock.outputs.run == 'true'
+        shell: bash
+        run: |
+          if git diff --quiet -- weather.json; then
+            echo "Sin cambios en el informe"
+            exit 0
+          fi
+          git config user.name "GRClub Meteo"
+          git config user.email "actions@users.noreply.github.com"
+          git add weather.json
+          git commit -m "Actualizar análisis meteorológico"
+          git push
