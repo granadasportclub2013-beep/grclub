@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-20",
   "targetLabel": "Domingo, 20 de diciembre",
-  "updatedAt": "2026-12-19T13:27:00+01:00",
-  "updatedLabel": "13:27",
+  "updatedAt": "2026-12-19T17:24:00+01:00",
+  "updatedLabel": "17:24",
   "score": 2.6,
   "headline": "Jornada complicada",
   "slots": [
@@ -18,41 +18,41 @@
       "time": "08:00–10:00",
       "label": "Difícil",
       "score": 2.5,
-      "gust": 55,
-      "wind": 24
+      "gust": 54,
+      "wind": 23
     },
     {
       "time": "10:00–13:00",
       "label": "Difícil",
       "score": 2.5,
-      "gust": 55,
+      "gust": 53,
       "wind": 24
     },
     {
       "time": "13:00–16:00",
       "label": "Difícil",
       "score": 3.5,
-      "gust": 42,
-      "wind": 23
+      "gust": 39,
+      "wind": 20
     }
   ],
   "metrics": {
-    "gustMax": 55,
-    "gustPrudent": 68,
-    "gustHigh": 94,
+    "gustMax": 54,
+    "gustPrudent": 66,
+    "gustHigh": 95,
     "windMax": 24,
-    "closureRisk": "muy alto",
-    "closurePercent": 75,
+    "closureRisk": "alto",
+    "closurePercent": 63,
     "closureHours": 4,
     "snowTotal": 0.7,
-    "tempMin": -7,
+    "tempMin": -6,
     "tempMax": -5,
     "visibilityMin": 55,
-    "precipitationMax": 96
+    "precipitationMax": 92
   },
-  "decision": "Probabilidad elevada de cierres: conviene preparar un plan alternativo y confirmar con Cetursa.",
-  "warning": "Riesgo muy alto de limitación o cierre de remontes expuestos: el 75% de los modelos independientes supera 50 km/h en algún momento, durante 4 h con consenso mayoritario. Racha más probable 55 km/h; racha alta posible 68 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 55 m.",
-  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 55 km/h, 0.7 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 96%. La previsión se mantiene bastante estable.",
+  "decision": "Riesgo alto, pero no equivale a cierre confirmado: esperar al parte oficial más próximo antes de anular.",
+  "warning": "Riesgo alto de limitación o cierre de remontes expuestos: el 63% de los modelos independientes supera 50 km/h en algún momento, durante 4 h con consenso mayoritario. Racha más probable 54 km/h; racha alta posible 66 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 55 m.",
+  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 54 km/h, 0.7 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 92%. La previsión se mantiene bastante estable.",
   "consensus": {
     "used": 10,
     "received": 13,
@@ -122,11 +122,11 @@
       {
         "name": "Météo-France",
         "type": "model",
-        "gust": 52,
-        "wind": 22,
-        "snow": 2.2,
-        "score": 4,
-        "assessment": "Desfavorable",
+        "gust": 46,
+        "wind": 18,
+        "snow": 1.8,
+        "score": 7.5,
+        "assessment": "Favorable",
         "url": "https://meteofrance.com/",
         "role": "support"
       },
@@ -135,16 +135,27 @@
         "type": "model",
         "gust": 52,
         "wind": 20,
-        "snow": 0.8,
+        "snow": 1.5,
         "score": 2.5,
         "assessment": "Difícil",
         "url": "https://www.metoffice.gov.uk/weather/specialist-forecasts/model-output",
         "role": "support"
       },
       {
+        "name": "MET Norway",
+        "type": "model",
+        "gust": 57,
+        "wind": 14,
+        "snow": 0.1,
+        "score": 2.5,
+        "assessment": "Difícil",
+        "url": "https://www.met.no/en",
+        "role": "support"
+      },
+      {
         "name": "CMA GRAPES",
         "type": "model",
-        "gust": 61,
+        "gust": 59,
         "wind": 35,
         "snow": 0.2,
         "score": 2,
@@ -153,22 +164,11 @@
         "role": "support"
       },
       {
-        "name": "MET Norway",
-        "type": "model",
-        "gust": 63,
-        "wind": 15,
-        "snow": 0.3,
-        "score": 2.5,
-        "assessment": "Difícil",
-        "url": "https://www.met.no/en",
-        "role": "support"
-      },
-      {
         "name": "ECMWF IFS",
         "type": "model",
         "gust": 89,
         "wind": 25,
-        "snow": 0.4,
+        "snow": 0.2,
         "score": 1.5,
         "assessment": "Muy difícil",
         "url": "https://www.ecmwf.int/en/forecasts",
@@ -201,7 +201,7 @@
         "type": "model",
         "gust": null,
         "wind": 22,
-        "snow": 1.6,
+        "snow": 1.7,
         "score": null,
         "assessment": "Datos parciales",
         "url": "https://www.jma.go.jp/jma/en/Activities/nwp.html",
