@@ -4,8 +4,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-20",
   "targetLabel": "Domingo, 20 de diciembre",
-  "updatedAt": "2026-12-19T07:21:00+01:00",
-  "updatedLabel": "07:21",
+  "updatedAt": "2026-12-19T07:30:00+01:00",
+  "updatedLabel": "07:30",
   "score": 2.6,
   "headline": "Jornada complicada",
   "slots": [
@@ -82,6 +82,15 @@
         "url": "https://www.aemet.es/es/eltiempo/prediccion/montana?p=nev1&w=3"
       }
     ],
+    "priority": [
+      {
+        "name": "AEMET · HARMONIE-AROME",
+        "type": "priority",
+        "assessment": "Referencia prioritaria",
+        "summary": "Modelo de alta resolución de AEMET para la Península (2,5 km y hasta 48 horas). Se consulta especialmente para viento, racha máxima, precipitación y efectos locales del relieve.",
+        "url": "https://www.aemet.es/es/eltiempo/prediccion/modelosnumericos/harmonie_arome"
+      }
+    ],
     "models": [
       {
         "name": "Environment Canada GEM",
@@ -91,7 +100,8 @@
         "snow": 1.8,
         "score": 9.5,
         "assessment": "Favorable",
-        "url": "https://weather.gc.ca/model_forecast/index_e.html"
+        "url": "https://weather.gc.ca/model_forecast/index_e.html",
+        "role": "contrast"
       },
       {
         "name": "NOAA GFS",
@@ -101,7 +111,8 @@
         "snow": 2.1,
         "score": 3.5,
         "assessment": "Difícil",
-        "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast"
+        "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+        "role": "contrast"
       },
       {
         "name": "UK Met Office",
@@ -111,7 +122,8 @@
         "snow": 1.1,
         "score": 2.5,
         "assessment": "Difícil",
-        "url": "https://www.metoffice.gov.uk/weather/specialist-forecasts/model-output"
+        "url": "https://www.metoffice.gov.uk/weather/specialist-forecasts/model-output",
+        "role": "support"
       },
       {
         "name": "Météo-France",
@@ -121,7 +133,8 @@
         "snow": 2.2,
         "score": 4,
         "assessment": "Desfavorable",
-        "url": "https://meteofrance.com/"
+        "url": "https://meteofrance.com/",
+        "role": "support"
       },
       {
         "name": "MET Norway",
@@ -131,7 +144,8 @@
         "snow": 0.4,
         "score": 2.5,
         "assessment": "Difícil",
-        "url": "https://www.met.no/en"
+        "url": "https://www.met.no/en",
+        "role": "support"
       },
       {
         "name": "CMA GRAPES",
@@ -141,7 +155,8 @@
         "snow": 0.2,
         "score": 2,
         "assessment": "Muy difícil",
-        "url": "https://www.cma.gov.cn/en/"
+        "url": "https://www.cma.gov.cn/en/",
+        "role": "support"
       },
       {
         "name": "ECMWF IFS",
@@ -151,17 +166,19 @@
         "snow": 0.3,
         "score": 1.5,
         "assessment": "Muy difícil",
-        "url": "https://www.ecmwf.int/en/forecasts"
+        "url": "https://www.ecmwf.int/en/forecasts",
+        "role": "primary"
       },
       {
         "name": "DWD ICON",
         "type": "model",
         "gust": 106,
-        "wind": 47,
+        "wind": 50,
         "snow": 0.6,
-        "score": 1,
+        "score": 0,
         "assessment": "Muy difícil",
-        "url": "https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html"
+        "url": "https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html",
+        "role": "primary"
       },
       {
         "name": "ECMWF AIFS",
@@ -169,9 +186,10 @@
         "gust": null,
         "wind": 16,
         "snow": 0.1,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data"
+        "score": null,
+        "assessment": "Datos parciales",
+        "url": "https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data",
+        "role": "support"
       },
       {
         "name": "JMA",
@@ -179,12 +197,20 @@
         "gust": null,
         "wind": 23,
         "snow": 1.9,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://www.jma.go.jp/jma/en/Activities/nwp.html"
+        "score": null,
+        "assessment": "Datos parciales",
+        "url": "https://www.jma.go.jp/jma/en/Activities/nwp.html",
+        "role": "support"
       }
     ],
-    "note": "AEMET se muestra como predicción oficial interpretada y no se transforma en una cifra inventada. Los modelos con salidas idénticas se cuentan una sola vez."
+    "hierarchy": [
+      "AEMET montaña y HARMONIE-AROME",
+      "ECMWF e ICON",
+      "GFS y GEM como contraste",
+      "Resto de modelos como apoyo",
+      "Cetursa para el estado operativo"
+    ],
+    "note": "AEMET se muestra como predicción oficial interpretada. HARMONIE-AROME es una referencia prioritaria, pero no se le atribuye una cifra puntual si AEMET no la publica. Las salidas idénticas se cuentan una sola vez."
   },
   "source": "Consenso automatizado de modelos meteorológicos nacionales e internacionales mediante Open-Meteo",
   "disclaimer": "Análisis meteorológico de apoyo centrado en 08:00–16:00. La decisión final corresponde a Cetursa y al club."
