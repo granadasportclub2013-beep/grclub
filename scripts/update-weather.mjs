@@ -96,21 +96,21 @@ function severity({ gust, wind, visibility, snowfall, precipitation }) {
   else if (wind >= 40) score -= 2;
   else if (wind >= 30) score -= 1;
 
-  if (visibility != null && visibility < 250) score -= 4;
-  else if (visibility != null && visibility < 750) score -= 3;
-  else if (visibility != null && visibility < 1500) score -= 2;
+  if (visibility != null && visibility < 250) score -= 3;
+  else if (visibility != null && visibility < 750) score -= 2.25;
+  else if (visibility != null && visibility < 1500) score -= 1.5;
   else if (visibility != null && visibility < 3000) score -= 1;
 
   if (snowfall >= 1.5) score -= 1.5;
   else if (snowfall >= .5) score -= .75;
-  if (precipitation >= 80) score -= 1;
-  else if (precipitation >= 55) score -= .5;
+  if (precipitation >= 80) score -= .5;
+  else if (precipitation >= 55) score -= .25;
 
   // Topes de seguridad: otras variables no pueden compensar un viento de cierre.
   if (gust >= 80 || wind >= 50) score = Math.min(score, 1.5);
   else if (gust >= 65 || wind >= 40) score = Math.min(score, 2.5);
   else if (gust >= 50) score = Math.min(score, 4);
-  if (visibility != null && visibility < 250) score = Math.min(score, 2.5);
+  if (visibility != null && visibility < 250) score = Math.min(score, 3.5);
   return Math.max(0, Math.min(10, score));
 }
 
@@ -144,8 +144,8 @@ const hours = Array.from({ length: OPERATING_HOURS.end - OPERATING_HOURS.start }
     snowfall: median(rows.map(row => row.snowfall)),
     precipitationProbability: percentile(rows.map(row => row.precipitationProbability), .75),
     wind: percentile(rows.map(row => row.wind), .75),
-    gust: percentile(rows.map(row => row.gust), .75),
-    gustMedian: median(rows.map(row => row.gust)),
+    gust: median(rows.map(row => row.gust)),
+    gustPrudent: percentile(rows.map(row => row.gust), .75),
     gustHigh: percentile(rows.map(row => row.gust), .9),
     visibility: percentile(rows.map(row => row.visibility), .25),
     weatherCode: median(rows.map(row => row.weatherCode))
@@ -186,7 +186,7 @@ const slotAverage = average(slots.map(slot => slot.score));
 const slotWorst = min(slots.map(slot => slot.score));
 const overallScore = round(.6 * slotWorst + .4 * slotAverage, 1);
 const gustMax = round(max(hours.map(row => row.gust)));
-const gustMedianMax = round(max(hours.map(row => row.gustMedian)));
+const gustPrudent = round(max(hours.map(row => row.gustPrudent)));
 const gustHigh = round(max(hours.map(row => row.gustHigh)));
 const windMax = round(max(hours.map(row => row.wind)));
 const snowTotal = round(hours.reduce((sum, row) => sum + (Number.isFinite(row.snowfall) ? row.snowfall : 0), 0), 1);
@@ -216,7 +216,7 @@ const decision = closureRisk === 'muy alto'
 const trend = slots.at(-1).score - slots[0].score;
 const trendText = trend > 1 ? 'La previsión mejora durante la jornada.' : trend < -1 ? 'Las condiciones empeoran durante la jornada.' : 'La previsión se mantiene bastante estable.';
 const warnings = [];
-if (gustMax >= 50) warnings.push(`Riesgo ${closureRisk} de limitación o cierre de remontes expuestos: el ${closurePercent}% de los modelos supera 50 km/h en algún momento, durante ${closureHours} h con consenso mayoritario (mediana ${gustMedianMax}; escenario prudente ${gustMax}; escenario alto ${gustHigh}).`);
+if (gustMax >= 50) warnings.push(`Riesgo ${closureRisk} de limitación o cierre de remontes expuestos: el ${closurePercent}% de los modelos supera 50 km/h en algún momento, durante ${closureHours} h con consenso mayoritario (escenario central ${gustMax}; prudente ${gustPrudent}; extremo ${gustHigh}).`);
 else if (gustMax >= 40) warnings.push(`Viento relevante en cotas altas, con rachas de consenso de ${gustMax} km/h.`);
 if (visibilityMin != null && visibilityMin < 1500) warnings.push(`Visibilidad muy reducida en el peor tramo: aproximadamente ${visibilityMin} m.`);
 if (!warnings.length) warnings.push('Sin señales meteorológicas críticas en el consenso de 08:00 a 16:00.');
@@ -241,11 +241,11 @@ const report = {
   score: overallScore,
   headline: headline(overallScore),
   slots,
-  metrics: { gustMax, gustMedianMax, gustHigh, windMax, closureRisk, closurePercent, closureHours, snowTotal, tempMin, tempMax, visibilityMin, precipitationMax },
+  metrics: { gustMax, gustPrudent, gustHigh, windMax, closureRisk, closurePercent, closureHours, snowTotal, tempMin, tempMax, visibilityMin, precipitationMax },
   decision,
   warning: warnings.join(' '),
   summary,
-  consensus: { used: models.length, attempted: MODELS.length, failed: failures, names: models.map(model => model.name), method: 'P75 para viento y precipitación; P25 para visibilidad; la peor franja pesa un 60%.' },
+  consensus: { used: models.length, attempted: MODELS.length, failed: failures, names: models.map(model => model.name), method: 'Mediana para la nota; P75 y P90 se muestran como escenarios prudente y extremo; P25 para visibilidad; la peor franja pesa un 60%.' },
   source: 'Consenso automatizado de modelos meteorológicos nacionales e internacionales mediante Open-Meteo',
   disclaimer: 'Análisis meteorológico de apoyo centrado en 08:00–16:00. La decisión final corresponde a Cetursa y al club.'
 };
