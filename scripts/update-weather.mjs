@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 
-const LOCATION = { latitude: 37.095, longitude: -3.399, elevation: 2500 };
+const LOCATION = { latitude: 37.095, longitude: -3.399 };
+const ELEVATIONS = [2500, 2700];
 const OPERATING_HOURS = { start: 8, end: 16 };
 const MODELS = [
   ['ECMWF IFS', 'ecmwf_ifs025'],
@@ -76,10 +77,10 @@ function nextSundayISO() {
   return `${p.year}-${p.month}-${p.day}`;
 }
 
-async function fetchModel([name, model], date) {
+async function fetchModelElevation(model, date, elevation) {
   const qs = new URLSearchParams({
     latitude: String(LOCATION.latitude), longitude: String(LOCATION.longitude),
-    elevation: String(LOCATION.elevation), timezone: 'Europe/Madrid',
+    elevation: String(elevation), timezone: 'Europe/Madrid',
     start_date: date, end_date: date, models: model, wind_speed_unit: 'kmh',
     hourly: 'temperature_2m,snowfall,precipitation_probability,wind_speed_10m,wind_gusts_10m,visibility,weather_code'
   });
@@ -100,7 +101,25 @@ async function fetchModel([name, model], date) {
     weatherCode: json.hourly.weather_code?.[index]
   })).filter(row => row.hour >= OPERATING_HOURS.start && row.hour < OPERATING_HOURS.end);
   if (!rows.length) throw new Error('sin horas de jornada');
-  return { name, model, rows };
+  return rows;
+}
+
+async function fetchModel([name, model], date) {
+  const bands = await Promise.all(ELEVATIONS.map(elevation => fetchModelElevation(model, date, elevation)));
+  const rows = bands[0].map((row, index) => {
+    const levels = bands.map(band => band[index]).filter(Boolean);
+    return {
+      hour: row.hour,
+      temperature: average(levels.map(level => level.temperature)),
+      snowfall: average(levels.map(level => level.snowfall)),
+      precipitationProbability: max(levels.map(level => level.precipitationProbability)),
+      wind: average(levels.map(level => level.wind)),
+      gust: average(levels.map(level => level.gust)),
+      visibility: min(levels.map(level => level.visibility)),
+      weatherCode: median(levels.map(level => level.weatherCode))
+    };
+  });
+  return { name, model, rows, elevations: ELEVATIONS };
 }
 
 const cleanXml = value => String(value || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -306,7 +325,8 @@ const targetLabel = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid'
 
 const report = {
   schemaVersion: 2,
-  location: 'Sierra Nevada · cota de referencia 2.500 m',
+  location: 'Sierra Nevada · franja operativa 2.500–2.700 m',
+  elevationBand: { min: 2500, max: 2700, method: 'Promedio de 2.500 y 2.700 m por modelo; se conserva el peor valor de visibilidad y precipitación.' },
   period: '08:00–16:00',
   targetDate,
   targetLabel: targetLabel.charAt(0).toUpperCase() + targetLabel.slice(1),
