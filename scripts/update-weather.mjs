@@ -37,6 +37,10 @@ const MODEL_URLS = {
   'ItaliaMeteo ICON-2I': 'https://www.agenziaitaliameteo.it/',
   'Open-Meteo Best Match': 'https://open-meteo.com/en/docs'
 };
+const MODEL_ROLE = {
+  'ECMWF IFS': 'primary', 'DWD ICON': 'primary',
+  'NOAA GFS': 'contrast', 'Environment Canada GEM': 'contrast'
+};
 
 const finite = values => values.filter(Number.isFinite).sort((a, b) => a - b);
 const percentile = (values, p) => {
@@ -318,8 +322,14 @@ const report = {
   consensus: { used: models.length, received: rawModels.length, attempted: MODELS.length, failed: failures, duplicatesExcluded: rawModels.length - models.length, names: models.map(model => model.name), method: 'Mediana de modelos independientes para la nota; las salidas idénticas y Best Match no añaden votos. P75 se muestra como racha alta posible; P25 para visibilidad; la peor franja pesa un 60%.' },
   sources: {
     official: aemetResult ? [aemetResult] : [],
-    models: modelDetails,
-    note: 'AEMET se muestra como predicción oficial interpretada y no se transforma en una cifra inventada. Los modelos con salidas idénticas se cuentan una sola vez.'
+    priority: [{
+      name: 'AEMET · HARMONIE-AROME', type: 'priority', assessment: 'Referencia prioritaria',
+      summary: 'Modelo de alta resolución de AEMET para la Península (2,5 km y hasta 48 horas). Se consulta especialmente para viento, racha máxima, precipitación y efectos locales del relieve.',
+      url: 'https://www.aemet.es/es/eltiempo/prediccion/modelosnumericos/harmonie_arome'
+    }],
+    models: modelDetails.map(item => ({ ...item, role: MODEL_ROLE[item.name] || 'support' })),
+    hierarchy: ['AEMET montaña y HARMONIE-AROME', 'ECMWF e ICON', 'GFS y GEM como contraste', 'Resto de modelos como apoyo', 'Cetursa para el estado operativo'],
+    note: 'AEMET se muestra como predicción oficial interpretada. HARMONIE-AROME es una referencia prioritaria, pero no se le atribuye una cifra puntual si AEMET no la publica. Las salidas idénticas se cuentan una sola vez.'
   },
   source: 'Consenso automatizado de modelos meteorológicos nacionales e internacionales mediante Open-Meteo',
   disclaimer: 'Análisis meteorológico de apoyo centrado en 08:00–16:00. La decisión final corresponde a Cetursa y al club.'
