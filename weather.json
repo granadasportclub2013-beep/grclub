@@ -1,11 +1,16 @@
 {
   "schemaVersion": 2,
-  "location": "Sierra Nevada · cota de referencia 2.500 m",
+  "location": "Sierra Nevada · franja operativa 2.500–2.700 m",
+  "elevationBand": {
+    "min": 2500,
+    "max": 2700,
+    "method": "Promedio de 2.500 y 2.700 m por modelo; se conserva el peor valor de visibilidad y precipitación."
+  },
   "period": "08:00–16:00",
   "targetDate": "2026-12-20",
   "targetLabel": "Domingo, 20 de diciembre",
-  "updatedAt": "2026-12-19T07:30:00+01:00",
-  "updatedLabel": "07:30",
+  "updatedAt": "2026-12-19T07:50:00+01:00",
+  "updatedLabel": "07:50",
   "score": 2.6,
   "headline": "Jornada complicada",
   "slots": [
@@ -40,14 +45,14 @@
     "closurePercent": 75,
     "closureHours": 4,
     "snowTotal": 0.8,
-    "tempMin": -6,
+    "tempMin": -7,
     "tempMax": -5,
     "visibilityMin": 85,
-    "precipitationMax": 93
+    "precipitationMax": 94
   },
   "decision": "Probabilidad elevada de cierres: conviene preparar un plan alternativo y confirmar con Cetursa.",
   "warning": "Riesgo muy alto de limitación o cierre de remontes expuestos: el 75% de los modelos independientes supera 50 km/h en algún momento, durante 4 h con consenso mayoritario. Racha más probable 57 km/h; racha alta posible 65 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 85 m.",
-  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 57 km/h, 0.8 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 93%. La previsión se mantiene bastante estable.",
+  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 57 km/h, 0.8 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 94%. La previsión se mantiene bastante estable.",
   "consensus": {
     "used": 10,
     "received": 13,
@@ -173,9 +178,9 @@
         "name": "DWD ICON",
         "type": "model",
         "gust": 106,
-        "wind": 50,
-        "snow": 0.6,
-        "score": 0,
+        "wind": 46,
+        "snow": 0.5,
+        "score": 1,
         "assessment": "Muy difícil",
         "url": "https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html",
         "role": "primary"
