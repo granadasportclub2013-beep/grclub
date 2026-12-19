@@ -20,6 +20,24 @@ const MODELS = [
   ['Open-Meteo Best Match', 'best_match']
 ];
 
+const MODEL_URLS = {
+  'ECMWF IFS': 'https://www.ecmwf.int/en/forecasts',
+  'ECMWF AIFS': 'https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data',
+  'NOAA GFS': 'https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast',
+  'DWD ICON': 'https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html',
+  'Météo-France': 'https://meteofrance.com/',
+  'UK Met Office': 'https://www.metoffice.gov.uk/weather/specialist-forecasts/model-output',
+  'Environment Canada GEM': 'https://weather.gc.ca/model_forecast/index_e.html',
+  'JMA': 'https://www.jma.go.jp/jma/en/Activities/nwp.html',
+  'CMA GRAPES': 'https://www.cma.gov.cn/en/',
+  'MET Norway': 'https://www.met.no/en',
+  'DMI': 'https://www.dmi.dk/',
+  'KNMI': 'https://www.knmi.nl/home',
+  'MeteoSwiss': 'https://www.meteoswiss.admin.ch/',
+  'ItaliaMeteo ICON-2I': 'https://www.agenziaitaliameteo.it/',
+  'Open-Meteo Best Match': 'https://open-meteo.com/en/docs'
+};
+
 const finite = values => values.filter(Number.isFinite).sort((a, b) => a - b);
 const percentile = (values, p) => {
   const a = finite(values);
@@ -81,6 +99,40 @@ async function fetchModel([name, model], date) {
   return { name, model, rows };
 }
 
+const cleanXml = value => String(value || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+async function fetchAemet(date) {
+  const compact = date.replaceAll('-', '');
+  const url = `https://www.aemet.es/xml/montana/${compact}_predmmon_nev1.xml`;
+  const response = await fetch(url, { headers: { 'User-Agent': 'GRClub-weather/2.1' }, signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error(`AEMET ${response.status}`);
+  const xml = new TextDecoder('iso-8859-1').decode(await response.arrayBuffer());
+  const section = name => cleanXml(xml.match(new RegExp(`<apartado nombre="${name}">[\\s\\S]*?<texto>([\\s\\S]*?)<\\/texto>`, 'i'))?.[1]);
+  const wind = section('viento');
+  const cloud = section('nubosidad');
+  const precipitation = section('pcp');
+  const temperature = section('temperatura');
+  const combined = `${wind} ${cloud}`.toLowerCase();
+  const assessment = /huracan|muy fuertes/.test(combined) ? 'Desfavorable' : /fuerte|reducida/.test(combined) ? 'Difícil' : 'Aceptable';
+  return {
+    name: 'AEMET · Predicción de montaña', type: 'official', assessment,
+    summary: [wind, cloud, precipitation].filter(Boolean).join(' '),
+    wind, cloud, precipitation, temperature,
+    url: `https://www.aemet.es/es/eltiempo/prediccion/montana?p=nev1&w=3`
+  };
+}
+
+const modelSignature = model => model.rows.map(row => [row.gust, row.wind, row.temperature, row.snowfall].map(value => Number.isFinite(value) ? Number(value).toFixed(2) : 'x').join('/')).join('|');
+function uniqueIndependentModels(allModels) {
+  const seen = new Set();
+  return allModels.filter(model => {
+    if (model.model === 'best_match') return false;
+    const signature = modelSignature(model);
+    if (seen.has(signature)) return false;
+    seen.add(signature);
+    return true;
+  });
+}
+
 // Valoración operativa para una estación de esquí. Se usan km/h, no las
 // etiquetas cualitativas de cada proveedor. A partir de 50 km/h existe riesgo
 // real de cierre de remontes expuestos; las rachas muy fuertes dominan la nota.
@@ -131,8 +183,13 @@ function headline(score) {
 }
 
 const targetDate = nextSundayISO();
-const settled = await Promise.allSettled(MODELS.map(model => fetchModel(model, targetDate)));
-const models = settled.filter(result => result.status === 'fulfilled').map(result => result.value);
+const [modelResults, aemetResult] = await Promise.all([
+  Promise.allSettled(MODELS.map(model => fetchModel(model, targetDate))),
+  fetchAemet(targetDate).catch(() => null)
+]);
+const settled = modelResults;
+const rawModels = settled.filter(result => result.status === 'fulfilled').map(result => result.value);
+const models = uniqueIndependentModels(rawModels);
 const failures = settled.filter(result => result.status === 'rejected').length;
 if (models.length < 6) throw new Error(`Solo respondieron ${models.length} modelos; se conserva el informe anterior.`);
 
@@ -194,6 +251,19 @@ const tempMin = round(min(hours.map(row => row.temperature)));
 const tempMax = round(max(hours.map(row => row.temperature)));
 const visibilityMin = round(min(hours.map(row => row.visibility)));
 const precipitationMax = round(max(hours.map(row => row.precipitationProbability)));
+const modelDetails = models.map(model => {
+  const gust = round(max(model.rows.map(row => row.gust)));
+  const wind = round(max(model.rows.map(row => row.wind)));
+  const snow = round(model.rows.reduce((sum, row) => sum + (Number.isFinite(row.snowfall) ? row.snowfall : 0), 0), 1);
+  const hasOperationalWind = Number.isFinite(gust);
+  const modelScore = hasOperationalWind ? severity({
+    gust, wind,
+    snowfall: average(model.rows.map(row => row.snowfall)),
+    visibility: min(model.rows.map(row => row.visibility)),
+    precipitation: max(model.rows.map(row => row.precipitationProbability))
+  }) : null;
+  return { name: model.name, type: 'model', gust, wind, snow, score: round(modelScore, 1), assessment: hasOperationalWind ? labelFor(modelScore) : 'Datos parciales', url: MODEL_URLS[model.name] };
+}).sort((a, b) => (a.gust ?? 999) - (b.gust ?? 999));
 const closureRisk = (closureSupport >= .75 && closureHours >= 3) || severeSupport >= .6 || sustainedClosureSupport >= .6
   ? 'muy alto'
   : closureSupport >= .6 && closureHours >= 2
@@ -216,7 +286,7 @@ const decision = closureRisk === 'muy alto'
 const trend = slots.at(-1).score - slots[0].score;
 const trendText = trend > 1 ? 'La previsión mejora durante la jornada.' : trend < -1 ? 'Las condiciones empeoran durante la jornada.' : 'La previsión se mantiene bastante estable.';
 const warnings = [];
-if (gustMax >= 50) warnings.push(`Riesgo ${closureRisk} de limitación o cierre de remontes expuestos: el ${closurePercent}% de los modelos supera 50 km/h en algún momento, durante ${closureHours} h con consenso mayoritario (escenario central ${gustMax}; prudente ${gustPrudent}; extremo ${gustHigh}).`);
+if (gustMax >= 50) warnings.push(`Riesgo ${closureRisk} de limitación o cierre de remontes expuestos: el ${closurePercent}% de los modelos independientes supera 50 km/h en algún momento, durante ${closureHours} h con consenso mayoritario. Racha más probable ${gustMax} km/h; racha alta posible ${gustPrudent} km/h.`);
 else if (gustMax >= 40) warnings.push(`Viento relevante en cotas altas, con rachas de consenso de ${gustMax} km/h.`);
 if (visibilityMin != null && visibilityMin < 1500) warnings.push(`Visibilidad muy reducida en el peor tramo: aproximadamente ${visibilityMin} m.`);
 if (!warnings.length) warnings.push('Sin señales meteorológicas críticas en el consenso de 08:00 a 16:00.');
@@ -245,7 +315,12 @@ const report = {
   decision,
   warning: warnings.join(' '),
   summary,
-  consensus: { used: models.length, attempted: MODELS.length, failed: failures, names: models.map(model => model.name), method: 'Mediana para la nota; P75 y P90 se muestran como escenarios prudente y extremo; P25 para visibilidad; la peor franja pesa un 60%.' },
+  consensus: { used: models.length, received: rawModels.length, attempted: MODELS.length, failed: failures, duplicatesExcluded: rawModels.length - models.length, names: models.map(model => model.name), method: 'Mediana de modelos independientes para la nota; las salidas idénticas y Best Match no añaden votos. P75 se muestra como racha alta posible; P25 para visibilidad; la peor franja pesa un 60%.' },
+  sources: {
+    official: aemetResult ? [aemetResult] : [],
+    models: modelDetails,
+    note: 'AEMET se muestra como predicción oficial interpretada y no se transforma en una cifra inventada. Los modelos con salidas idénticas se cuentan una sola vez.'
+  },
   source: 'Consenso automatizado de modelos meteorológicos nacionales e internacionales mediante Open-Meteo',
   disclaimer: 'Análisis meteorológico de apoyo centrado en 08:00–16:00. La decisión final corresponde a Cetursa y al club.'
 };
