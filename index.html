@@ -17,6 +17,8 @@ header{min-height:62px;background:#050505}.brand{display:flex;align-items:center
 .family-attendance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0;margin:13px 0;list-style:none}.family-attendance li{text-align:center;border:1px solid #d5e0df;background:#f4f7f7;border-radius:7px;padding:5px 1px}.family-attendance small{display:block;color:#375d62;font-size:clamp(9px,2.7vw,12px);white-space:nowrap}.family-attendance strong{display:block;margin-top:3px;font-size:19px}.family-attendance [data-mark=P]{background:#e5f4e9;color:#135b31}.family-attendance [data-mark=F]{background:#fce8e7;color:#9e1d17}
 .family-outings{margin:4px 0 11px;padding:11px 9px;border-radius:15px;background:#fff;box-shadow:0 3px 12px #18202a0d}.family-outings h2{margin:0 0 2px!important;font-size:clamp(18px,5vw,23px)!important;letter-spacing:-.02em}.family-outings>p{margin:0 0 8px;color:#59616b;font-size:13px}.family-outings-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.family-outing{min-width:0;min-height:84px;padding:7px 2px;border:1px solid #dfe3e7;border-radius:9px;background:#f1f3f5;color:#191c20;text-align:center;line-height:1.08}.family-outing strong,.family-outing time,.family-outing small{display:block}.family-outing strong{font-size:21px}.family-outing time{margin-top:5px;font-size:clamp(11px,3vw,14px);font-weight:900;text-transform:uppercase}.family-outing small{margin-top:6px;color:#697078;font-size:clamp(9px,2.45vw,11px);font-weight:850;overflow-wrap:anywhere}.family-outing[data-state=done]{background:#e6f4ea;border-color:#acd4b8}.family-outing[data-state=done] small{color:#08783d}.family-outing[data-state=today]{border:3px solid #d3152d;background:#fff2f3;color:#b5001a}.family-outing[data-state=today] small{color:#fff;background:#d3152d;border-radius:5px;padding:3px 1px}.family-outing[data-state=next]{background:#fff;border-color:#25282c}.family-outing[aria-current=true]{box-shadow:0 0 0 2px #151515;transform:translateY(-1px)}.family-outings-note{margin:8px 0 0!important;text-align:center;font-size:12px!important;font-style:italic}.family-selected-outing{margin:8px 0 3px!important;font-size:clamp(20px,5.5vw,26px)!important}.family-selected-outing:before{content:'';display:inline-block;width:5px;height:1.05em;margin-right:8px;border-radius:6px;background:#d3152d;vertical-align:-.15em}@media(max-width:365px){.family-outings{padding-inline:6px}.family-outings-grid{gap:3px}.family-outing{padding-inline:1px}.family-outing strong{font-size:18px}.family-outing time{font-size:10px}.family-outing small{font-size:8px}}
 .family-profile-season{margin:13px 0 14px;padding:10px 8px;background:#e8e8e8;box-shadow:none}.family-profile-season h2{text-transform:uppercase}.family-profile-season .family-outing{background:#fff}.family-profile-season .family-outing[data-state=pending]{color:#666;background:#f7f7f7}.family-profile-season .family-outing[data-state=next]{border:2px solid #d3152d;color:#b5001a}.family-profile-season .family-outing[data-state=next] small{color:#b5001a}
+body.family-coral #content>article:has(>.family-profile-season){border:0!important;border-radius:16px;background:#fff;box-shadow:0 3px 12px #18202a0a}
+.season-selector{margin:8px 0 13px}.season-selector .family-outing[aria-current=true]{border:3px solid #d3152d;box-shadow:none;color:#b5001a}.season-selector .family-outing[data-state=next]:not([aria-current=true]){border-color:#dfe3e7;color:#191c20}.season-selector-note{margin:7px 0 0!important;text-align:center;color:#59616b;font-size:12px!important;font-weight:650}
 .levels-guide{overflow:auto;margin-top:12px;border:1px solid #cddcda;border-radius:10px;background:white}.levels-guide table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.9vw,16px)}.levels-guide :is(td,th){padding:9px 5px;text-align:left;border-bottom:1px solid #dbe5e4}.levels-guide thead{background:#084951;color:white}.levels-guide tbody th{width:1%;white-space:nowrap}.levels-guide .green{background:#def1bc}.levels-guide .blue{background:#d6f1fb}.levels-guide .red{background:#f9d6d3}.levels-guide .black{background:#1b2223;color:white}
 @media(max-width:420px){header small{max-width:95px}.profile-hero{padding-right:84px}.profile-hero>img{right:12px;width:59px;height:59px}}
 #content>article>.family-attendance li strong{display:none!important}.family-attendance li b{font-size:12px;line-height:1}.family-attendance li[data-mark=P]{background:#08783d!important;color:#fff!important;border-color:#056232}.family-attendance li[data-mark=F]{background:#c71926!important;color:#fff!important;border-color:#a31520}
@@ -594,13 +596,6 @@ function render() {
   const days = view.days.filter(x => x.season === season).sort((a,b) => a.date.localeCompare(b.date));
   if (!days.some(x => x.id === day)) day =
     (days.find(x => x.date===today) || days.find(x => x.date>today) || days.at(-1))?.id;
-  const photoPage = !admin && !family && page === 'Fotos';
-  const dayField = field(p,'Jornada','',days.length ? options(days,x => (x.date===today ? 'Hoy · ' : '') + x.date) : [['','Sin jornadas']]);
-  if (photoPage) dayField.closest('label').classList.add('hide-photo-jornada');
-  dayField.value = day || '';
-  dayField.onchange = () => {day=dayField.value;render();history.replaceState(navigationState(),'');};
-  dayField.disabled = !days.length;
-  dayField.closest('label').hidden = family;
   const groups = view.groups.filter(x => x.season === season);
   const people = view.people.filter(x => x.season === season);
   const groupOptions = options(groups);
@@ -615,6 +610,28 @@ function render() {
     const level = group.levels?.join(' / ') || 'Sin nivel';
     return ['Gr ' + groupNumber(group,groups.indexOf(group)),group.monitorName || group.monitor || 'Monitor sin asignar','Nivel ' + level].join(' · ');
   };
+  const dayHasActivity = outing => view.attendance.some(mark => mark.day === outing.id) ||
+    view.photos.some(photo => photo.day === outing.id) || view.notes.some(note => note.day === outing.id);
+  function seasonSelector(parent,profile=false) {
+    if (!days.length) return null;
+    const schedule = node(parent,'section');
+    schedule.className = 'family-outings season-selector' + (profile ? ' family-profile-season' : '');
+    node(schedule,'h2','Temporada · ' + days.length + (days.length === 1 ? ' subida' : ' subidas'));
+    const grid = node(schedule,'div'); grid.className = 'family-outings-grid'; grid.setAttribute('role','list');
+    const nextDay = days.find(outing => !dayHasActivity(outing) && outing.date >= today)?.id;
+    const month = value => new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'short'}).format(new Date(value + 'T12:00:00')).replace('.','').toUpperCase();
+    days.slice(0,5).forEach((outing,index) => {
+      const state = dayHasActivity(outing) ? 'done' : outing.date === today ? 'today' : outing.id === nextDay ? 'next' : 'pending';
+      const status = state === 'done' ? '✓ Realizada' : state === 'today' ? 'HOY' : state === 'next' ? 'Próxima' : 'Pendiente';
+      const item = button(grid,'',() => {day=outing.id;render();history.replaceState(navigationState(),'');});
+      item.className = 'family-outing'; item.dataset.state = state; item.setAttribute('role','listitem');
+      item.setAttribute('aria-label',`Subida ${index+1}, ${month(outing.date)}, ${status}`);
+      if (outing.id === day) item.setAttribute('aria-current','true');
+      node(item,'strong',String(index+1)); node(item,'time',month(outing.date)).dateTime=outing.date; node(item,'small',status);
+    });
+    const note=node(schedule,'p','La subida elegida se aplica a Fotos, grupos, asistencia y observaciones.');note.className='season-selector-note';
+    return schedule;
+  }
   const moves = view.moves.filter(move => move.season === season ||
     (!move.season && groups.some(group => group.id === move.from)));
   function moveCard(card,move) {
@@ -633,27 +650,7 @@ function render() {
     const group = groupInfo(x.group);
     if (family) node(card,'p','Monitor: ' + (group?.monitorName || 'Sin asignar'));
     if (!family) { if(admin && x.hasJacket) node(card,'p','Tiene chaqueta del club'); return; }
-    const attendance = node(card,'section');
-    attendance.className = 'family-outings family-profile-season';
-    attendance.setAttribute('aria-label','Temporada de cinco subidas');
-    node(attendance,'h2','Temporada · 5 subidas');
-    const attendanceGrid = node(attendance,'div');
-    attendanceGrid.className = 'family-outings-grid';
-    attendanceGrid.setAttribute('role','list');
-    const nextScheduled = days.find(outing => outing.date >= today && !view.attendance.some(mark => mark.person === x.id && mark.day === outing.id))?.id;
-    for (let index = 0; index < 5; index++) {
-      const outing = days[index];
-      const result = view.attendance.find(mark => mark.person === x.id && mark.day === outing?.id)?.value;
-      const state = result ? 'done' : outing?.date === today ? 'today' : outing?.id === nextScheduled ? 'next' : 'pending';
-      const status = result === 'P' ? '✓ Realizada' : result === 'F' ? 'Realizada' : state === 'today' ? 'HOY' : state === 'next' ? 'Próxima' : 'Pendiente';
-      const outingLabel = outing ? new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'short'}).format(new Date(outing.date+'T12:00:00')).replace('.','').toUpperCase() : '—';
-      const box = node(attendanceGrid,'div');
-      box.className = 'family-outing'; box.dataset.state = state; box.setAttribute('role','listitem');
-      box.setAttribute('aria-label','Subida ' + (index + 1) + ', ' + outingLabel + ', ' + status);
-      node(box,'strong',String(index + 1));
-      const dateNode = node(box,'time',outingLabel); if (outing) dateNode.dateTime = outing.date;
-      node(box,'small',status);
-    }
+    seasonSelector(card,true);
     demoFamilyProfile(card,x);
     const details = node(card,'details');
     node(details,'summary','Observaciones de ' + athleteGivenName(x.name));
@@ -697,6 +694,7 @@ function render() {
       if (group) node(badge,'span','Grupo');
       node(badge,'strong',group ? String(groupNumber(group,groups.indexOf(group))).padStart(2,'0') : String(people.length));
       if (!group) node(badge,'span',totalLabel);
+      if (!family) seasonSelector(p);
 
       if (admin) {
         const weather=node(p,'details');weather.className='admin-weather';weather.open=true;
@@ -767,6 +765,7 @@ function render() {
       break;
     }
     case 'Mi grupo': {
+      seasonSelector(p);
       const summary = node(p,'div'); summary.className = 'roster-summary';
       const group = groups.find(item => item.mine);
       if (group) node(summary,'b',group.name + ' · ' + people.length + (people.length === 1 ? ' deportista' : ' deportistas'));
@@ -804,6 +803,7 @@ function render() {
       break;
     }
     case 'Grupos': {
+      seasonSelector(p);
       const sorted = [...groups].sort((a,b) => a.name.localeCompare(b.name,'es',{numeric:true}));
       if (!sorted.length) node(p,'p','No hay grupos en esta temporada.');
       for (const group of sorted) {
@@ -854,6 +854,7 @@ function render() {
     case 'Niveles':
     case 'Observaciones':
     case 'Cambio de grupo':
+      if (page !== 'Cambio de grupo') seasonSelector(p);
       if (page === 'Niveles') button(p,'INFO de Niveles',() => go('INFO de Niveles'),true);
       records(people,(card,x) => {
         node(card,'h3',x.name);
@@ -910,32 +911,14 @@ function render() {
       break;
     case 'Fotos': {
       const photoDay = day;
-      if (family && days.length) {
-        const schedule = node(p,'section'); schedule.className = 'family-outings';
-        node(schedule,'h2','Temporada · ' + days.length + (days.length === 1 ? ' subida' : ' subidas'));
-        node(schedule,'p','Fechas programadas de la temporada');
-        const grid = node(schedule,'div'); grid.className = 'family-outings-grid'; grid.setAttribute('role','list');
-        const nextDay = days.find(outing => outing.date > today)?.id;
-        const month = value => new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'short'}).format(new Date(value + 'T12:00:00')).replace('.','').toUpperCase();
-        days.slice(0,5).forEach((outing,index) => {
-          const state = outing.date === today ? 'today' : outing.date < today ? 'done' : outing.id === nextDay ? 'next' : 'pending';
-          const status = state === 'today' ? 'HOY' : state === 'done' ? '✓ Realizada' : state === 'next' ? 'Próxima' : 'Pendiente';
-          const item = button(grid,'',() => {day=outing.id;render();history.replaceState(navigationState(),'');});
-          item.className = 'family-outing'; item.dataset.state = state; item.setAttribute('role','listitem');
-          item.setAttribute('aria-label',`Subida ${index+1}, ${month(outing.date)}, ${status}`);
-          if (outing.id === photoDay) item.setAttribute('aria-current','true');
-          node(item,'strong',String(index+1)); node(item,'time',month(outing.date)).dateTime=outing.date; node(item,'small',status);
-        });
-        const help=node(schedule,'p','Toca una subida para ver sus fotos'); help.className='family-outings-note';
+      if (days.length) {
+        seasonSelector(p);
         const selected=days.find(outing => outing.id === photoDay);
         if(selected){const title=node(p,'h2','Subida ' + (days.indexOf(selected)+1) + ' · ' + new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long'}).format(new Date(selected.date+'T12:00:00')));title.className='family-selected-outing';}
       }
       if (!admin && !family) {
         const assignedGroup = groups.find(group => group.mine);
         if (assignedGroup && photoDay && !seasonClosed) {
-          const choice = field(p,'Subida','',days.map((outing,index) => [outing.id,'Subida ' + (index + 1) + ' · ' + outing.date]));
-          choice.value = photoDay;
-          choice.onchange = () => {dayField.value = choice.value; dayField.onchange();};
           monitorPhotoForm(p,assignedGroup,photoDay,people,view.consents || []);
         }
         else node(p,'p','Selecciona una jornada activa de tu grupo.');
