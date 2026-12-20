@@ -437,12 +437,12 @@ function isProfilePreview() {
 }
 function previewProfileView(view) {
   const season='2026-27', group='ejemplo-03', day='ejemplo-1', person='ejemplo-lucia';
-  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const previewDates=['2027-01-10','2027-01-17','2027-01-24','2027-01-31','2027-02-07'];
   const family=view.actor.role==='Familias';
-  return {...view,seasons:[{id:season,closed:false}],days:[{id:day,season,date}],
+  return {...view,seasons:[{id:season,closed:false}],days:previewDates.map((date,index)=>({id:'ejemplo-'+(index+1),season,date})),
     groups:[{id:group,name:'Grupo 03',season,mine:!family,monitor:view.actor.email,monitorName:'Monitor de ejemplo',levels:['A2']}],
     people:[{id:person,name:'Lucía Ejemplo',age:9,group,season,level:'A2',familyDetails:{services:[['Clases de esquí',250]],paid:250,reviewed:true}}],
-    attendance:[{person,day,value:'P'}],notes:[{person,day,value:'Buen control de velocidad en pistas verdes.'}],
+    attendance:[],notes:[],
     notices:[],moves:[],photos:[],consents:[]};
 }
 function render() {
@@ -644,7 +644,8 @@ function render() {
       const state = result === 'P' ? 'asistió' : result === 'F' ? 'faltó' : outing ? 'sin marcar' : 'sin programar';
       box.title = [outing?.date,state].filter(Boolean).join(' · ');
       box.setAttribute('aria-label','Subida ' + (index + 1) + ': ' + box.title);
-      node(box,'small','Subida ' + (index + 1));
+      const outingLabel=outing ? new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'short'}).format(new Date(outing.date+'T12:00:00')).replace('.','').toUpperCase() : 'Subida ' + (index + 1);
+      node(box,'small',outingLabel);
       node(box,'strong',symbol).setAttribute('aria-hidden','true');
     }
     demoFamilyProfile(card,x);
