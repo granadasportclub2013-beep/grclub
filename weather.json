@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-20",
   "targetLabel": "Domingo, 20 de diciembre",
-  "updatedAt": "2026-12-20T17:43:00+01:00",
-  "updatedLabel": "17:43",
+  "updatedAt": "2026-12-20T21:33:00+01:00",
+  "updatedLabel": "21:33",
   "score": 2.8,
   "headline": "Jornada complicada",
   "slots": [
@@ -33,7 +33,7 @@
       "label": "Difícil",
       "score": 3.5,
       "gust": 39,
-      "wind": 20
+      "wind": 19
     }
   ],
   "metrics": {
@@ -44,7 +44,7 @@
     "closureRisk": "significativo",
     "closurePercent": 63,
     "closureHours": 1,
-    "snowTotal": 0.9,
+    "snowTotal": 0.8,
     "tempMin": -7,
     "tempMax": -5,
     "visibilityMin": 60,
@@ -52,7 +52,7 @@
   },
   "decision": "Hay riesgo operativo, pero el consenso aún no justifica cancelar; revisar la siguiente actualización.",
   "warning": "Riesgo significativo de limitación o cierre de remontes expuestos: el 63% de los modelos independientes supera 50 km/h en algún momento, durante 1 h con consenso mayoritario. Racha más probable 54 km/h; racha alta posible 64 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 60 m.",
-  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 54 km/h, 0.9 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 99%. La previsión se mantiene bastante estable.",
+  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 54 km/h, 0.8 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 99%. La previsión se mantiene bastante estable.",
   "consensus": {
     "used": 10,
     "received": 13,
@@ -100,8 +100,8 @@
       {
         "name": "Environment Canada GEM",
         "type": "model",
-        "gust": 26,
-        "wind": 8,
+        "gust": 24,
+        "wind": 9,
         "snow": 1.8,
         "score": 9.5,
         "assessment": "Favorable",
@@ -146,7 +146,7 @@
         "type": "model",
         "gust": 57,
         "wind": 13,
-        "snow": 0.4,
+        "snow": 0.3,
         "score": 2.5,
         "assessment": "Difícil",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-20&end_date=2026-12-20&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=metno_seamless",
