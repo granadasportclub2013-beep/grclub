@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-20",
   "targetLabel": "Domingo, 20 de diciembre",
-  "updatedAt": "2026-12-20T13:30:00+01:00",
-  "updatedLabel": "13:30",
+  "updatedAt": "2026-12-20T17:43:00+01:00",
+  "updatedLabel": "17:43",
   "score": 2.8,
   "headline": "Jornada complicada",
   "slots": [
@@ -18,41 +18,41 @@
       "time": "08:00–10:00",
       "label": "Difícil",
       "score": 2.5,
-      "gust": 53,
-      "wind": 23
+      "gust": 54,
+      "wind": 22
     },
     {
       "time": "10:00–13:00",
       "label": "Difícil",
       "score": 3.5,
-      "gust": 48,
-      "wind": 22
+      "gust": 44,
+      "wind": 21
     },
     {
       "time": "13:00–16:00",
       "label": "Difícil",
       "score": 3.5,
-      "gust": 38,
+      "gust": 39,
       "wind": 20
     }
   ],
   "metrics": {
-    "gustMax": 53,
-    "gustPrudent": 65,
-    "gustHigh": 89,
-    "windMax": 23,
-    "closureRisk": "alto",
+    "gustMax": 54,
+    "gustPrudent": 64,
+    "gustHigh": 87,
+    "windMax": 22,
+    "closureRisk": "significativo",
     "closurePercent": 63,
-    "closureHours": 3,
+    "closureHours": 1,
     "snowTotal": 0.9,
     "tempMin": -7,
     "tempMax": -5,
     "visibilityMin": 60,
-    "precipitationMax": 100
+    "precipitationMax": 99
   },
-  "decision": "Riesgo alto, pero no equivale a cierre confirmado: esperar al parte oficial más próximo antes de anular.",
-  "warning": "Riesgo alto de limitación o cierre de remontes expuestos: el 63% de los modelos independientes supera 50 km/h en algún momento, durante 3 h con consenso mayoritario. Racha más probable 53 km/h; racha alta posible 65 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 60 m.",
-  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 53 km/h, 0.9 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 100%. La previsión se mantiene bastante estable.",
+  "decision": "Hay riesgo operativo, pero el consenso aún no justifica cancelar; revisar la siguiente actualización.",
+  "warning": "Riesgo significativo de limitación o cierre de remontes expuestos: el 63% de los modelos independientes supera 50 km/h en algún momento, durante 1 h con consenso mayoritario. Racha más probable 54 km/h; racha alta posible 64 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 60 m.",
+  "summary": "Jornada complicada entre 08:00 y 16:00 por rachas operativas de 54 km/h, 0.9 cm de nieve entre 08:00 y 16:00, probabilidad de precipitación de hasta el 99%. La previsión se mantiene bastante estable.",
   "consensus": {
     "used": 10,
     "received": 13,
@@ -122,9 +122,9 @@
       {
         "name": "UK Met Office",
         "type": "model",
-        "gust": 49,
-        "wind": 19,
-        "snow": 1.4,
+        "gust": 41,
+        "wind": 17,
+        "snow": 1.1,
         "score": 3.5,
         "assessment": "Difícil",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-20&end_date=2026-12-20&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
@@ -135,7 +135,7 @@
         "type": "model",
         "gust": 51,
         "wind": 18,
-        "snow": 3.4,
+        "snow": 2.7,
         "score": 4,
         "assessment": "Desfavorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-20&end_date=2026-12-20&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
@@ -144,8 +144,8 @@
       {
         "name": "MET Norway",
         "type": "model",
-        "gust": 55,
-        "wind": 14,
+        "gust": 57,
+        "wind": 13,
         "snow": 0.4,
         "score": 2.5,
         "assessment": "Difícil",
@@ -166,9 +166,9 @@
       {
         "name": "ECMWF IFS",
         "type": "model",
-        "gust": 86,
-        "wind": 23,
-        "snow": 0.5,
+        "gust": 84,
+        "wind": 22,
+        "snow": 0.4,
         "score": 1.5,
         "assessment": "Muy difícil",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-20&end_date=2026-12-20&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_ifs025",
