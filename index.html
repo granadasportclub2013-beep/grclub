@@ -593,7 +593,11 @@ function render() {
     seasonField.value = season || '';
     seasonField.onchange = () => {season=seasonField.value;day=undefined;render();history.replaceState(navigationState(),'');};
   }
-  const days = view.days.filter(x => x.season === season).sort((a,b) => a.date.localeCompare(b.date));
+  const storedDays = view.days.filter(x => x.season === season).sort((a,b) => a.date.localeCompare(b.date));
+  const plannedDates = ['2027-01-10','2027-01-17','2027-01-24','2027-01-31','2027-02-07'];
+  const days = storedDays.length ? storedDays : plannedDates.map((date,index) => ({
+    id:String(season || '2026-27') + '-subida-' + (index + 1), season, date, planned:true
+  }));
   if (!days.some(x => x.id === day)) day =
     (days.find(x => x.date===today) || days.find(x => x.date>today) || days.at(-1))?.id;
   const groups = view.groups.filter(x => x.season === season);
