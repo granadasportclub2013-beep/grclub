@@ -21,22 +21,14 @@ const MODELS = [
   ['Open-Meteo Best Match', 'best_match']
 ];
 
-const MODEL_URLS = {
-  'ECMWF IFS': 'https://www.ecmwf.int/en/forecasts',
-  'ECMWF AIFS': 'https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data',
-  'NOAA GFS': 'https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast',
-  'DWD ICON': 'https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html',
-  'Météo-France': 'https://meteofrance.com/',
-  'UK Met Office': 'https://www.metoffice.gov.uk/weather/specialist-forecasts/model-output',
-  'Environment Canada GEM': 'https://weather.gc.ca/model_forecast/index_e.html',
-  'JMA': 'https://www.jma.go.jp/jma/en/Activities/nwp.html',
-  'CMA GRAPES': 'https://www.cma.gov.cn/en/',
-  'MET Norway': 'https://www.met.no/en',
-  'DMI': 'https://www.dmi.dk/',
-  'KNMI': 'https://www.knmi.nl/home',
-  'MeteoSwiss': 'https://www.meteoswiss.admin.ch/',
-  'ItaliaMeteo ICON-2I': 'https://www.agenziaitaliameteo.it/',
-  'Open-Meteo Best Match': 'https://open-meteo.com/en/docs'
+const MODEL_POINT_URL = (model, date) => {
+  const params = new URLSearchParams({
+    latitude: String(LOCATION.latitude), longitude: String(LOCATION.longitude),
+    elevation: '2600', timezone: 'Europe/Madrid', start_date: date, end_date: date,
+    hourly: 'temperature_2m,snowfall,precipitation_probability,wind_speed_10m,wind_gusts_10m,visibility',
+    wind_speed_unit: 'kmh', models: model
+  });
+  return `https://open-meteo.com/en/docs#${params}`;
 };
 const MODEL_ROLE = {
   'ECMWF IFS': 'primary', 'DWD ICON': 'primary',
@@ -285,7 +277,7 @@ const modelDetails = models.map(model => {
     visibility: min(model.rows.map(row => row.visibility)),
     precipitation: max(model.rows.map(row => row.precipitationProbability))
   }) : null;
-  return { name: model.name, type: 'model', gust, wind, snow, score: round(modelScore, 1), assessment: hasOperationalWind ? labelFor(modelScore) : 'Datos parciales', url: MODEL_URLS[model.name] };
+  return { name: model.name, type: 'model', gust, wind, snow, score: round(modelScore, 1), assessment: hasOperationalWind ? labelFor(modelScore) : 'Datos parciales', url: MODEL_POINT_URL(model.model, targetDate) };
 }).sort((a, b) => (a.gust ?? 999) - (b.gust ?? 999));
 const closureRisk = (closureSupport >= .75 && closureHours >= 3) || severeSupport >= .6 || sustainedClosureSupport >= .6
   ? 'muy alto'
@@ -345,7 +337,7 @@ const report = {
     priority: [{
       name: 'AEMET · HARMONIE-AROME', type: 'priority', assessment: 'Referencia prioritaria',
       summary: 'Modelo de alta resolución de AEMET para la Península (2,5 km y hasta 48 horas). Se consulta especialmente para viento, racha máxima, precipitación y efectos locales del relieve.',
-      url: 'https://www.aemet.es/es/eltiempo/prediccion/modelosnumericos/harmonie_arome'
+      url: 'https://www.aemet.es/es/eltiempo/prediccion/montana?p=nev1&w=3'
     }],
     models: modelDetails.map(item => ({ ...item, role: MODEL_ROLE[item.name] || 'support' })),
     hierarchy: ['AEMET montaña y HARMONIE-AROME', 'ECMWF e ICON', 'GFS y GEM como contraste', 'Resto de modelos como apoyo', 'Cetursa para el estado operativo'],
