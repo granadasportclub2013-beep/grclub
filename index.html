@@ -15,6 +15,7 @@ header{min-height:62px;background:#050505}.brand{display:flex;align-items:center
 .profile-hero::after{display:none}.profile-hero{padding-right:104px}.profile-hero>img{position:absolute;right:17px;top:50%;transform:translateY(-50%);width:71px;height:71px;object-fit:contain;max-width:none;background:#000;border-radius:8px}.profile-hero h3{font-size:clamp(17px,4.3vw,26px);line-height:1.24}
 #tabs button{font-size:clamp(14px,3.8vw,18px);font-weight:650}label strong{display:block;color:#084951;margin:4px 0 7px;font-size:14px}
 .family-attendance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0;margin:13px 0;list-style:none}.family-attendance li{text-align:center;border:1px solid #d5e0df;background:#f4f7f7;border-radius:7px;padding:5px 1px}.family-attendance small{display:block;color:#375d62;font-size:clamp(9px,2.7vw,12px);white-space:nowrap}.family-attendance strong{display:block;margin-top:3px;font-size:19px}.family-attendance [data-mark=P]{background:#e5f4e9;color:#135b31}.family-attendance [data-mark=F]{background:#fce8e7;color:#9e1d17}
+.family-outings{margin:4px 0 11px;padding:11px 9px;border-radius:15px;background:#fff;box-shadow:0 3px 12px #18202a0d}.family-outings h2{margin:0 0 2px!important;font-size:clamp(18px,5vw,23px)!important;letter-spacing:-.02em}.family-outings>p{margin:0 0 8px;color:#59616b;font-size:13px}.family-outings-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.family-outing{min-width:0;min-height:84px;padding:7px 2px;border:1px solid #dfe3e7;border-radius:9px;background:#f1f3f5;color:#191c20;text-align:center;line-height:1.08}.family-outing strong,.family-outing time,.family-outing small{display:block}.family-outing strong{font-size:21px}.family-outing time{margin-top:5px;font-size:clamp(11px,3vw,14px);font-weight:900;text-transform:uppercase}.family-outing small{margin-top:6px;color:#697078;font-size:clamp(9px,2.45vw,11px);font-weight:850;overflow-wrap:anywhere}.family-outing[data-state=done]{background:#e6f4ea;border-color:#acd4b8}.family-outing[data-state=done] small{color:#08783d}.family-outing[data-state=today]{border:3px solid #d3152d;background:#fff2f3;color:#b5001a}.family-outing[data-state=today] small{color:#fff;background:#d3152d;border-radius:5px;padding:3px 1px}.family-outing[data-state=next]{background:#fff;border-color:#25282c}.family-outing[aria-current=true]{box-shadow:0 0 0 2px #151515;transform:translateY(-1px)}.family-outings-note{margin:8px 0 0!important;text-align:center;font-size:12px!important;font-style:italic}.family-selected-outing{margin:8px 0 3px!important;font-size:clamp(20px,5.5vw,26px)!important}.family-selected-outing:before{content:'';display:inline-block;width:5px;height:1.05em;margin-right:8px;border-radius:6px;background:#d3152d;vertical-align:-.15em}@media(max-width:365px){.family-outings{padding-inline:6px}.family-outings-grid{gap:3px}.family-outing{padding-inline:1px}.family-outing strong{font-size:18px}.family-outing time{font-size:10px}.family-outing small{font-size:8px}}
 .levels-guide{overflow:auto;margin-top:12px;border:1px solid #cddcda;border-radius:10px;background:white}.levels-guide table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.9vw,16px)}.levels-guide :is(td,th){padding:9px 5px;text-align:left;border-bottom:1px solid #dbe5e4}.levels-guide thead{background:#084951;color:white}.levels-guide tbody th{width:1%;white-space:nowrap}.levels-guide .green{background:#def1bc}.levels-guide .blue{background:#d6f1fb}.levels-guide .red{background:#f9d6d3}.levels-guide .black{background:#1b2223;color:white}
 @media(max-width:420px){header small{max-width:95px}.profile-hero{padding-right:84px}.profile-hero>img{right:12px;width:59px;height:59px}}
 #content>article>.family-attendance li strong{display:none!important}.family-attendance li b{font-size:12px;line-height:1}.family-attendance li[data-mark=P]{background:#08783d!important;color:#fff!important;border-color:#056232}.family-attendance li[data-mark=F]{background:#c71926!important;color:#fff!important;border-color:#a31520}
@@ -902,6 +903,26 @@ function render() {
       break;
     case 'Fotos': {
       const photoDay = day;
+      if (family && days.length) {
+        const schedule = node(p,'section'); schedule.className = 'family-outings';
+        node(schedule,'h2','Temporada · ' + days.length + (days.length === 1 ? ' subida' : ' subidas'));
+        node(schedule,'p','Fechas programadas de la temporada');
+        const grid = node(schedule,'div'); grid.className = 'family-outings-grid'; grid.setAttribute('role','list');
+        const nextDay = days.find(outing => outing.date > today)?.id;
+        const month = value => new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'short'}).format(new Date(value + 'T12:00:00')).replace('.','').toUpperCase();
+        days.slice(0,5).forEach((outing,index) => {
+          const state = outing.date === today ? 'today' : outing.date < today ? 'done' : outing.id === nextDay ? 'next' : 'pending';
+          const status = state === 'today' ? 'HOY' : state === 'done' ? '✓ Realizada' : state === 'next' ? 'Próxima' : 'Pendiente';
+          const item = button(grid,'',() => {day=outing.id;render();history.replaceState(navigationState(),'');});
+          item.className = 'family-outing'; item.dataset.state = state; item.setAttribute('role','listitem');
+          item.setAttribute('aria-label',`Subida ${index+1}, ${month(outing.date)}, ${status}`);
+          if (outing.id === photoDay) item.setAttribute('aria-current','true');
+          node(item,'strong',String(index+1)); node(item,'time',month(outing.date)).dateTime=outing.date; node(item,'small',status);
+        });
+        const help=node(schedule,'p','Toca una subida para ver sus fotos'); help.className='family-outings-note';
+        const selected=days.find(outing => outing.id === photoDay);
+        if(selected){const title=node(p,'h2','Subida ' + (days.indexOf(selected)+1) + ' · ' + new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long'}).format(new Date(selected.date+'T12:00:00')));title.className='family-selected-outing';}
+      }
       if (!admin && !family) {
         const assignedGroup = groups.find(group => group.mine);
         if (assignedGroup && photoDay && !seasonClosed) {
