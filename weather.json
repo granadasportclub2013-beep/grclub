@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-21T13:42:00+01:00",
-  "updatedLabel": "13:42",
+  "updatedAt": "2026-12-21T17:34:00+01:00",
+  "updatedLabel": "17:34",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,7 +18,7 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 11,
+      "gust": 10,
       "wind": 7
     },
     {
@@ -32,13 +32,13 @@
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 12,
+      "gust": 14,
       "wind": 6
     }
   ],
   "metrics": {
-    "gustMax": 12,
-    "gustPrudent": 17,
+    "gustMax": 14,
+    "gustPrudent": 18,
     "gustHigh": 29,
     "windMax": 7,
     "closureRisk": "bajo",
@@ -120,7 +120,7 @@
       {
         "name": "NOAA GFS",
         "type": "model",
-        "gust": 13,
+        "gust": 16,
         "wind": 12,
         "snow": 0,
         "score": 10,
