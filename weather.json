@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-23T13:39:00+01:00",
-  "updatedLabel": "13:39",
+  "updatedAt": "2026-12-23T17:37:00+01:00",
+  "updatedLabel": "17:37",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,7 +18,7 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 8,
+      "gust": 9,
       "wind": 9
     },
     {
@@ -32,14 +32,14 @@
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 15,
+      "gust": 16,
       "wind": 7
     }
   ],
   "metrics": {
-    "gustMax": 15,
+    "gustMax": 16,
     "gustPrudent": 19,
-    "gustHigh": 30,
+    "gustHigh": 29,
     "windMax": 9,
     "closureRisk": "bajo",
     "closurePercent": 0,
@@ -74,7 +74,19 @@
     "method": "Mediana de modelos independientes para la nota; las salidas idénticas y Best Match no añaden votos. P75 se muestra como racha alta posible; P25 para visibilidad; la peor franja pesa un 60%."
   },
   "sources": {
-    "official": [],
+    "official": [
+      {
+        "name": "AEMET · Predicción de montaña",
+        "type": "official",
+        "assessment": "Aceptable",
+        "summary": "Flojo o moderado del norte y noroeste. Predominio de cielos poco nubosos, con nubes altas. No se esperan.",
+        "wind": "Flojo o moderado del norte y noroeste.",
+        "cloud": "Predominio de cielos poco nubosos, con nubes altas.",
+        "precipitation": "No se esperan.",
+        "temperature": "En ligero o moderado descenso. Heladas débiles en cotas altas, más probables al final del día.",
+        "url": "https://www.aemet.es/es/eltiempo/prediccion/montana?p=nev1&w=3"
+      }
+    ],
     "priority": [
       {
         "name": "AEMET · HARMONIE-AROME",
@@ -108,17 +120,6 @@
         "role": "support"
       },
       {
-        "name": "CMA GRAPES",
-        "type": "model",
-        "gust": 10,
-        "wind": 4,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=cma_grapes_global",
-        "role": "support"
-      },
-      {
         "name": "NOAA GFS",
         "type": "model",
         "gust": 13,
@@ -141,10 +142,21 @@
         "role": "support"
       },
       {
+        "name": "CMA GRAPES",
+        "type": "model",
+        "gust": 17,
+        "wind": 7,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=cma_grapes_global",
+        "role": "support"
+      },
+      {
         "name": "ECMWF IFS",
         "type": "model",
         "gust": 18,
-        "wind": 3,
+        "wind": 6,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -154,7 +166,7 @@
       {
         "name": "MET Norway",
         "type": "model",
-        "gust": 19,
+        "gust": 22,
         "wind": 5,
         "snow": 0,
         "score": 10,
