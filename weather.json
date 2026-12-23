@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-23T08:55:00+01:00",
-  "updatedLabel": "08:55",
+  "updatedAt": "2026-12-23T13:39:00+01:00",
+  "updatedLabel": "13:39",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,36 +18,36 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 6,
-      "wind": 5
+      "gust": 8,
+      "wind": 9
     },
     {
       "time": "10:00–13:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 11,
+      "gust": 10,
       "wind": 6
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 12,
-      "wind": 6
+      "gust": 15,
+      "wind": 7
     }
   ],
   "metrics": {
-    "gustMax": 12,
+    "gustMax": 15,
     "gustPrudent": 19,
-    "gustHigh": 27,
-    "windMax": 6,
+    "gustHigh": 30,
+    "windMax": 9,
     "closureRisk": "bajo",
     "closurePercent": 0,
     "closureHours": 0,
     "snowTotal": 0,
     "tempMin": 1,
     "tempMax": 7,
-    "visibilityMin": 23550,
+    "visibilityMin": 24965,
     "precipitationMax": 0
   },
   "decision": "El consenso no apunta actualmente a un cierre general por viento.",
@@ -97,6 +97,17 @@
         "role": "contrast"
       },
       {
+        "name": "Météo-France",
+        "type": "model",
+        "gust": 9,
+        "wind": 4,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
+        "role": "support"
+      },
+      {
         "name": "CMA GRAPES",
         "type": "model",
         "gust": 10,
@@ -110,7 +121,7 @@
       {
         "name": "NOAA GFS",
         "type": "model",
-        "gust": 12,
+        "gust": 13,
         "wind": 11,
         "snow": 0,
         "score": 10,
@@ -121,8 +132,8 @@
       {
         "name": "UK Met Office",
         "type": "model",
-        "gust": 12,
-        "wind": 5,
+        "gust": 15,
+        "wind": 7,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -133,7 +144,7 @@
         "name": "ECMWF IFS",
         "type": "model",
         "gust": 18,
-        "wind": 4,
+        "wind": 3,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -154,8 +165,8 @@
       {
         "name": "DWD ICON",
         "type": "model",
-        "gust": 45,
-        "wind": 12,
+        "gust": 47,
+        "wind": 11,
         "snow": 0,
         "score": 7.5,
         "assessment": "Favorable",
@@ -171,17 +182,6 @@
         "score": null,
         "assessment": "Datos parciales",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_aifs025_single",
-        "role": "support"
-      },
-      {
-        "name": "Météo-France",
-        "type": "model",
-        "gust": null,
-        "wind": null,
-        "snow": 0,
-        "score": null,
-        "assessment": "Datos parciales",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
         "role": "support"
       },
       {
