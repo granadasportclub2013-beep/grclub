@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-24T13:39:00+01:00",
-  "updatedLabel": "13:39",
+  "updatedAt": "2026-12-24T17:35:00+01:00",
+  "updatedLabel": "17:35",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,14 +18,14 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 12,
+      "gust": 11,
       "wind": 7
     },
     {
       "time": "10:00–13:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 14,
+      "gust": 13,
       "wind": 8
     },
     {
@@ -33,14 +33,14 @@
       "label": "Favorable",
       "score": 10,
       "gust": 14,
-      "wind": 10
+      "wind": 9
     }
   ],
   "metrics": {
     "gustMax": 14,
-    "gustPrudent": 24,
-    "gustHigh": 42,
-    "windMax": 10,
+    "gustPrudent": 22,
+    "gustHigh": 37,
+    "windMax": 9,
     "closureRisk": "bajo",
     "closurePercent": 0,
     "closureHours": 0,
@@ -109,26 +109,26 @@
         "role": "contrast"
       },
       {
-        "name": "NOAA GFS",
+        "name": "Météo-France",
         "type": "model",
         "gust": 12,
+        "wind": 6,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
+        "role": "support"
+      },
+      {
+        "name": "NOAA GFS",
+        "type": "model",
+        "gust": 13,
         "wind": 12,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gfs_seamless",
         "role": "contrast"
-      },
-      {
-        "name": "Météo-France",
-        "type": "model",
-        "gust": 12,
-        "wind": 7,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
-        "role": "support"
       },
       {
         "name": "MET Norway",
@@ -156,12 +156,23 @@
         "name": "CMA GRAPES",
         "type": "model",
         "gust": 18,
-        "wind": 10,
+        "wind": 9,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=cma_grapes_global",
         "role": "support"
+      },
+      {
+        "name": "ECMWF IFS",
+        "type": "model",
+        "gust": 37,
+        "wind": 10,
+        "snow": 0,
+        "score": 9,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_ifs025",
+        "role": "primary"
       },
       {
         "name": "DWD ICON",
@@ -172,17 +183,6 @@
         "score": 7.5,
         "assessment": "Favorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=icon_seamless",
-        "role": "primary"
-      },
-      {
-        "name": "ECMWF IFS",
-        "type": "model",
-        "gust": 43,
-        "wind": 13,
-        "snow": 0,
-        "score": 7.5,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_ifs025",
         "role": "primary"
       },
       {
