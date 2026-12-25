@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-25T08:56:00+01:00",
-  "updatedLabel": "08:56",
+  "updatedAt": "2026-12-25T13:31:00+01:00",
+  "updatedLabel": "13:31",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,29 +18,29 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 12,
-      "wind": 8
+      "gust": 11,
+      "wind": 7
     },
     {
       "time": "10:00–13:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 14,
+      "gust": 11,
       "wind": 7
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 13,
-      "wind": 8
+      "gust": 11,
+      "wind": 7
     }
   ],
   "metrics": {
-    "gustMax": 14,
-    "gustPrudent": 23,
-    "gustHigh": 30,
-    "windMax": 8,
+    "gustMax": 11,
+    "gustPrudent": 19,
+    "gustHigh": 28,
+    "windMax": 7,
     "closureRisk": "bajo",
     "closurePercent": 0,
     "closureHours": 0,
@@ -54,10 +54,10 @@
   "warning": "Sin señales meteorológicas críticas en el consenso de 08:00 a 16:00.",
   "summary": "Buenas condiciones entre 08:00 y 16:00. La previsión se mantiene bastante estable.",
   "consensus": {
-    "used": 9,
-    "received": 12,
+    "used": 10,
+    "received": 13,
     "attempted": 15,
-    "failed": 3,
+    "failed": 2,
     "duplicatesExcluded": 3,
     "names": [
       "ECMWF IFS",
@@ -66,6 +66,7 @@
       "DWD ICON",
       "Météo-France",
       "UK Met Office",
+      "Environment Canada GEM",
       "JMA",
       "CMA GRAPES",
       "MET Norway"
@@ -100,7 +101,7 @@
         "name": "NOAA GFS",
         "type": "model",
         "gust": 8,
-        "wind": 8,
+        "wind": 10,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -110,13 +111,24 @@
       {
         "name": "Météo-France",
         "type": "model",
-        "gust": 11,
+        "gust": 10,
         "wind": 5,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
         "role": "support"
+      },
+      {
+        "name": "Environment Canada GEM",
+        "type": "model",
+        "gust": 10,
+        "wind": 3,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gem_seamless",
+        "role": "contrast"
       },
       {
         "name": "UK Met Office",
@@ -132,8 +144,8 @@
       {
         "name": "CMA GRAPES",
         "type": "model",
-        "gust": 17,
-        "wind": 9,
+        "gust": 16,
+        "wind": 8,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -144,7 +156,7 @@
         "name": "MET Norway",
         "type": "model",
         "gust": 17,
-        "wind": 2,
+        "wind": 3,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -166,7 +178,7 @@
         "name": "DWD ICON",
         "type": "model",
         "gust": 32,
-        "wind": 10,
+        "wind": 11,
         "snow": 0,
         "score": 9,
         "assessment": "Favorable",
