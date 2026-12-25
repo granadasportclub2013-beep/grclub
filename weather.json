@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-24T17:35:00+01:00",
-  "updatedLabel": "17:35",
+  "updatedAt": "2026-12-25T08:56:00+01:00",
+  "updatedLabel": "08:56",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,46 +18,46 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 11,
-      "wind": 7
+      "gust": 12,
+      "wind": 8
     },
     {
       "time": "10:00–13:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 13,
-      "wind": 8
+      "gust": 14,
+      "wind": 7
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 14,
-      "wind": 9
+      "gust": 13,
+      "wind": 8
     }
   ],
   "metrics": {
     "gustMax": 14,
-    "gustPrudent": 22,
-    "gustHigh": 37,
-    "windMax": 9,
+    "gustPrudent": 23,
+    "gustHigh": 30,
+    "windMax": 8,
     "closureRisk": "bajo",
     "closurePercent": 0,
     "closureHours": 0,
     "snowTotal": 0,
     "tempMin": 1,
-    "tempMax": 7,
-    "visibilityMin": 24185,
+    "tempMax": 8,
+    "visibilityMin": 25385,
     "precipitationMax": 0
   },
   "decision": "El consenso no apunta actualmente a un cierre general por viento.",
   "warning": "Sin señales meteorológicas críticas en el consenso de 08:00 a 16:00.",
   "summary": "Buenas condiciones entre 08:00 y 16:00. La previsión se mantiene bastante estable.",
   "consensus": {
-    "used": 10,
-    "received": 13,
+    "used": 9,
+    "received": 12,
     "attempted": 15,
-    "failed": 2,
+    "failed": 3,
     "duplicatesExcluded": 3,
     "names": [
       "ECMWF IFS",
@@ -66,7 +66,6 @@
       "DWD ICON",
       "Météo-France",
       "UK Met Office",
-      "Environment Canada GEM",
       "JMA",
       "CMA GRAPES",
       "MET Norway"
@@ -98,32 +97,10 @@
     ],
     "models": [
       {
-        "name": "Environment Canada GEM",
-        "type": "model",
-        "gust": 9,
-        "wind": 4,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gem_seamless",
-        "role": "contrast"
-      },
-      {
-        "name": "Météo-France",
-        "type": "model",
-        "gust": 12,
-        "wind": 6,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
-        "role": "support"
-      },
-      {
         "name": "NOAA GFS",
         "type": "model",
-        "gust": 13,
-        "wind": 12,
+        "gust": 8,
+        "wind": 8,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -131,21 +108,21 @@
         "role": "contrast"
       },
       {
-        "name": "MET Norway",
+        "name": "Météo-France",
         "type": "model",
-        "gust": 13,
-        "wind": 2,
+        "gust": 11,
+        "wind": 5,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=metno_seamless",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
         "role": "support"
       },
       {
         "name": "UK Met Office",
         "type": "model",
-        "gust": 16,
-        "wind": 7,
+        "gust": 13,
+        "wind": 6,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -155,7 +132,7 @@
       {
         "name": "CMA GRAPES",
         "type": "model",
-        "gust": 18,
+        "gust": 17,
         "wind": 9,
         "snow": 0,
         "score": 10,
@@ -164,10 +141,21 @@
         "role": "support"
       },
       {
+        "name": "MET Norway",
+        "type": "model",
+        "gust": 17,
+        "wind": 2,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=metno_seamless",
+        "role": "support"
+      },
+      {
         "name": "ECMWF IFS",
         "type": "model",
-        "gust": 37,
-        "wind": 10,
+        "gust": 31,
+        "wind": 7,
         "snow": 0,
         "score": 9,
         "assessment": "Favorable",
@@ -177,10 +165,10 @@
       {
         "name": "DWD ICON",
         "type": "model",
-        "gust": 42,
-        "wind": 11,
+        "gust": 32,
+        "wind": 10,
         "snow": 0,
-        "score": 7.5,
+        "score": 9,
         "assessment": "Favorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=icon_seamless",
         "role": "primary"
@@ -189,7 +177,7 @@
         "name": "ECMWF AIFS",
         "type": "model",
         "gust": null,
-        "wind": 5,
+        "wind": 4,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
