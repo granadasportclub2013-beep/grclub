@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-25T13:31:00+01:00",
-  "updatedLabel": "13:31",
+  "updatedAt": "2026-12-25T17:31:00+01:00",
+  "updatedLabel": "17:31",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,36 +18,36 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 11,
-      "wind": 7
+      "gust": 12,
+      "wind": 8
     },
     {
       "time": "10:00–13:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 11,
+      "gust": 12,
       "wind": 7
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 11,
+      "gust": 12,
       "wind": 7
     }
   ],
   "metrics": {
-    "gustMax": 11,
+    "gustMax": 12,
     "gustPrudent": 19,
-    "gustHigh": 28,
-    "windMax": 7,
+    "gustHigh": 27,
+    "windMax": 8,
     "closureRisk": "bajo",
     "closurePercent": 0,
     "closureHours": 0,
     "snowTotal": 0,
     "tempMin": 1,
     "tempMax": 8,
-    "visibilityMin": 25385,
+    "visibilityMin": 25340,
     "precipitationMax": 0
   },
   "decision": "El consenso no apunta actualmente a un cierre general por viento.",
@@ -78,12 +78,12 @@
       {
         "name": "AEMET · Predicción de montaña",
         "type": "official",
-        "assessment": "Difícil",
-        "summary": "Generalmente flojo o moderado de componente norte, aunque podría soplar fuerte de componente oeste en cotas altas y zonas expuestas durante algunos periodos. Predominio de cielos poco nubosos, con tendencia aumentar la nubosidad alta a lo largo del día. No se esperan.",
-        "wind": "Generalmente flojo o moderado de componente norte, aunque podría soplar fuerte de componente oeste en cotas altas y zonas expuestas durante algunos periodos.",
-        "cloud": "Predominio de cielos poco nubosos, con tendencia aumentar la nubosidad alta a lo largo del día.",
+        "assessment": "Aceptable",
+        "summary": "Flojo de componente norte, aumentando a moderado en cotas altas. Poco nuboso con nubes altas. No se esperan.",
+        "wind": "Flojo de componente norte, aumentando a moderado en cotas altas.",
+        "cloud": "Poco nuboso con nubes altas.",
         "precipitation": "No se esperan.",
-        "temperature": "En ligero o moderado descenso, o incluso notable de las mínimas, las cuales se podrán producir al final del día. Heladas débiles o localmente moderadas en cotas altas, más probables al final del día.",
+        "temperature": "Sin cambios o en ligero descenso. Las mínimas se podrían producir al final del día. Heladas débiles en cotas altas.",
         "url": "https://www.aemet.es/es/eltiempo/prediccion/montana?p=nev1&w=3"
       }
     ],
@@ -97,17 +97,6 @@
       }
     ],
     "models": [
-      {
-        "name": "NOAA GFS",
-        "type": "model",
-        "gust": 8,
-        "wind": 10,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gfs_seamless",
-        "role": "contrast"
-      },
       {
         "name": "Météo-France",
         "type": "model",
@@ -131,10 +120,21 @@
         "role": "contrast"
       },
       {
+        "name": "NOAA GFS",
+        "type": "model",
+        "gust": 11,
+        "wind": 10,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gfs_seamless",
+        "role": "contrast"
+      },
+      {
         "name": "UK Met Office",
         "type": "model",
         "gust": 13,
-        "wind": 6,
+        "wind": 7,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -144,7 +144,7 @@
       {
         "name": "CMA GRAPES",
         "type": "model",
-        "gust": 16,
+        "gust": 15,
         "wind": 8,
         "snow": 0,
         "score": 10,
@@ -166,7 +166,7 @@
       {
         "name": "ECMWF IFS",
         "type": "model",
-        "gust": 31,
+        "gust": 32,
         "wind": 7,
         "snow": 0,
         "score": 9,
@@ -177,7 +177,7 @@
       {
         "name": "DWD ICON",
         "type": "model",
-        "gust": 32,
+        "gust": 34,
         "wind": 11,
         "snow": 0,
         "score": 9,
