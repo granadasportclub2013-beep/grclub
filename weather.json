@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-26T08:43:00+01:00",
-  "updatedLabel": "08:43",
+  "updatedAt": "2026-12-26T13:29:00+01:00",
+  "updatedLabel": "13:29",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,7 +18,7 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 10,
+      "gust": 9,
       "wind": 6
     },
     {
@@ -38,7 +38,7 @@
   ],
   "metrics": {
     "gustMax": 14,
-    "gustPrudent": 20,
+    "gustPrudent": 19,
     "gustHigh": 29,
     "windMax": 7,
     "closureRisk": "bajo",
@@ -47,7 +47,7 @@
     "snowTotal": 0,
     "tempMin": 1,
     "tempMax": 8,
-    "visibilityMin": 24245,
+    "visibilityMin": 24020,
     "precipitationMax": 0
   },
   "decision": "El consenso no apunta actualmente a un cierre general por viento.",
@@ -109,6 +109,17 @@
         "role": "contrast"
       },
       {
+        "name": "Météo-France",
+        "type": "model",
+        "gust": 11,
+        "wind": 6,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
+        "role": "support"
+      },
+      {
         "name": "NOAA GFS",
         "type": "model",
         "gust": 12,
@@ -120,14 +131,14 @@
         "role": "contrast"
       },
       {
-        "name": "Météo-France",
+        "name": "UK Met Office",
         "type": "model",
-        "gust": 12,
+        "gust": 15,
         "wind": 6,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
         "role": "support"
       },
       {
@@ -142,21 +153,10 @@
         "role": "support"
       },
       {
-        "name": "UK Met Office",
-        "type": "model",
-        "gust": 17,
-        "wind": 8,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
-        "role": "support"
-      },
-      {
         "name": "MET Norway",
         "type": "model",
-        "gust": 17,
-        "wind": 3,
+        "gust": 16,
+        "wind": 4,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -177,8 +177,8 @@
       {
         "name": "DWD ICON",
         "type": "model",
-        "gust": 30,
-        "wind": 12,
+        "gust": 33,
+        "wind": 11,
         "snow": 0,
         "score": 9,
         "assessment": "Favorable",
@@ -189,7 +189,7 @@
         "name": "ECMWF AIFS",
         "type": "model",
         "gust": null,
-        "wind": 4,
+        "wind": 3,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
@@ -200,7 +200,7 @@
         "name": "JMA",
         "type": "model",
         "gust": null,
-        "wind": 13,
+        "wind": 12,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
