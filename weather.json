@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-26T13:29:00+01:00",
-  "updatedLabel": "13:29",
+  "updatedAt": "2026-12-26T17:24:00+01:00",
+  "updatedLabel": "17:24",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,36 +18,36 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 9,
+      "gust": 11,
       "wind": 6
     },
     {
       "time": "10:00–13:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 12,
-      "wind": 7
+      "gust": 13,
+      "wind": 6
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
       "gust": 14,
-      "wind": 7
+      "wind": 8
     }
   ],
   "metrics": {
     "gustMax": 14,
-    "gustPrudent": 19,
-    "gustHigh": 29,
-    "windMax": 7,
+    "gustPrudent": 21,
+    "gustHigh": 31,
+    "windMax": 8,
     "closureRisk": "bajo",
     "closurePercent": 0,
     "closureHours": 0,
     "snowTotal": 0,
     "tempMin": 1,
     "tempMax": 8,
-    "visibilityMin": 24020,
+    "visibilityMin": 24010,
     "precipitationMax": 0
   },
   "decision": "El consenso no apunta actualmente a un cierre general por viento.",
@@ -55,10 +55,10 @@
   "summary": "Buenas condiciones entre 08:00 y 16:00. La previsión se mantiene bastante estable.",
   "consensus": {
     "used": 10,
-    "received": 13,
+    "received": 11,
     "attempted": 15,
-    "failed": 2,
-    "duplicatesExcluded": 3,
+    "failed": 4,
+    "duplicatesExcluded": 1,
     "names": [
       "ECMWF IFS",
       "ECMWF AIFS",
@@ -79,11 +79,11 @@
         "name": "AEMET · Predicción de montaña",
         "type": "official",
         "assessment": "Aceptable",
-        "summary": "Flojo de componente norte, aumentando a moderado en cotas altas. Poco nuboso con nubes altas. No se esperan.",
+        "summary": "Flojo de componente norte, aumentando a moderado en cotas altas. Poco nuboso o despejado con intervalos de nubes altas. No se esperan.",
         "wind": "Flojo de componente norte, aumentando a moderado en cotas altas.",
-        "cloud": "Poco nuboso con nubes altas.",
+        "cloud": "Poco nuboso o despejado con intervalos de nubes altas.",
         "precipitation": "No se esperan.",
-        "temperature": "Sin cambios o en ligero descenso. Las mínimas se podrían producir al final del día. Heladas débiles en cotas altas.",
+        "temperature": "Sin cambios o en ligero descenso. Las mínimas se podrían producir al final del día. Heladas débiles o localmente moderadas en las cotas más altas.",
         "url": "https://www.aemet.es/es/eltiempo/prediccion/montana?p=nev1&w=3"
       }
     ],
@@ -112,7 +112,7 @@
         "name": "Météo-France",
         "type": "model",
         "gust": 11,
-        "wind": 6,
+        "wind": 5,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -131,21 +131,10 @@
         "role": "contrast"
       },
       {
-        "name": "UK Met Office",
-        "type": "model",
-        "gust": 15,
-        "wind": 6,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
-        "role": "support"
-      },
-      {
         "name": "CMA GRAPES",
         "type": "model",
-        "gust": 15,
-        "wind": 8,
+        "gust": 12,
+        "wind": 6,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -164,10 +153,21 @@
         "role": "support"
       },
       {
+        "name": "UK Met Office",
+        "type": "model",
+        "gust": 18,
+        "wind": 8,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
+        "role": "support"
+      },
+      {
         "name": "ECMWF IFS",
         "type": "model",
-        "gust": 30,
-        "wind": 7,
+        "gust": 31,
+        "wind": 8,
         "snow": 0,
         "score": 9,
         "assessment": "Favorable",
@@ -177,7 +177,7 @@
       {
         "name": "DWD ICON",
         "type": "model",
-        "gust": 33,
+        "gust": 32,
         "wind": 11,
         "snow": 0,
         "score": 9,
@@ -200,7 +200,7 @@
         "name": "JMA",
         "type": "model",
         "gust": null,
-        "wind": 12,
+        "wind": 13,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
