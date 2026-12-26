@@ -703,21 +703,25 @@ function render() {
       if (admin) {
         const weather=node(p,'details');weather.className='admin-weather';weather.open=false;
         const summary=node(weather,'summary');
-        const score=node(summary,'span');score.className='admin-weather-score';const scoreValue=node(score,'strong','3,5');
-        const weatherTitle=node(summary,'span');weatherTitle.className='admin-weather-title';node(weatherTitle,'em','ANÁLISIS METEOROLÓGICO');const headline=node(weatherTitle,'b','Jornada complicada');const weatherDate=node(weatherTitle,'small');const targetDate=node(weatherDate,'span','Domingo 20');const updatedDate=node(weatherDate,'span','Actualizado a las 15:00 h');
+        const score=node(summary,'span');score.className='admin-weather-score';const scoreValue=node(score,'strong','—');
+        const weatherTitle=node(summary,'span');weatherTitle.className='admin-weather-title';node(weatherTitle,'em','ANÁLISIS METEOROLÓGICO');const headline=node(weatherTitle,'b','Cargando previsión…');const weatherDate=node(weatherTitle,'small');const targetDate=node(weatherDate,'span','');const updatedDate=node(weatherDate,'span','');
         const chevron=node(summary,'span','⌄');chevron.className='admin-weather-chevron';chevron.setAttribute('aria-hidden','true');
         const toggleLabel=node(weatherTitle,'span','Ver previsión');toggleLabel.className='admin-weather-toggle-label';
         weather.addEventListener('toggle',()=>{toggleLabel.textContent=weather.open?'Ocultar previsión':'Ver previsión';});
-        const body=node(weather,'div');body.className='admin-weather-body';
+        const status=node(weather,'p','Cargando previsión…');
+        status.className='admin-weather-body';status.setAttribute('role','status');
+        const body=node(weather,'div');body.className='admin-weather-body';body.hidden=true;
+        score.style.visibility='hidden';
+        updatedDate.style.fontWeight='800';
         const sectionTitle=node(body,'h3','Evolución meteorológica por horas');sectionTitle.className='admin-weather-section-title';
         const sectionHelp=node(body,'p','De 08:00 a 16:00 · franja 2.500–2.700 m →');sectionHelp.className='admin-weather-section-help';
         const timelineWrap=node(body,'div');timelineWrap.className='admin-weather-timeline-wrap';timelineWrap.setAttribute('role','region');timelineWrap.setAttribute('aria-label','Evolución del tiempo por horas');
         const timeline=node(timelineWrap,'div');timeline.className='admin-weather-timeline';
         const slotRefs=[];
-        for(const [time,label,icon] of [['08:00–10:00','Difícil','!'],['10:00–13:00','Difícil','→'],['13:00–16:00','Difícil','→']]){const item=node(timeline,'div');item.className='admin-weather-time';const dot=node(item,'i',icon);dot.className='admin-weather-time-dot';const card=node(item,'div');card.className='admin-weather-time-card';const timeNode=node(card,'b',time);const labelNode=node(card,'span',label);slotRefs.push({item,timeNode,labelNode,dot});}
+        for(const [time,label,icon] of [['08:00–10:00','—','!'],['10:00–13:00','—','→'],['13:00–16:00','—','→']]){const item=node(timeline,'div');item.className='admin-weather-time';const dot=node(item,'i',icon);dot.className='admin-weather-time-dot';const card=node(item,'div');card.className='admin-weather-time-card';const timeNode=node(card,'b',time);const labelNode=node(card,'span',label);slotRefs.push({item,timeNode,labelNode,dot});}
         const metrics=node(body,'div');metrics.className='admin-weather-metrics';
         const metricRefs={};
-        for(const [key,icon,label,value] of [['wind','≋','VIENTO','63–90+ km/h'],['snow','❄','NIEVE','≈ 7 cm'],['temperature','♨','TEMPERATURA','−6 / −2 °C']]){const item=node(metrics,'div');item.className='admin-weather-metric';node(item,'i',icon);node(item,'small',label);metricRefs[key]=node(item,'b',value);}
+        for(const [key,icon,label,value] of [['wind','≋','VIENTO','—'],['snow','❄','NIEVE','—'],['temperature','♨','TEMPERATURA','—']]){const item=node(metrics,'div');item.className='admin-weather-metric';node(item,'i',icon);node(item,'small',label);metricRefs[key]=node(item,'b',value);}
         const alert=node(body,'p','⚠ El viento puede limitar la apertura de remontes.');alert.className='admin-weather-alert';
         const weatherSummary=node(body,'div');weatherSummary.className='admin-weather-summary';node(weatherSummary,'b','RESUMEN DEL ANÁLISIS METEOROLÓGICO');const summaryText=node(weatherSummary,'span','Mañana complicada por nieve, mala visibilidad y viento fuerte. La previsión mejora progresivamente durante la tarde.');
         const meta=node(body,'div');meta.className='admin-weather-meta';const consensus=node(meta,'span','Modelos consultados: cargando…');const nextRun=node(meta,'span','Análisis previstos: 08:00 · 13:00 · 17:00 · 21:00');
@@ -725,7 +729,7 @@ function render() {
         const sourcesOverlay=node(document.body,'div');sourcesOverlay.className='weather-sources-overlay';sourcesOverlay.setAttribute('aria-hidden','true');
         const sourcesSheet=node(sourcesOverlay,'section');sourcesSheet.className='weather-sources-sheet';sourcesSheet.setAttribute('role','dialog');sourcesSheet.setAttribute('aria-modal','true');sourcesSheet.setAttribute('aria-label','Fuentes y modelos meteorológicos consultados');
         const sourcesHead=node(sourcesSheet,'div');sourcesHead.className='weather-sources-head';node(sourcesHead,'h2','Fuentes consultadas');const sourcesClose=node(sourcesHead,'button','×');sourcesClose.className='weather-sources-close';sourcesClose.type='button';sourcesClose.setAttribute('aria-label','Cerrar');
-        const sourcesDate=node(sourcesSheet,'p','Domingo 20 · 08:00–16:00');sourcesDate.className='weather-sources-date';
+        const sourcesDate=node(sourcesSheet,'p','');sourcesDate.className='weather-sources-date';
         const sourcesContent=node(sourcesSheet,'div');
         const closeSources=()=>{sourcesOverlay.classList.remove('is-open');sourcesOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';sourcesButton.focus();};
         const toneFor=value=>/^favorable$/i.test(value)?'good':/aceptable|parcial/i.test(value)?'warn':'bad';
@@ -734,14 +738,29 @@ function render() {
         sourcesButton.addEventListener('click',()=>{sourcesOverlay.classList.add('is-open');sourcesOverlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sourcesClose.focus();});sourcesClose.addEventListener('click',closeSources);sourcesOverlay.addEventListener('click',event=>{if(event.target===sourcesOverlay)closeSources();});sourcesSheet.addEventListener('click',event=>event.stopPropagation());
         const note=node(body,'p','Análisis meteorológico de apoyo elaborado a partir de varias fuentes. No sustituye el parte oficial de Cetursa ni la decisión del club.');note.className='admin-weather-note';
         const fmt=n=>Number.isFinite(Number(n))?String(Math.round(Number(n)*10)/10).replace('.',','):'—';
-        const loadWeather=()=>fetch(`./weather.json?ts=${Date.now()}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('weather');return r.json();}).then(data=>{window.__grWeatherLoaded=true;
+        const loadWeather=()=>fetch(`./weather.json?ts=${Date.now()}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('weather');return r.json();}).then(data=>{
+          const generatedAt = new Date(data?.updatedAt);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(data?.targetDate || '') || !Number.isFinite(data?.score) || !data.updatedAt || !Number.isFinite(generatedAt.getTime())) throw Error('Informe incompleto');
+          const stamp = new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(generatedAt);
           const value=Math.max(0,Math.min(10,Number(data.score)||0));scoreValue.textContent=fmt(value);score.style.background=`conic-gradient(#ed1b2f 0 ${value*10}%,#dfe2e5 ${value*10}%)`;
-          headline.textContent=data.headline||'Análisis actualizado';targetDate.textContent=data.targetLabel||data.targetDate||'Próxima jornada';const updateHour=Number(String(data.updatedLabel||'0').split(':')[0]);const schedule=[8,13,17,21];const slot=[...schedule].reverse().find(hour=>hour<=updateHour);const following=slot==null?8:(schedule.find(hour=>hour>slot)??8);const hh=hour=>String(hour).padStart(2,'0')+':00';updatedDate.textContent=slot==null?`Actualizado a las ${data.updatedLabel||'—'}`:`Análisis de las ${hh(slot)}`;nextRun.textContent=`Datos actualizados: ${data.updatedLabel||'—'} · Próximo análisis: ${hh(following)}`;
+          headline.textContent=data.headline||'Análisis actualizado';targetDate.textContent=data.targetLabel||data.targetDate||'Próxima jornada';updatedDate.textContent = `Actualizado el ${stamp}`;
+          nextRun.textContent = 'Horarios programados · 08:00 · 13:00 · 17:00 · 21:00';
           const colorFor=slotScore=>Number(slotScore)<4?'#b80722':Number(slotScore)<6?'#d95a12':Number(slotScore)<7.5?'#9a7a00':'#4f8d18';
           (data.slots||[]).slice(0,3).forEach((slot,i)=>{if(!slotRefs[i])return;const color=colorFor(slot.score);slotRefs[i].item.style.setProperty('--weather-step',color);timeline.style.setProperty(`--weather-c${i+1}`,color);slotRefs[i].timeNode.textContent=slot.time||'';slotRefs[i].labelNode.textContent=slot.label||'';slotRefs[i].dot.textContent=i===0?'!':(Number(slot.score)>Number((data.slots||[])[i-1]?.score)?'↗':Number(slot.score)<Number((data.slots||[])[i-1]?.score)?'↘':'→');});
           const m=data.metrics||{};metricRefs.wind.textContent=Number.isFinite(m.gustMax)?`${fmt(m.gustMax)} km/h`:'—';metricRefs.snow.textContent=Number.isFinite(m.snowTotal)?`${fmt(m.snowTotal)} cm`:'—';metricRefs.temperature.textContent=Number.isFinite(m.tempMin)&&Number.isFinite(m.tempMax)?`${fmt(m.tempMin)} / ${fmt(m.tempMax)} °C`:'—';
           alert.textContent=`⚠ ${data.warning||'Consulta el parte oficial antes de la jornada.'}`;summaryText.textContent=data.summary||'';consensus.textContent=`Modelos independientes: ${data.consensus?.used||0}`;sourcesButton.textContent=`Ver AEMET y ${data.consensus?.used||0} modelos consultados`;renderSources(data);note.textContent=data.disclaimer||note.textContent;
-        }).catch(()=>{if(!window.__grWeatherLoaded){consensus.textContent='Informe automático no disponible';nextRun.textContent='Se conserva el último análisis';}});
+          body.hidden = false;
+          status.hidden = true;
+          score.style.visibility = '';
+        }).catch(()=>{
+          headline.textContent = 'Previsión no disponible';
+          targetDate.textContent = '';
+          updatedDate.textContent = '';
+          score.style.visibility = 'hidden';
+          body.hidden = true;
+          status.hidden = false;
+          status.textContent = 'No se ha podido cargar el informe meteorológico.';
+        });
         loadWeather();
         clearInterval(window.__grWeatherTimer);window.__grWeatherTimer=setInterval(()=>{if(!document.hidden)loadWeather();},60000);
         if(window.__grWeatherVisibilityHandler)document.removeEventListener('visibilitychange',window.__grWeatherVisibilityHandler);
