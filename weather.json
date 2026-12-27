@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2026-12-27",
   "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-27T13:29:00+01:00",
-  "updatedLabel": "13:29",
+  "updatedAt": "2026-12-27T17:24:00+01:00",
+  "updatedLabel": "17:24",
   "score": 10,
   "headline": "Buenas condiciones",
   "slots": [
@@ -18,7 +18,7 @@
       "time": "08:00–10:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 10,
+      "gust": 9,
       "wind": 6
     },
     {
@@ -26,28 +26,28 @@
       "label": "Favorable",
       "score": 10,
       "gust": 13,
-      "wind": 7
+      "wind": 8
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 10,
-      "gust": 13,
+      "gust": 14,
       "wind": 7
     }
   ],
   "metrics": {
-    "gustMax": 13,
+    "gustMax": 14,
     "gustPrudent": 22,
-    "gustHigh": 32,
-    "windMax": 7,
+    "gustHigh": 33,
+    "windMax": 8,
     "closureRisk": "bajo",
     "closurePercent": 0,
     "closureHours": 0,
     "snowTotal": 0,
     "tempMin": 1,
     "tempMax": 8,
-    "visibilityMin": 23360,
+    "visibilityMin": 23715,
     "precipitationMax": 0
   },
   "decision": "El consenso no apunta actualmente a un cierre general por viento.",
@@ -133,8 +133,8 @@
       {
         "name": "CMA GRAPES",
         "type": "model",
-        "gust": 12,
-        "wind": 6,
+        "gust": 13,
+        "wind": 7,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
@@ -164,17 +164,6 @@
         "role": "support"
       },
       {
-        "name": "ECMWF IFS",
-        "type": "model",
-        "gust": 33,
-        "wind": 7,
-        "snow": 0,
-        "score": 9,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_ifs025",
-        "role": "primary"
-      },
-      {
         "name": "DWD ICON",
         "type": "model",
         "gust": 33,
@@ -183,6 +172,17 @@
         "score": 9,
         "assessment": "Favorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=icon_seamless",
+        "role": "primary"
+      },
+      {
+        "name": "ECMWF IFS",
+        "type": "model",
+        "gust": 34,
+        "wind": 7,
+        "snow": 0,
+        "score": 9,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_ifs025",
         "role": "primary"
       },
       {
