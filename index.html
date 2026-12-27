@@ -1074,7 +1074,25 @@ function photoGalleryGrid(parent, photos, label, canDelete = false) {
             activeFile = undefined;
           }
           dialog.addEventListener('close',resetImage,{once:true});
-          async function show(target) {
+          function show(target) {
+            if (target < 0 || target >= photos.length) return;
+            const item = photos[target];
+            const previewSource = galleryPreviews.get(item.id);
+            if (!previewSource || item.kind === 'video' || item.mime === 'video/mp4') {loadOriginal(target);return;}
+            index = target;
+            ++generation;
+            resetImage();
+            previous.disabled = !index;
+            next.disabled = index === photos.length - 1;
+            position.textContent = (index + 1) + ' de ' + photos.length;
+            stage.replaceChildren();
+            photoActions?.replaceChildren();
+            const image = node(stage,'img');
+            image.alt = 'Vista previa · ' + label(item);
+            image.src = previewSource;
+            button(photoActions || stage, photoActions ? 'Ver original, descargar o compartir' : 'Ver original', () => loadOriginal(target));
+          }
+          async function loadOriginal(target) {
             if (target < 0 || target >= photos.length) return;
             index = target;
             const current = ++generation;
@@ -1210,10 +1228,29 @@ async function sendPilotFile(file, id, group, day, people) {
   return result;
 }
 const photoDrafts = new WeakMap();
+let photoQueueDatabase;
+function photoQueueStore(key, mode, action) {
+  if (!photoQueueDatabase) {
+    photoQueueDatabase = new Promise((resolve,reject) => {
+      const opening = indexedDB.open('grclub-photo-queue',1);
+      opening.onupgradeneeded = () => opening.result.createObjectStore('uploads');
+      opening.onsuccess = () => resolve(opening.result);
+      opening.onerror = () => reject(opening.error);
+    });
+    photoQueueDatabase.catch(() => {photoQueueDatabase = undefined;});
+  }
+  return photoQueueDatabase.then(db => new Promise((resolve,reject) => {
+    const transaction = db.transaction('uploads',mode);
+    const operation = action(transaction.objectStore('uploads'),key);
+    transaction.oncomplete = () => resolve(operation.result);
+    transaction.onabort = () => reject(transaction.error || Error('No se pudo guardar la cola.'));
+  }));
+}
 function monitorPhotoForm(parent, group, day, people, consents) {
   let drafts = photoDrafts.get(session);
   if (!drafts) {drafts = new Map(); photoDrafts.set(session,drafts);}
   const draftKey = JSON.stringify([group.id,day]);
+  const queueKey = JSON.stringify([session.email,group.season,group.id,day]);
   let draft = drafts.get(draftKey);
   if (!draft) {
     draft = {files:[],completed:new Set(),ids:new Map(),people:new Set()};
@@ -1266,11 +1303,27 @@ function monitorPhotoForm(parent, group, day, people, consents) {
   selectionStatus.className = 'photo-selection-count';
   fileList.className = 'photo-selection-files';
   const clear = button(panel,'Vaciar selección',() => {
+    clearPending();
+  });
+  async function clearPending() {
+    clear.disabled = true;
+    submit.disabled = true;
+    picker.disabled = true;
+    try {
+      await photoQueueStore(queueKey,'readwrite',(store,key) => store.delete(key));
+    } catch (error) {
+      status.textContent = 'No se pudo vaciar la cola. Inténtalo de nuevo.';
+      return;
+    } finally {
+      clear.disabled = false;
+      submit.disabled = !options.some(check => !check.disabled);
+      picker.disabled = false;
+    }
     picker.value = '';
     selectedFiles.length = 0;
     completedFiles.clear(); uploadIds.clear();
     refreshSelection(); status.textContent = '';
-  });
+  }
   function refreshSelection() {
     const count = selectedFiles.length - completedFiles.size;
     panel.dataset.filesSelected = String(count > 0);
@@ -1317,7 +1370,6 @@ function monitorPhotoForm(parent, group, day, people, consents) {
     const selected = options.filter(check => check.checked).map(check => check.value);
     if (!files.length) {status.textContent = 'Selecciona al menos un archivo antes de publicar.';return;}
     if (!selected.length) {status.textContent = 'Los archivos están seleccionados. Marca quién aparece antes de publicar.';return;}
-    if (!navigator.onLine) {status.textContent = 'Necesitas conexión para publicar los archivos.';return;}
     if (isProfilePreview()) {status.textContent='Demostración de solo lectura.';return;}
     if (busy) {status.textContent = 'Sincronizando. Vuelve a pulsar Publicar cuando termine.';return;}
     submit.disabled = true;
@@ -1326,17 +1378,29 @@ function monitorPhotoForm(parent, group, day, people, consents) {
     for (const picker of pickers) picker.disabled = true;
     busy = true;
     try {
+      const pending = files.flatMap((file,index) => {
+        if (completedFiles.has(index)) return [];
+        if (!uploadIds.has(index)) uploadIds.set(index,crypto.randomUUID());
+        return [{file,id:uploadIds.get(index),index}];
+      });
+      const saveQueue = () => {
+        const remaining = pending.filter(item => !completedFiles.has(item.index));
+        return photoQueueStore(queueKey,'readwrite',(store,key) => remaining.length
+          ? store.put({people:selected,files:remaining.map(({file,id}) => ({file,id}))},key)
+          : store.delete(key));
+      };
+      await saveQueue();
+      if (!navigator.onLine) throw Error('Archivos guardados en este dispositivo. Vuelve a pulsar Publicar cuando tengas cobertura.');
       const errors = [];
-      for (const [index,file] of files.entries()) {
+      for (const {file,index,id} of pending) {
         if (completedFiles.has(index)) continue;
         status.textContent = 'Publicando ' + (index + 1) + ' de ' + files.length + '…';
         try {
-          if (!uploadIds.has(index)) uploadIds.set(index,crypto.randomUUID());
-          const id = uploadIds.get(index);
           const result = pilot ? await sendPilotFile(file,id,group.id,day,selected) : await request({uploadPhoto:{id,group:group.id,day,people:selected,mime:'image/jpeg',data:await photoData(file),thumbnail:await photoData(file,320,40000)}});
           if (!result.view || (!pilot && !result.view.photos?.some(photo => photo.id === id))) throw Error('El servidor no ha confirmado el archivo.');
           local.view = result.view;
           completedFiles.add(index);
+          await saveQueue();
         } catch (error) {errors.push(file.name + ': ' + error.message);}
       }
       await saveLocal(local).catch(console.error);
@@ -1359,6 +1423,24 @@ function monitorPhotoForm(parent, group, day, people, consents) {
     }
   },true);
   panel.classList.add('photo-upload-card');
+  if (!isProfilePreview() && !draft.loaded) {
+    picker.disabled = true;
+    submit.disabled = true;
+    photoQueueStore(queueKey,'readonly',(store,key) => store.get(key)).then(saved => {
+      if (!draft.loaded && saved && !selectedFiles.length) {
+        selectedFiles.push(...saved.files.map(item => item.file));
+        saved.files.forEach((item,index) => uploadIds.set(index,item.id));
+        draft.people = new Set(saved.people);
+      }
+      draft.loaded = true;
+      for (const check of options) check.checked = !check.disabled && draft.people.has(check.value);
+      refreshSelection();
+      if (saved && selectedFiles.length) status.textContent = 'Cola recuperada. Pulsa Publicar para continuar.';
+    }).catch(() => {status.textContent = 'No se pudo recuperar la cola de este dispositivo.';}).finally(() => {
+      picker.disabled = false;
+      submit.disabled = !options.some(check => !check.disabled);
+    });
+  }
   if (!options.some(check => !check.disabled)) {
     submit.disabled = true;
     status.textContent = 'Este grupo aún no tiene autorizaciones de fotografía registradas.';
