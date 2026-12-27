@@ -948,11 +948,9 @@ function render() {
         }
         else node(p,'p','Selecciona una jornada activa de tu grupo.');
       }
-      if (admin && day && !seasonClosed) form(p,'Registrar una fotografía privada',
-        [['file','ID de archivo en Drive','text'],['group','Grupo','',groupOptions],
-          ['ids','IDs de deportistas separados por coma','text']],d =>
-          queue('photo',{file:d.file,group:d.group,day,people:d.ids.split(',').map(s=>s.trim()).filter(Boolean)}));
-      if (admin) records(people,(c,x) => node(c,'p',x.name + ' · ' + x.id));
+      if (admin && photoDay && !seasonClosed && !isProfilePreview()) {
+        monitorPhotoForm(p,{id:'',season,name:'Administración'},photoDay,people,view.consents || [],groups);
+      }
       const published = view.photos.filter(photo => photo.day === photoDay).reverse();
       const gallery = node(p,'details'); gallery.className = 'outing-gallery';
       node(gallery,'summary','Galería (' + published.length + ')');
@@ -965,8 +963,14 @@ function render() {
         }
         for (const [group,album] of [...byGroup].sort(([a],[b]) => groupName(a).localeCompare(groupName(b),'es',{numeric:true}))) {
           const details = node(gallery,'details'); details.className = 'outing-gallery'; details.dataset.photoGroup = group;
-          node(details,'summary',groupName(group) + ' · ' + album.length + (album.length === 1 ? ' foto' : ' fotos'));
-          photoGalleryGrid(details,album,photo => groupName(photo.group),true);
+          node(details,'summary',(groupName(group) || 'Administración') + ' · ' + album.length + (album.length === 1 ? ' foto' : ' fotos'));
+          photoGalleryGrid(details,album,photo => {
+            const audience = photo.audience;
+            if (!audience) return groupName(photo.group);
+            if (audience.type === 'all') return 'Todas las familias';
+            if (audience.type === 'person') return 'Familia de ' + personName(audience.ids[0]);
+            return audience.ids.map(groupName).join(', ');
+          },true);
         }
       } else photoGalleryGrid(gallery,published,photo => groupName(photo.group),true);
       break;
@@ -1246,7 +1250,7 @@ function photoQueueStore(key, mode, action) {
     transaction.onabort = () => reject(transaction.error || Error('No se pudo guardar la cola.'));
   }));
 }
-function monitorPhotoForm(parent, group, day, people, consents) {
+function monitorPhotoForm(parent, group, day, people, consents, adminGroups) {
   let drafts = photoDrafts.get(session);
   if (!drafts) {drafts = new Map(); photoDrafts.set(session,drafts);}
   const draftKey = JSON.stringify([group.id,day]);
@@ -1270,11 +1274,47 @@ function monitorPhotoForm(parent, group, day, people, consents) {
     picker.classList.add('photo-file-picker');
     picker.addEventListener('click',() => {picker.dataset.selecting = 'true';});
   }
+  const recipients = adminGroups ? node(panel,'fieldset') : null;
+  let audienceMode, audienceGroups, audiencePerson, noPeople;
+  const allowedPerson = person => consents.some(consent => consent.person === person.id && consent.allowed);
+  if (recipients) {
+    node(recipients,'legend','Destinatarios');
+    audienceMode = field(recipients,'Publicar para','',[
+      ['','Elige el destino'],['all','Todas las familias'],['groups','Uno o varios grupos'],['person','Un deportista']
+    ]);
+    audienceGroups = adminGroups.map(item => {
+      const checkbox = field(recipients,item.name,'checkbox');
+      checkbox.value = item.id;
+      return checkbox;
+    });
+    audiencePerson = field(recipients,'Deportista','',[
+      ['','Selecciona un deportista'],...people.slice().sort((a,b) => a.name.localeCompare(b.name,'es')).map(p => [p.id,p.name])
+    ]);
+    audienceMode.addEventListener('change',updateAudience);
+    setAudience(draft.audience);
+  }
+  function updateAudience() {
+    audienceGroups.forEach(check => {check.closest('label').hidden = audienceMode.value !== 'groups';});
+    audiencePerson.closest('label').hidden = audienceMode.value !== 'person';
+  }
+  function setAudience(audience) {
+    if (!recipients) return;
+    audienceMode.value = audience?.type || '';
+    audienceGroups.forEach(check => {check.checked = audience?.type === 'groups' && audience.ids.includes(check.value);});
+    audiencePerson.value = audience?.type === 'person' ? audience.ids[0] : '';
+    updateAudience();
+  }
   const description = node(panel,'fieldset');
   node(description,'legend','Marca a todas las personas que salen en la foto');
-  const options = people.filter(person => person.group === group.id).map(person => {
-    const allowed = consents.some(consent => consent.person === person.id && consent.allowed);
-    const label = node(description,'label');
+  const subjects = recipients ? node(description,'details') : description;
+  if (recipients) {
+    node(subjects,'summary','Personas que aparecen');
+    noPeople = field(description,'No aparece ninguna persona','checkbox');
+    noPeople.checked = Boolean(draft.noPeople);
+  }
+  const options = people.filter(person => recipients || person.group === group.id).map(person => {
+    const allowed = allowedPerson(person);
+    const label = node(subjects,'label');
     const check = node(label,'input');
     check.type = 'checkbox'; check.value = person.id; check.disabled = !allowed;
     check.checked = allowed && draft.people.has(person.id);
@@ -1285,6 +1325,7 @@ function monitorPhotoForm(parent, group, day, people, consents) {
     node(label,'span',person.name + (allowed ? '' : ' · Sin autorización registrada'));
     return check;
   });
+  if (!recipients) {
   const all = button(description,'Todo el grupo',() => {
     const eligible = options.filter(check => !check.disabled);
     const select = eligible.some(check => !check.checked);
@@ -1293,6 +1334,7 @@ function monitorPhotoForm(parent, group, day, people, consents) {
   });
   description.insertBefore(all,description.querySelector('label'));
   all.disabled = options.every(check => check.disabled);
+  }
   const status = node(panel,'p'); status.setAttribute('role','status');
   const completedFiles = draft.completed;
   const uploadIds = draft.ids;
@@ -1316,12 +1358,14 @@ function monitorPhotoForm(parent, group, day, people, consents) {
       return;
     } finally {
       clear.disabled = false;
-      submit.disabled = !options.some(check => !check.disabled);
+      submit.disabled = !recipients && !options.some(check => !check.disabled);
       picker.disabled = false;
     }
     picker.value = '';
     selectedFiles.length = 0;
     completedFiles.clear(); uploadIds.clear();
+    delete draft.audience; delete draft.noPeople;
+    if (recipients) {recipients.disabled = false;description.disabled = false;noPeople.checked = false;setAudience();}
     refreshSelection(); status.textContent = '';
   }
   function refreshSelection() {
@@ -1369,11 +1413,23 @@ function monitorPhotoForm(parent, group, day, people, consents) {
     const files = [...selectedFiles];
     const selected = options.filter(check => check.checked).map(check => check.value);
     if (!files.length) {status.textContent = 'Selecciona al menos un archivo antes de publicar.';return;}
-    if (!selected.length) {status.textContent = 'Los archivos están seleccionados. Marca quién aparece antes de publicar.';return;}
+    const noSubjects = Boolean(noPeople?.checked);
+    if ((!selected.length && !noSubjects) || (selected.length && noSubjects)) {
+      status.textContent = 'Indica quién aparece en las fotos o marca que no aparece nadie.';return;
+    }
+    let audience;
+    if (recipients) {
+      const type = audienceMode.value;
+      const ids = type === 'groups' ? audienceGroups.filter(check => check.checked).map(check => check.value)
+        : type === 'person' && audiencePerson.value ? [audiencePerson.value] : [];
+      if (!type || (type !== 'all' && !ids.length)) {status.textContent = 'Elige los destinatarios antes de publicar.';return;}
+      audience = draft.audience || {type,ids};
+    }
     if (isProfilePreview()) {status.textContent='Demostración de solo lectura.';return;}
     if (busy) {status.textContent = 'Sincronizando. Vuelve a pulsar Publicar cuando termine.';return;}
     submit.disabled = true;
     description.disabled = true;
+    if (recipients) recipients.disabled = true;
     clear.disabled = true;
     for (const picker of pickers) picker.disabled = true;
     busy = true;
@@ -1386,17 +1442,18 @@ function monitorPhotoForm(parent, group, day, people, consents) {
       const saveQueue = () => {
         const remaining = pending.filter(item => !completedFiles.has(item.index));
         return photoQueueStore(queueKey,'readwrite',(store,key) => remaining.length
-          ? store.put({people:selected,files:remaining.map(({file,id}) => ({file,id}))},key)
+          ? store.put({people:selected,audience,noPeople:noSubjects,files:remaining.map(({file,id}) => ({file,id}))},key)
           : store.delete(key));
       };
       await saveQueue();
+      if (recipients) {draft.audience = audience;draft.noPeople = noSubjects;}
       if (!navigator.onLine) throw Error('Archivos guardados en este dispositivo. Vuelve a pulsar Publicar cuando tengas cobertura.');
       const errors = [];
       for (const {file,index,id} of pending) {
         if (completedFiles.has(index)) continue;
         status.textContent = 'Publicando ' + (index + 1) + ' de ' + files.length + '…';
         try {
-          const result = pilot ? await sendPilotFile(file,id,group.id,day,selected) : await request({uploadPhoto:{id,group:group.id,day,people:selected,mime:'image/jpeg',data:await photoData(file),thumbnail:await photoData(file,320,40000)}});
+          const result = pilot ? await sendPilotFile(file,id,group.id,day,selected) : await request({uploadPhoto:{id,group:group.id,day,people:selected,audience,noPeople:noSubjects,mime:'image/jpeg',data:await photoData(file),thumbnail:await photoData(file,320,40000)}});
           if (!result.view || (!pilot && !result.view.photos?.some(photo => photo.id === id))) throw Error('El servidor no ha confirmado el archivo.');
           local.view = result.view;
           completedFiles.add(index);
@@ -1416,7 +1473,8 @@ function monitorPhotoForm(parent, group, day, people, consents) {
       submit.disabled = false;
     } finally {
       busy = false;
-      description.disabled = false;
+      description.disabled = Boolean(draft.audience);
+      if (recipients) recipients.disabled = Boolean(draft.audience);
       clear.disabled = false;
       refreshSelection();
       for (const picker of pickers) picker.disabled = false;
@@ -1431,17 +1489,20 @@ function monitorPhotoForm(parent, group, day, people, consents) {
         selectedFiles.push(...saved.files.map(item => item.file));
         saved.files.forEach((item,index) => uploadIds.set(index,item.id));
         draft.people = new Set(saved.people);
+        draft.audience = saved.audience;
+        draft.noPeople = saved.noPeople;
       }
       draft.loaded = true;
+      if (recipients) {setAudience(draft.audience); noPeople.checked = Boolean(draft.noPeople); recipients.disabled = description.disabled = Boolean(draft.audience);}
       for (const check of options) check.checked = !check.disabled && draft.people.has(check.value);
       refreshSelection();
       if (saved && selectedFiles.length) status.textContent = 'Cola recuperada. Pulsa Publicar para continuar.';
     }).catch(() => {status.textContent = 'No se pudo recuperar la cola de este dispositivo.';}).finally(() => {
       picker.disabled = false;
-      submit.disabled = !options.some(check => !check.disabled);
+      submit.disabled = !recipients && !options.some(check => !check.disabled);
     });
   }
-  if (!options.some(check => !check.disabled)) {
+  if (!recipients && !options.some(check => !check.disabled)) {
     submit.disabled = true;
     status.textContent = 'Este grupo aún no tiene autorizaciones de fotografía registradas.';
   }
