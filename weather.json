@@ -7,58 +7,58 @@
     "method": "Promedio de 2.500 y 2.700 m por modelo; se conserva el peor valor de visibilidad y precipitación."
   },
   "period": "08:00–16:00",
-  "targetDate": "2026-12-27",
-  "targetLabel": "Domingo, 27 de diciembre",
-  "updatedAt": "2026-12-27T21:21:00+01:00",
-  "updatedLabel": "21:21",
-  "score": 10,
-  "headline": "Buenas condiciones",
+  "targetDate": "2027-01-03",
+  "targetLabel": "Domingo, 3 de enero",
+  "updatedAt": "2026-12-28T13:41:00+01:00",
+  "updatedLabel": "13:41",
+  "score": 6.8,
+  "headline": "Jornada aceptable",
   "slots": [
     {
       "time": "08:00–10:00",
-      "label": "Favorable",
-      "score": 10,
-      "gust": 9,
-      "wind": 6
+      "label": "Aceptable",
+      "score": 6.5,
+      "gust": 42,
+      "wind": 19
     },
     {
       "time": "10:00–13:00",
       "label": "Favorable",
-      "score": 10,
-      "gust": 13,
-      "wind": 8
+      "score": 7.5,
+      "gust": 44,
+      "wind": 20
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
-      "score": 10,
-      "gust": 14,
-      "wind": 7
+      "score": 7.5,
+      "gust": 41,
+      "wind": 22
     }
   ],
   "metrics": {
-    "gustMax": 14,
-    "gustPrudent": 22,
-    "gustHigh": 33,
-    "windMax": 8,
-    "closureRisk": "bajo",
-    "closurePercent": 0,
-    "closureHours": 0,
+    "gustMax": 44,
+    "gustPrudent": 63,
+    "gustHigh": 101,
+    "windMax": 22,
+    "closureRisk": "significativo",
+    "closurePercent": 50,
+    "closureHours": 4,
     "snowTotal": 0,
-    "tempMin": 1,
-    "tempMax": 8,
-    "visibilityMin": 23715,
-    "precipitationMax": 0
+    "tempMin": -2,
+    "tempMax": 0,
+    "visibilityMin": 2280,
+    "precipitationMax": 45
   },
-  "decision": "El consenso no apunta actualmente a un cierre general por viento.",
-  "warning": "Sin señales meteorológicas críticas en el consenso de 08:00 a 16:00.",
-  "summary": "Buenas condiciones entre 08:00 y 16:00. La previsión se mantiene bastante estable.",
+  "decision": "Hay riesgo operativo, pero el consenso aún no justifica cancelar; revisar la siguiente actualización.",
+  "warning": "Viento relevante en cotas altas, con rachas de consenso de 44 km/h.",
+  "summary": "Jornada aceptable entre 08:00 y 16:00 por rachas operativas de 44 km/h. La previsión se mantiene bastante estable.",
   "consensus": {
-    "used": 10,
+    "used": 9,
     "received": 13,
     "attempted": 15,
     "failed": 2,
-    "duplicatesExcluded": 3,
+    "duplicatesExcluded": 4,
     "names": [
       "ECMWF IFS",
       "ECMWF AIFS",
@@ -68,25 +68,12 @@
       "UK Met Office",
       "Environment Canada GEM",
       "JMA",
-      "CMA GRAPES",
       "MET Norway"
     ],
     "method": "Mediana de modelos independientes para la nota; las salidas idénticas y Best Match no añaden votos. P75 se muestra como racha alta posible; P25 para visibilidad; la peor franja pesa un 60%."
   },
   "sources": {
-    "official": [
-      {
-        "name": "AEMET · Predicción de montaña",
-        "type": "official",
-        "assessment": "Aceptable",
-        "summary": "Flojo de componente norte, aumentando a moderado en cotas altas. Poco nuboso o despejado con intervalos de nubes altas. No se esperan.",
-        "wind": "Flojo de componente norte, aumentando a moderado en cotas altas.",
-        "cloud": "Poco nuboso o despejado con intervalos de nubes altas.",
-        "precipitation": "No se esperan.",
-        "temperature": "Sin cambios o en ligero descenso. Las mínimas se podrían producir al final del día. Heladas débiles o localmente moderadas en las cotas más altas.",
-        "url": "https://www.aemet.es/es/eltiempo/prediccion/montana?p=nev1&w=3"
-      }
-    ],
+    "official": [],
     "priority": [
       {
         "name": "AEMET · HARMONIE-AROME",
@@ -100,111 +87,100 @@
       {
         "name": "Environment Canada GEM",
         "type": "model",
-        "gust": 9,
-        "wind": 3,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gem_seamless",
-        "role": "contrast"
-      },
-      {
-        "name": "Météo-France",
-        "type": "model",
-        "gust": 10,
-        "wind": 5,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
-        "role": "support"
-      },
-      {
-        "name": "NOAA GFS",
-        "type": "model",
-        "gust": 12,
-        "wind": 9,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gfs_seamless",
-        "role": "contrast"
-      },
-      {
-        "name": "CMA GRAPES",
-        "type": "model",
-        "gust": 13,
-        "wind": 7,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=cma_grapes_global",
-        "role": "support"
-      },
-      {
-        "name": "UK Met Office",
-        "type": "model",
-        "gust": 16,
+        "gust": 21,
         "wind": 8,
         "snow": 0,
         "score": 10,
         "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
-        "role": "support"
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gem_seamless",
+        "role": "contrast"
+      },
+      {
+        "name": "NOAA GFS",
+        "type": "model",
+        "gust": 22,
+        "wind": 15,
+        "snow": 0,
+        "score": 10,
+        "assessment": "Favorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gfs_seamless",
+        "role": "contrast"
       },
       {
         "name": "MET Norway",
         "type": "model",
-        "gust": 18,
+        "gust": 39,
         "wind": 6,
         "snow": 0,
-        "score": 10,
+        "score": 8,
         "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=metno_seamless",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=metno_seamless",
+        "role": "support"
+      },
+      {
+        "name": "ECMWF IFS",
+        "type": "model",
+        "gust": 58,
+        "wind": 11,
+        "snow": 0,
+        "score": 4,
+        "assessment": "Desfavorable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_ifs025",
+        "role": "primary"
+      },
+      {
+        "name": "UK Met Office",
+        "type": "model",
+        "gust": 68,
+        "wind": 27,
+        "snow": 5,
+        "score": 0.5,
+        "assessment": "Muy difícil",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
         "role": "support"
       },
       {
         "name": "DWD ICON",
         "type": "model",
-        "gust": 33,
-        "wind": 15,
+        "gust": 134,
+        "wind": 39,
         "snow": 0,
-        "score": 9,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=icon_seamless",
-        "role": "primary"
-      },
-      {
-        "name": "ECMWF IFS",
-        "type": "model",
-        "gust": 34,
-        "wind": 7,
-        "snow": 0,
-        "score": 9,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_ifs025",
+        "score": 1.5,
+        "assessment": "Muy difícil",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=icon_seamless",
         "role": "primary"
       },
       {
         "name": "ECMWF AIFS",
         "type": "model",
         "gust": null,
-        "wind": 6,
+        "wind": 7,
+        "snow": 0.1,
+        "score": null,
+        "assessment": "Datos parciales",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_aifs025_single",
+        "role": "support"
+      },
+      {
+        "name": "Météo-France",
+        "type": "model",
+        "gust": null,
+        "wind": null,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ecmwf_aifs025_single",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=meteofrance_seamless",
         "role": "support"
       },
       {
         "name": "JMA",
         "type": "model",
         "gust": null,
-        "wind": 13,
+        "wind": 20,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2026-12-27&end_date=2026-12-27&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=jma_seamless",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=jma_seamless",
         "role": "support"
       }
     ],
