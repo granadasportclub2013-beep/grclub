@@ -9,8 +9,8 @@
   "period": "08:00–16:00",
   "targetDate": "2027-01-03",
   "targetLabel": "Domingo, 3 de enero",
-  "updatedAt": "2026-12-28T13:41:00+01:00",
-  "updatedLabel": "13:41",
+  "updatedAt": "2026-12-28T17:39:00+01:00",
+  "updatedLabel": "17:39",
   "score": 6.8,
   "headline": "Jornada aceptable",
   "slots": [
@@ -48,7 +48,7 @@
     "tempMin": -2,
     "tempMax": 0,
     "visibilityMin": 2280,
-    "precipitationMax": 45
+    "precipitationMax": 39
   },
   "decision": "Hay riesgo operativo, pero el consenso aún no justifica cancelar; revisar la siguiente actualización.",
   "warning": "Viento relevante en cotas altas, con rachas de consenso de 44 km/h.",
@@ -121,7 +121,7 @@
         "name": "ECMWF IFS",
         "type": "model",
         "gust": 58,
-        "wind": 11,
+        "wind": 12,
         "snow": 0,
         "score": 4,
         "assessment": "Desfavorable",
@@ -134,7 +134,7 @@
         "gust": 68,
         "wind": 27,
         "snow": 5,
-        "score": 0.5,
+        "score": 0.8,
         "assessment": "Muy difícil",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=ukmo_seamless",
         "role": "support"
