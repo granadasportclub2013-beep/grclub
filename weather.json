@@ -9,56 +9,56 @@
   "period": "08:00–16:00",
   "targetDate": "2027-01-03",
   "targetLabel": "Domingo, 3 de enero",
-  "updatedAt": "2026-12-28T21:28:00+01:00",
-  "updatedLabel": "21:28",
-  "score": 4.5,
+  "updatedAt": "2026-12-29T08:00:00+01:00",
+  "updatedLabel": "08:00",
+  "score": 4.3,
   "headline": "Condiciones desfavorables",
   "slots": [
     {
       "time": "08:00–10:00",
       "label": "Desfavorable",
       "score": 4,
-      "gust": 60,
-      "wind": 23
+      "gust": 63,
+      "wind": 24
     },
     {
       "time": "10:00–13:00",
-      "label": "Desfavorable",
-      "score": 4,
-      "gust": 51,
-      "wind": 19
+      "label": "Difícil",
+      "score": 3.8,
+      "gust": 53,
+      "wind": 18
     },
     {
       "time": "13:00–16:00",
       "label": "Favorable",
       "score": 7.5,
-      "gust": 45,
+      "gust": 47,
       "wind": 16
     }
   ],
   "metrics": {
-    "gustMax": 60,
-    "gustPrudent": 68,
-    "gustHigh": 102,
-    "windMax": 23,
+    "gustMax": 63,
+    "gustPrudent": 69,
+    "gustHigh": 95,
+    "windMax": 24,
     "closureRisk": "alto",
     "closurePercent": 67,
-    "closureHours": 4,
+    "closureHours": 6,
     "snowTotal": 0,
-    "tempMin": -3,
-    "tempMax": 1,
-    "visibilityMin": 950,
-    "precipitationMax": 55
+    "tempMin": -1,
+    "tempMax": 2,
+    "visibilityMin": 400,
+    "precipitationMax": 60
   },
   "decision": "Riesgo alto, pero no equivale a cierre confirmado: esperar al parte oficial más próximo antes de anular.",
-  "warning": "Riesgo alto de limitación o cierre de remontes expuestos: el 67% de los modelos independientes supera 50 km/h en algún momento, durante 4 h con consenso mayoritario. Racha más probable 60 km/h; racha alta posible 68 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 950 m.",
-  "summary": "Condiciones desfavorables entre 08:00 y 16:00 por rachas operativas de 60 km/h, probabilidad de precipitación de hasta el 55%. La previsión mejora durante la jornada.",
+  "warning": "Riesgo alto de limitación o cierre de remontes expuestos: el 67% de los modelos independientes supera 50 km/h en algún momento, durante 6 h con consenso mayoritario. Racha más probable 63 km/h; racha alta posible 69 km/h. Visibilidad muy reducida en el peor tramo: aproximadamente 400 m.",
+  "summary": "Condiciones desfavorables entre 08:00 y 16:00 por rachas operativas de 63 km/h, probabilidad de precipitación de hasta el 60%. La previsión mejora durante la jornada.",
   "consensus": {
     "used": 9,
-    "received": 12,
+    "received": 13,
     "attempted": 15,
-    "failed": 3,
-    "duplicatesExcluded": 3,
+    "failed": 2,
+    "duplicatesExcluded": 4,
     "names": [
       "ECMWF IFS",
       "ECMWF AIFS",
@@ -85,17 +85,6 @@
     ],
     "models": [
       {
-        "name": "NOAA GFS",
-        "type": "model",
-        "gust": 23,
-        "wind": 15,
-        "snow": 0,
-        "score": 10,
-        "assessment": "Favorable",
-        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gfs_seamless",
-        "role": "contrast"
-      },
-      {
         "name": "Environment Canada GEM",
         "type": "model",
         "gust": 23,
@@ -104,6 +93,17 @@
         "score": 10,
         "assessment": "Favorable",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gem_seamless",
+        "role": "contrast"
+      },
+      {
+        "name": "NOAA GFS",
+        "type": "model",
+        "gust": 37,
+        "wind": 23,
+        "snow": 0,
+        "score": 6.8,
+        "assessment": "Aceptable",
+        "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=gfs_seamless",
         "role": "contrast"
       },
       {
@@ -120,11 +120,11 @@
       {
         "name": "MET Norway",
         "type": "model",
-        "gust": 62,
-        "wind": 14,
+        "gust": 68,
+        "wind": 15,
         "snow": 0,
-        "score": 3,
-        "assessment": "Difícil",
+        "score": 1.3,
+        "assessment": "Muy difícil",
         "url": "https://open-meteo.com/en/docs#latitude=37.095&longitude=-3.399&elevation=2600&timezone=Europe%2FMadrid&start_date=2027-01-03&end_date=2027-01-03&hourly=temperature_2m%2Csnowfall%2Cprecipitation_probability%2Cwind_speed_10m%2Cwind_gusts_10m%2Cvisibility&wind_speed_unit=kmh&models=metno_seamless",
         "role": "support"
       },
@@ -142,8 +142,8 @@
       {
         "name": "DWD ICON",
         "type": "model",
-        "gust": 135,
-        "wind": 39,
+        "gust": 120,
+        "wind": 30,
         "snow": 0,
         "score": 1.5,
         "assessment": "Muy difícil",
@@ -154,7 +154,7 @@
         "name": "ECMWF AIFS",
         "type": "model",
         "gust": null,
-        "wind": 13,
+        "wind": 15,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
@@ -176,7 +176,7 @@
         "name": "JMA",
         "type": "model",
         "gust": null,
-        "wind": 20,
+        "wind": 18,
         "snow": 0,
         "score": null,
         "assessment": "Datos parciales",
